@@ -1,0 +1,65 @@
+{
+  "id": "lean",
+  "name": "Lean 4",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Preuves mathématiques et programmation fonctionnelle (Lean 4, lake). Sur le téléphone : intelligence, vérification des preuves et lean --run ; les exécutables natifs passent par un hôte SSH.",
+  "extensions": [
+    "lean"
+  ],
+  "highlight": "haskell",
+  "comment": {
+    "line": "--",
+    "block": [
+      "/-",
+      "-/"
+    ]
+  },
+  "detect": [
+    "lakefile.lean",
+    "lakefile.toml",
+    "lean-toolchain"
+  ],
+  "lsp": {
+    "command": "lake",
+    "args": [
+      "serve"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache gcompat libstdc++ zstd tar git curl && v=$(curl -fsSL https://api.github.com/repos/leanprover/lean4/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && a=$(uname -m | sed 's/aarch64/linux_aarch64/;s/x86_64/linux/') && echo \"Téléchargement de Lean $v (~250 Mo)…\" && curl -fL --retry 3 \"https://github.com/leanprover/lean4/releases/download/$v/lean-${v#v}-$a.tar.zst\" | zstd -d | tar x -C /opt && rm -rf /opt/lean && mv \"/opt/lean-${v#v}-$a\" /opt/lean && ln -sfn /opt/lean/lib/lean /lib/lean && ln -sfn /opt/lean/include /include && for b in /opt/lean/bin/*; do ln -sf \"$b\" /bin/; done && lean --version; else curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y; fi"
+  },
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter le fichier (lean --run)",
+      "command": "lean --run ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "check",
+      "label": "Vérifier le fichier",
+      "command": "lean ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "lake build",
+      "command": "lake build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "exe",
+      "label": "lake exe (exécutable natif, distant)",
+      "command": "lake exe ${LEAN_EXE:-$(basename \"$PWD\" | tr A-Z a-z)}",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "general",
+    "data"
+  ]
+}

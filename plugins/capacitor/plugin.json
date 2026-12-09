@@ -1,0 +1,36 @@
+{
+  "id": "capacitor",
+  "name": "Ionic / Capacitor",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Apps mobiles hybrides à partir du web.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "capacitor.config.ts",
+    "capacitor.config.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "sync",
+      "label": "cap sync",
+      "command": "npx cap sync",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "android",
+      "label": "Build Android (distant)",
+      "command": "npx cap build android",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "mobile",
+    "web"
+  ]
+}

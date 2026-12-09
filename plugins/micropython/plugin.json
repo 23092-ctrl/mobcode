@@ -1,0 +1,49 @@
+{
+  "id": "micropython",
+  "name": "MicroPython",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Python pour microcontrôleurs (ESP32, RP2040, STM32).",
+  "extends": [],
+  "detect": [
+    "boot.py"
+  ],
+  "packages": [
+    "python3",
+    "pipx",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "cross",
+      "label": "Compiler en .mpy (mpy-cross)",
+      "command": "mpy-cross ${file} && echo \"→ ${fileDir}/${fileStem}.mpy\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "Exécuter sur la carte (distant)",
+      "command": "mpremote connect ${PORT:-auto} run ${fileRelative}",
+      "scope": "file",
+      "target": "remote"
+    },
+    {
+      "id": "sync",
+      "label": "Copier le projet sur la carte (distant)",
+      "command": "mpremote connect ${PORT:-auto} fs cp -r . :",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "embedded"
+  ],
+  "prepare": [
+    {
+      "label": "Installer mpremote + mpy-cross",
+      "check": "command -v mpremote && command -v mpy-cross",
+      "run": "pipx install mpremote && pipx install mpy-cross && pipx ensurepath"
+    }
+  ]
+}

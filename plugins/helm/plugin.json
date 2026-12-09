@@ -1,0 +1,35 @@
+{
+  "id": "helm",
+  "name": "Helm",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Paquets Kubernetes.",
+  "extends": [
+    "yaml"
+  ],
+  "detect": [
+    "Chart.yaml"
+  ],
+  "packages": [
+    "helm"
+  ],
+  "tasks": [
+    {
+      "id": "lint",
+      "label": "helm lint",
+      "command": "helm lint .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "template",
+      "label": "helm template",
+      "command": "helm template .",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

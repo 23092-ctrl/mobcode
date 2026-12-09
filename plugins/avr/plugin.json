@@ -1,0 +1,41 @@
+{
+  "id": "avr",
+  "name": "AVR bare-metal (avr-gcc)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Microcontrôleurs AVR (Arduino Uno/Nano) en C. Variables MCU, F_CPU, PROGRAMMER, PORT.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "gcc-avr",
+    "avr-libc",
+    "binutils-avr",
+    "avrdude"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Compiler en .hex",
+      "command": "avr-gcc -mmcu=${MCU:-atmega328p} -DF_CPU=${F_CPU:-16000000UL} -Os -Wall -o /tmp/${fileStem}.elf ${file} && avr-objcopy -O ihex -R .eeprom /tmp/${fileStem}.elf \"${fileDir}/${fileStem}.hex\" && avr-size --format=berkeley /tmp/${fileStem}.elf && echo \"→ ${fileDir}/${fileStem}.hex\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "disasm",
+      "label": "Désassembler",
+      "command": "avr-objdump -d /tmp/${fileStem}.elf | head -n 1500",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "flash",
+      "label": "Flasher (avrdude, distant)",
+      "command": "avrdude -c ${PROGRAMMER:-arduino} -p ${MCU:-atmega328p} -P ${PORT:-/dev/ttyUSB0} -U flash:w:${fileStem}.hex",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "embedded"
+  ]
+}

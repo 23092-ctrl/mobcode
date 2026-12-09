@@ -1,0 +1,32 @@
+{
+  "id": "scss",
+  "name": "SCSS / Sass",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "CSS avec variables, imbrication et mixins.",
+  "extensions": [
+    "scss",
+    "sass",
+    "less"
+  ],
+  "highlight": "scss",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "vscode-css-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g vscode-langservers-extracted"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "web"
+  ]
+}

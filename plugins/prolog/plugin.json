@@ -1,0 +1,36 @@
+{
+  "id": "prolog",
+  "name": "Prolog",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Programmation logique, IA symbolique.",
+  "extensions": [
+    "pro",
+    "prolog",
+    "P"
+  ],
+  "highlight": "prolog",
+  "comment": {
+    "line": "%",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "packages": [
+    "scryer-prolog"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Consulter (Scryer Prolog)",
+      "command": "scryer-prolog ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general",
+    "data"
+  ]
+}

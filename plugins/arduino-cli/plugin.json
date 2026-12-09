@@ -1,0 +1,66 @@
+{
+  "id": "arduino-cli",
+  "name": "Arduino (arduino-cli)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Croquis Arduino, ESP32, RP2040 avec arduino-cli (cores et bibliothèques).",
+  "extends": [
+    "arduino",
+    "cpp"
+  ],
+  "detect": [
+    "*.ino",
+    "sketch.yaml"
+  ],
+  "packages": [
+    "curl",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "compile",
+      "label": "Compiler le croquis",
+      "command": "arduino-cli compile --fqbn ${ARDUINO_FQBN:-arduino:avr:uno} --export-binaries .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "boards",
+      "label": "Cartes et cores installés",
+      "command": "arduino-cli board listall | head -n 200",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "core",
+      "label": "Installer un core (ESP32, RP2040…)",
+      "command": "arduino-cli core install ${ARDUINO_CORE:-esp32:esp32}",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "lib",
+      "label": "Installer une bibliothèque",
+      "command": "arduino-cli lib install \"${ARDUINO_LIB:?Définissez ARDUINO_LIB}\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "upload",
+      "label": "Téléverser (distant)",
+      "command": "arduino-cli upload -p ${PORT:-/dev/ttyUSB0} --fqbn ${ARDUINO_FQBN:-arduino:avr:uno} .",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "embedded"
+  ],
+  "prepare": [
+    {
+      "label": "Installer arduino-cli + core AVR",
+      "check": "command -v arduino-cli && arduino-cli core list | grep -q arduino:avr",
+      "run": "{ command -v arduino-cli >/dev/null || { a=$(uname -m | sed 's/aarch64/ARM64/;s/x86_64/64bit/') && curl -fL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_$a.tar.gz | tar xz -C /usr/local/bin arduino-cli; }; } && arduino-cli core update-index && arduino-cli core install arduino:avr"
+    }
+  ]
+}

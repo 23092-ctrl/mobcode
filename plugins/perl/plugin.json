@@ -1,0 +1,38 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Traitement de texte et scripts système.",
+  "extensions": [
+    "pl",
+    "pm",
+    "t"
+  ],
+  "highlight": "perl",
+  "comment": {
+    "line": "#"
+  },
+  "lsp": {
+    "command": "perlnavigator",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g perlnavigator-server"
+  },
+  "packages": [
+    "perl"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "perl ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "scripting"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Sûreté mémoire et performances natives.",
+  "extensions": [
+    "rs"
+  ],
+  "highlight": "rust",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "Cargo.toml"
+  ],
+  "lsp": {
+    "command": "rust-analyzer",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache rust-analyzer; else rustup component add rust-analyzer; fi"
+  },
+  "packages": [
+    "rust",
+    "cargo"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "cargo build",
+      "command": "cargo build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "cargo run",
+      "command": "cargo run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "cargo test",
+      "command": "cargo test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "release",
+      "label": "Build release",
+      "command": "cargo build --release",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "systems",
+    "backend",
+    "general"
+  ]
+}

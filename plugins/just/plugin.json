@@ -1,0 +1,35 @@
+{
+  "id": "just",
+  "name": "just",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Lanceur de commandes de projet (alternative moderne à make).",
+  "extends": [],
+  "detect": [
+    "justfile",
+    "Justfile",
+    ".justfile"
+  ],
+  "packages": [
+    "just"
+  ],
+  "tasks": [
+    {
+      "id": "list",
+      "label": "Lister les recettes",
+      "command": "just --list",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "default",
+      "label": "Recette par défaut",
+      "command": "just",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ]
+}

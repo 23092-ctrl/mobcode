@@ -1,0 +1,95 @@
+{
+  "id": "composer",
+  "name": "Composer",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Dépendances PHP.",
+  "extends": [
+    "php"
+  ],
+  "detect": [
+    "composer.json"
+  ],
+  "packages": [
+    "php85",
+    "composer",
+    "git",
+    "unzip",
+    "php85-ctype",
+    "php85-curl",
+    "php85-dom",
+    "php85-fileinfo",
+    "php85-iconv",
+    "php85-intl",
+    "php85-mbstring",
+    "php85-openssl",
+    "php85-pdo",
+    "php85-pdo_mysql",
+    "php85-pdo_pgsql",
+    "php85-pdo_sqlite",
+    "php85-sqlite3",
+    "php85-mysqli",
+    "php85-session",
+    "php85-simplexml",
+    "php85-tokenizer",
+    "php85-xml",
+    "php85-xmlreader",
+    "php85-xmlwriter",
+    "php85-zip",
+    "php85-phar",
+    "php85-bcmath",
+    "php85-gd",
+    "php85-sodium",
+    "php85-pcntl",
+    "php85-posix",
+    "php85-exif"
+  ],
+  "tasks": [
+    {
+      "id": "install",
+      "label": "composer install",
+      "command": "composer install",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "update",
+      "label": "composer update",
+      "command": "composer update",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "dump",
+      "label": "Autoload",
+      "command": "composer dump-autoload -o",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "require",
+      "label": "Ajouter un paquet",
+      "command": "composer require ${PKG:?Définissez PKG, ex. PKG=guzzlehttp/guzzle}",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "audit",
+      "label": "Audit de sécurité",
+      "command": "composer audit",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "laravel-new",
+      "label": "Nouveau projet Laravel (dossier laravel-app/)",
+      "command": "composer create-project laravel/laravel laravel-app",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

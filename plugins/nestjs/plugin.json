@@ -1,0 +1,34 @@
+{
+  "id": "nestjs",
+  "name": "NestJS",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Backend Node.js structuré.",
+  "extends": [
+    "typescript"
+  ],
+  "detect": [
+    "nest-cli.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "nest start --watch",
+      "command": "npx nest start --watch",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "nest build",
+      "command": "npx nest build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend"
+  ]
+}

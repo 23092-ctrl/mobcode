@@ -1,0 +1,44 @@
+{
+  "id": "shell",
+  "name": "Shell",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Scripts shell et automatisation.",
+  "extensions": [
+    "sh",
+    "bash",
+    "zsh"
+  ],
+  "highlight": "bash",
+  "comment": {
+    "line": "#"
+  },
+  "filenames": [
+    ".bashrc",
+    ".zshrc",
+    ".profile"
+  ],
+  "lsp": {
+    "command": "bash-language-server",
+    "args": [
+      "start"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g bash-language-server && { command -v shellcheck >/dev/null || ! command -v apk >/dev/null || apk add --no-cache shellcheck; }"
+  },
+  "packages": [
+    "bash"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "sh ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "scripting",
+    "devops"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "flutter",
+  "name": "Flutter",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Flutter s'exécute sur un hôte SSH (pas de SDK pour Linux musl) : l'APK revient s'installer sur le téléphone.",
+  "extends": [
+    "dart"
+  ],
+  "detect": [
+    "pubspec.yaml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "pub-get",
+      "label": "flutter pub get",
+      "command": "flutter pub get",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "analyze",
+      "label": "flutter analyze",
+      "command": "flutter analyze",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "test",
+      "label": "flutter test",
+      "command": "flutter test",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "run-web",
+      "label": "Lancer en web (aperçu)",
+      "command": "flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080",
+      "scope": "project",
+      "target": "remote",
+      "background": true
+    },
+    {
+      "id": "build-apk",
+      "label": "Build APK",
+      "command": "flutter build apk --release",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "build-aab",
+      "label": "Build App Bundle (Play)",
+      "command": "flutter build appbundle --release",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "build-web",
+      "label": "Build web",
+      "command": "flutter build web --release",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "flutter",
+  "categories": [
+    "mobile",
+    "web",
+    "desktop"
+  ]
+}

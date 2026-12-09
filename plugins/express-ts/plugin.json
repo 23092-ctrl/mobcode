@@ -1,0 +1,29 @@
+{
+  "id": "express-ts",
+  "name": "Hono / Fastify",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Serveurs Node.js modernes.",
+  "extends": [
+    "typescript",
+    "javascript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "npm run dev",
+      "command": "npm run dev",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "\"fastify\"",
+  "categories": [
+    "backend"
+  ]
+}

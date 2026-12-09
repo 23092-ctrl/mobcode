@@ -1,0 +1,32 @@
+{
+  "id": "upx",
+  "name": "UPX (packer)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Compresser ou décompresser des exécutables packés.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "upx"
+  ],
+  "tasks": [
+    {
+      "id": "unpack",
+      "label": "Dépacker",
+      "command": "upx -d -o \"${fileDir}/${fileStem}.unpacked\" ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "pack",
+      "label": "Packer (taille minimale)",
+      "command": "upx --best -o \"${fileDir}/${fileStem}.upx\" ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "security",
+    "systems"
+  ]
+}

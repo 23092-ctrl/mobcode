@@ -1,0 +1,40 @@
+{
+  "id": "terraform",
+  "name": "Terraform / HCL",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Infrastructure as Code.",
+  "extensions": [
+    "tf",
+    "tfvars",
+    "hcl"
+  ],
+  "highlight": "ini",
+  "comment": {
+    "line": "#",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "terraform-ls",
+    "args": [
+      "serve"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache unzip curl && v=$(curl -fsSL https://checkpoint-api.hashicorp.com/v1/check/terraform-ls | sed -n 's/.*\"current_version\":\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && a=$(uname -m | sed 's/aarch64/arm64/;s/x86_64/amd64/') && { command -v curl >/dev/null || apk add --no-cache curl; } && curl -fL --retry 3 -o /tmp/tfls.zip https://releases.hashicorp.com/terraform-ls/$v/terraform-ls_${v}_linux_$a.zip && unzip -o -q /tmp/tfls.zip terraform-ls -d /usr/local/bin && rm /tmp/tfls.zip; else echo 'Installez terraform-ls : https://github.com/hashicorp/terraform-ls'; exit 1; fi"
+  },
+  "packages": [],
+  "tasks": [
+    {
+      "id": "plan",
+      "label": "terraform plan",
+      "command": "terraform init && terraform plan",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

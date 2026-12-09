@@ -1,0 +1,48 @@
+{
+  "id": "ollama",
+  "name": "Ollama (modèles locaux)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Modèles de langage hors ligne. Sur téléphone, restez sur des modèles ≤ 3B ; l'API (port 11434) sert Aider/OpenCode.",
+  "extends": [],
+  "detect": [
+    "Modelfile"
+  ],
+  "packages": [
+    "ollama"
+  ],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "Démarrer le serveur Ollama",
+      "command": "ollama serve",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "pull-small",
+      "label": "Télécharger un petit modèle (qwen2.5-coder 1.5B)",
+      "command": "ollama pull qwen2.5-coder:1.5b",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "chat",
+      "label": "Discuter avec le modèle",
+      "command": "ollama run ${OLLAMA_MODEL:-qwen2.5-coder:1.5b}",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "list",
+      "label": "Modèles installés",
+      "command": "ollama list",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "ai"
+  ]
+}

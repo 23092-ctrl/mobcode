@@ -1,0 +1,53 @@
+{
+  "id": "meson",
+  "name": "Meson",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Build Meson + Ninja (GNOME, systemd, Mesa…).",
+  "extends": [
+    "c",
+    "cpp"
+  ],
+  "detect": [
+    "meson.build"
+  ],
+  "packages": [
+    "meson",
+    "samurai",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "setup",
+      "label": "meson setup",
+      "command": "meson setup build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "compile",
+      "label": "Compiler",
+      "command": "meson compile -C build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "meson test -C build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ],
+  "prepare": [
+    {
+      "label": "meson setup",
+      "check": "[ -d build ]",
+      "run": "meson setup build"
+    }
+  ]
+}

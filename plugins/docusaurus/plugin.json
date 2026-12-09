@@ -1,0 +1,30 @@
+{
+  "id": "docusaurus",
+  "name": "Docusaurus",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Sites de documentation React.",
+  "extends": [
+    "javascript",
+    "markdown"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "docusaurus start",
+      "command": "npx docusaurus start --host 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "@docusaurus",
+  "categories": [
+    "docs",
+    "web"
+  ]
+}

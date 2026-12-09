@@ -1,0 +1,28 @@
+{
+  "id": "assembly",
+  "name": "Assembleur",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Code machine lisible.",
+  "extensions": [
+    "asm",
+    "s",
+    "S"
+  ],
+  "highlight": "x86asm",
+  "comment": {
+    "line": ";"
+  },
+  "lsp": {
+    "command": "asm-lsp",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache cargo openssl-dev pkgconf && cargo install --locked --root /usr/local asm-lsp; else cargo install --locked asm-lsp; fi"
+  },
+  "packages": [
+    "build-base"
+  ],
+  "tasks": [],
+  "categories": [
+    "systems"
+  ]
+}

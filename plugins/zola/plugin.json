@@ -1,0 +1,38 @@
+{
+  "id": "zola",
+  "name": "Zola",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Générateur de sites statiques en un binaire.",
+  "extends": [
+    "markdown"
+  ],
+  "detect": [
+    "config.toml"
+  ],
+  "packages": [
+    "zola"
+  ],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "Serveur de dev (aperçu)",
+      "command": "zola serve -i 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "Construire",
+      "command": "zola build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "base_url",
+  "categories": [
+    "docs",
+    "web"
+  ]
+}

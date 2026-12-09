@@ -1,0 +1,25 @@
+{
+  "id": "heroku",
+  "name": "Heroku",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "push",
+      "label": "git push heroku",
+      "command": "git push heroku HEAD:main",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "Procfile"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

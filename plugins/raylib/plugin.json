@@ -1,0 +1,41 @@
+{
+  "id": "raylib",
+  "name": "raylib (C/C++)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Bibliothèque de jeux simple en C.",
+  "extends": [
+    "c",
+    "cpp"
+  ],
+  "detect": [
+    "CMakeLists.txt"
+  ],
+  "packages": [
+    "raylib-dev",
+    "cmake",
+    "samurai",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Compiler",
+      "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json && cmake --build build -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "Exécuter (bureau, distant)",
+      "command": "./build/$(basename \"$PWD\")",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "raylib",
+  "categories": [
+    "game",
+    "systems"
+  ]
+}

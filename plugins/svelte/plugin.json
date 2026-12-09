@@ -1,0 +1,36 @@
+{
+  "id": "svelte",
+  "name": "SvelteKit",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Apps web compilées SvelteKit.",
+  "extends": [
+    "javascript",
+    "typescript",
+    "svelte-sfc"
+  ],
+  "detect": [
+    "svelte.config.js"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "Serveur de dev",
+      "command": "npm run dev -- --host 0.0.0.0 --port 5173",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "npm run build",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web"
+  ]
+}

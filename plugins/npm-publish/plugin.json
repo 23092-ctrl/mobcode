@@ -1,0 +1,30 @@
+{
+  "id": "npm-publish",
+  "name": "npm (publier un paquet)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "dry",
+      "label": "Simulation",
+      "command": "npm publish --dry-run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "publish",
+      "label": "Publier",
+      "command": "npm publish --access public",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

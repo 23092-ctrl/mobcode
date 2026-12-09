@@ -1,0 +1,52 @@
+{
+  "id": "nx",
+  "name": "Nx (monorepo)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Monorepos JS/TS à grande échelle : build incrémental et cache.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "nx.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "affected-build",
+      "label": "Build des projets impactés",
+      "command": "npx nx affected -t build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "affected-test",
+      "label": "Tests des projets impactés",
+      "command": "npx nx affected -t test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "all",
+      "label": "Build de tout le monorepo",
+      "command": "npx nx run-many -t build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "graph",
+      "label": "Graphe des projets",
+      "command": "npx nx graph --file=nx-graph.html",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

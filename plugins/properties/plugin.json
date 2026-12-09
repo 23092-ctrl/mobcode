@@ -1,0 +1,28 @@
+{
+  "id": "properties",
+  "name": "Properties / .env",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Fichiers .env, .ini et properties.",
+  "extensions": [
+    "properties",
+    "env",
+    "ini",
+    "cfg",
+    "conf"
+  ],
+  "highlight": "ini",
+  "comment": {
+    "line": "#"
+  },
+  "filenames": [
+    ".env",
+    ".env.local",
+    ".editorconfig"
+  ],
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "general"
+  ]
+}

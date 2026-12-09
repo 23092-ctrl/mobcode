@@ -1,0 +1,23 @@
+{
+  "id": "google-play",
+  "name": "Google Play (fastlane)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Signature et upload sur la machine distante (le keystore ne doit jamais être sur le téléphone en clair).",
+  "packages": [],
+  "tasks": [
+    {
+      "id": "internal",
+      "label": "Publier en test interne",
+      "command": "fastlane supply --aab build/app/outputs/bundle/release/app-release.aab --track internal",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect": [
+    "fastlane/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

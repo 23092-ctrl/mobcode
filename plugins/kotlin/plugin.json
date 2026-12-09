@@ -1,0 +1,40 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Langage moderne d'Android et du backend JVM.",
+  "extensions": [
+    "kt",
+    "kts"
+  ],
+  "highlight": "kotlin",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "kotlin-language-server",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then { command -v java >/dev/null || apk add --no-cache openjdk21-jre-headless; } && apk add --no-cache unzip && { command -v curl >/dev/null || apk add --no-cache curl; } && curl -fL --retry 3 -o /tmp/kls.zip https://github.com/fwcd/kotlin-language-server/releases/latest/download/server.zip && rm -rf /opt/kotlin-language-server && unzip -q /tmp/kls.zip -d /opt && mv /opt/server /opt/kotlin-language-server && ln -sf /opt/kotlin-language-server/bin/kotlin-language-server /usr/local/bin/kotlin-language-server && rm /tmp/kls.zip; else echo 'Installez kotlin-language-server : https://github.com/fwcd/kotlin-language-server'; exit 1; fi"
+  },
+  "packages": [
+    "openjdk21"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter le script",
+      "command": "kotlinc -script ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "mobile",
+    "backend"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "svelte-sfc",
+  "name": "Svelte",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Composants Svelte.",
+  "extensions": [
+    "svelte"
+  ],
+  "highlight": "xml",
+  "comment": {
+    "block": [
+      "<!--",
+      "-->"
+    ]
+  },
+  "lsp": {
+    "command": "svelteserver",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g svelte-language-server typescript@6"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "web"
+  ]
+}

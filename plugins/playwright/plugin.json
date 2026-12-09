@@ -1,0 +1,37 @@
+{
+  "id": "playwright",
+  "name": "Playwright (tests E2E)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Tests de bout en bout dans de vrais navigateurs (sur l'hôte).",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "playwright.config.ts",
+    "playwright.config.js"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "Tests E2E (distant)",
+      "command": "npx playwright test",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "report",
+      "label": "Rapport HTML (aperçu)",
+      "command": "npx playwright show-report --host 0.0.0.0",
+      "scope": "project",
+      "target": "remote",
+      "background": true
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

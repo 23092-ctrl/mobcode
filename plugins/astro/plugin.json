@@ -1,0 +1,36 @@
+{
+  "id": "astro",
+  "name": "Astro",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Sites web rapides orientés contenu.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "astro.config.mjs",
+    "astro.config.ts"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "astro dev",
+      "command": "npx astro dev --host 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "astro build",
+      "command": "npx astro build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web"
+  ]
+}

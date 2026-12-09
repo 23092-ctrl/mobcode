@@ -1,0 +1,37 @@
+{
+  "id": "jupyter",
+  "name": "Jupyter",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Notebooks interactifs.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "*.ipynb"
+  ],
+  "packages": [
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "lab",
+      "label": "JupyterLab",
+      "command": "python3 -m jupyter lab --ip 0.0.0.0 --no-browser --allow-root",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "execute",
+      "label": "Exécuter les notebooks",
+      "command": "python3 -m jupyter nbconvert --to notebook --execute --inplace *.ipynb",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "data",
+    "ai"
+  ]
+}

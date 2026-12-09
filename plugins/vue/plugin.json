@@ -1,0 +1,37 @@
+{
+  "id": "vue",
+  "name": "Vue.js",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Framework web progressif.",
+  "extends": [
+    "javascript",
+    "typescript",
+    "vue-sfc"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "Serveur de dev",
+      "command": "npm run dev -- --host 0.0.0.0 --port 5173",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "npm run build",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "\"vue\"",
+  "categories": [
+    "web"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "yaml",
+  "name": "YAML",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Configuration (CI, Kubernetes, Compose…).",
+  "extensions": [
+    "yaml",
+    "yml"
+  ],
+  "highlight": "yaml",
+  "comment": {
+    "line": "#"
+  },
+  "lsp": {
+    "command": "yaml-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g yaml-language-server"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "devops"
+  ]
+}

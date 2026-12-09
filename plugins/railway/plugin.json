@@ -1,0 +1,23 @@
+{
+  "id": "railway",
+  "name": "Railway (CLI)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "up",
+      "label": "railway up",
+      "command": "npx --yes @railway/cli up",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

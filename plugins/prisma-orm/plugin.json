@@ -1,0 +1,35 @@
+{
+  "id": "prisma-orm",
+  "name": "Prisma ORM",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "ORM TypeScript typé.",
+  "extends": [
+    "prisma",
+    "typescript"
+  ],
+  "detect": [
+    "prisma/"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "generate",
+      "label": "prisma generate",
+      "command": "npx prisma generate",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "migrate",
+      "label": "prisma migrate dev",
+      "command": "npx prisma migrate dev",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "database",
+    "backend"
+  ]
+}

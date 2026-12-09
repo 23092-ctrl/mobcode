@@ -1,0 +1,67 @@
+{
+  "id": "cmake",
+  "name": "CMake",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Projets C/C++ CMake : configuration Ninja, build parallèle, CTest, et compile_commands.json pour l'intelligence de code sur tout le projet.",
+  "extends": [
+    "c",
+    "cpp"
+  ],
+  "detect": [
+    "CMakeLists.txt"
+  ],
+  "packages": [
+    "cmake",
+    "samurai",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "configure",
+      "label": "Configurer (Debug, compile_commands)",
+      "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "Compiler",
+      "command": "cmake --build build -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests (CTest)",
+      "command": "ctest --test-dir build --output-on-failure -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "release",
+      "label": "Build Release",
+      "command": "cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build-release -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "clean",
+      "label": "Nettoyer",
+      "command": "rm -rf build build-release",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ],
+  "prepare": [
+    {
+      "label": "Configurer CMake (compile_commands.json pour clangd)",
+      "check": "[ -f build/compile_commands.json ]",
+      "run": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json"
+    }
+  ]
+}

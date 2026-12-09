@@ -1,0 +1,39 @@
+{
+  "id": "redis-local",
+  "name": "Redis / Valkey local",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Cache / file de messages local pour le développement.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "redis"
+  ],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "Démarrer Redis (127.0.0.1:6379)",
+      "command": "redis-server --bind 127.0.0.1 --daemonize yes --dir /tmp && for i in $(seq 1 50); do redis-cli ping 2>/dev/null && exit 0; sleep 0.2; done; echo 'Redis ne répond pas'; exit 1",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "stop",
+      "label": "Arrêter",
+      "command": "redis-cli shutdown nosave",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "cli",
+      "label": "Console redis-cli",
+      "command": "redis-cli",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "database",
+    "backend"
+  ]
+}

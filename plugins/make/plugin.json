@@ -1,0 +1,55 @@
+{
+  "id": "make",
+  "name": "Make",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Projets Make : build parallèle et compile_commands.json via bear pour clangd.",
+  "extends": [
+    "c",
+    "cpp",
+    "makefile"
+  ],
+  "detect": [
+    "Makefile",
+    "makefile",
+    "GNUmakefile"
+  ],
+  "packages": [
+    "build-base",
+    "bear"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "make",
+      "command": "make -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "make test",
+      "command": "make test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "clean",
+      "label": "make clean",
+      "command": "make clean",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "compdb",
+      "label": "Générer compile_commands.json (bear)",
+      "command": "make clean && bear -- make -j\"$(nproc)\"",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ]
+}

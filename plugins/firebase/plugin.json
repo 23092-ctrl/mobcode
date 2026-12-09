@@ -1,0 +1,26 @@
+{
+  "id": "firebase",
+  "name": "Firebase Hosting",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "firebase deploy",
+      "command": "npx --yes firebase-tools deploy",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "firebase.json"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

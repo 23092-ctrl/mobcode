@@ -1,0 +1,44 @@
+{
+  "id": "aider",
+  "name": "Aider",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Pair programming IA avec commits git automatiques. Installation lourde : préférez un projet SSH sur un petit téléphone.",
+  "extends": [],
+  "detect": [
+    ".aider.conf.yml"
+  ],
+  "packages": [
+    "python3",
+    "pipx",
+    "git",
+    "build-base",
+    "python3-dev"
+  ],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "Lancer Aider (pair programming)",
+      "command": "aider",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "commit",
+      "label": "Aider : message de commit",
+      "command": "aider --commit",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Installer Aider (pipx)",
+      "check": "command -v aider",
+      "run": "pipx install aider-chat && pipx ensurepath"
+    }
+  ]
+}

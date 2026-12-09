@@ -1,0 +1,30 @@
+{
+  "id": "xml",
+  "name": "XML",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Documents et configuration XML.",
+  "extensions": [
+    "xml",
+    "xsd",
+    "svg",
+    "plist"
+  ],
+  "highlight": "xml",
+  "comment": {
+    "block": [
+      "<!--",
+      "-->"
+    ]
+  },
+  "lsp": {
+    "command": "lemminx",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then { command -v java >/dev/null || apk add --no-cache openjdk21-jre-headless; } && mkdir -p /opt && { command -v curl >/dev/null || apk add --no-cache curl; } && curl -fL --retry 3 -o /opt/lemminx.jar https://repo.eclipse.org/content/repositories/lemminx-releases/org/eclipse/lemminx/org.eclipse.lemminx/0.31.2/org.eclipse.lemminx-0.31.2-uber.jar && printf '#!/bin/sh\\nexec java -jar /opt/lemminx.jar \"$@\"\\n' > /usr/local/bin/lemminx && chmod +x /usr/local/bin/lemminx; else echo 'Installez lemminx : https://github.com/eclipse/lemminx'; exit 1; fi"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "general"
+  ]
+}

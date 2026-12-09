@@ -1,0 +1,33 @@
+{
+  "id": "solidity",
+  "name": "Solidity",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Smart contracts Ethereum.",
+  "extensions": [
+    "sol"
+  ],
+  "highlight": "javascript",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "nomicfoundation-solidity-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g @nomicfoundation/solidity-language-server"
+  },
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [],
+  "categories": [
+    "blockchain"
+  ]
+}

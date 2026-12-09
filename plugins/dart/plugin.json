@@ -1,0 +1,61 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Le langage de Flutter.",
+  "extensions": [
+    "dart"
+  ],
+  "highlight": "dart",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "dart",
+    "args": [
+      "language-server",
+      "--protocol=lsp"
+    ],
+    "install": "if command -v apk >/dev/null; then echo 'Le SDK Dart n'\\''est pas disponible pour Alpine Linux ARM64 (téléphone). Utilisez un projet SSH sur un serveur avec Dart ou Flutter. La complétion de base reste active.'; exit 1; else echo 'Le serveur fait partie du SDK Dart : installez Dart ou Flutter.'; exit 1; fi"
+  },
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "dart run (distant)",
+      "command": "dart run ${file}",
+      "scope": "file",
+      "target": "remote"
+    },
+    {
+      "id": "test",
+      "label": "dart test",
+      "command": "dart test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "analyze",
+      "label": "dart analyze",
+      "command": "dart analyze",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "mobile",
+    "web"
+  ],
+  "prepare": [
+    {
+      "label": "pub get",
+      "check": "[ ! -f pubspec.yaml ] || [ .dart_tool/package_config.json -nt pubspec.yaml ]",
+      "run": "flutter pub get 2>/dev/null || dart pub get"
+    }
+  ]
+}

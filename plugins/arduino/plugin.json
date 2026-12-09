@@ -1,0 +1,31 @@
+{
+  "id": "arduino",
+  "name": "Arduino",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Microcontrôleurs Arduino.",
+  "extensions": [
+    "ino"
+  ],
+  "highlight": "cpp",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "clangd",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache cmd:clangd; else sudo apt-get install -y clangd; fi"
+  },
+  "packages": [
+    "cmd:clangd"
+  ],
+  "tasks": [],
+  "categories": [
+    "embedded",
+    "systems"
+  ]
+}

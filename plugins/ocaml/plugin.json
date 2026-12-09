@@ -1,0 +1,49 @@
+{
+  "id": "ocaml",
+  "name": "OCaml",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Fonctionnel typé et rapide.",
+  "extensions": [
+    "ml",
+    "mli"
+  ],
+  "highlight": "ocaml",
+  "comment": {
+    "block": [
+      "(*",
+      "*)"
+    ]
+  },
+  "detect": [
+    "dune-project"
+  ],
+  "lsp": {
+    "command": "ocamllsp",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache opam ocaml build-base bash && { [ -d ~/.opam ] || opam init -y --disable-sandboxing --bare && opam switch create default ocaml-system -y; } && opam install -y --switch=default ocaml-lsp-server && ln -sf \"$(opam var --switch=default bin)/ocamllsp\" /usr/local/bin/ocamllsp; else opam install -y ocaml-lsp-server; fi"
+  },
+  "packages": [
+    "ocaml",
+    "opam"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "ocaml ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "dune build",
+      "command": "dune build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general"
+  ]
+}

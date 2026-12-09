@@ -1,0 +1,31 @@
+{
+  "id": "markdown",
+  "name": "Markdown",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Documentation et notes.",
+  "extensions": [
+    "md",
+    "markdown",
+    "mdx"
+  ],
+  "highlight": "markdown",
+  "comment": {
+    "block": [
+      "<!--",
+      "-->"
+    ]
+  },
+  "lsp": {
+    "command": "remark-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g remark-language-server remark remark-preset-lint-recommended"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "docs"
+  ]
+}

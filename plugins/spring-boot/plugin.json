@@ -1,0 +1,38 @@
+{
+  "id": "spring-boot",
+  "name": "Spring Boot",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Applications Java/Kotlin d'entreprise.",
+  "extends": [
+    "java",
+    "kotlin"
+  ],
+  "detect": [
+    "pom.xml",
+    "build.gradle",
+    "build.gradle.kts"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "bootRun (distant)",
+      "command": "./gradlew bootRun || ./mvnw spring-boot:run",
+      "scope": "project",
+      "target": "remote",
+      "background": true
+    },
+    {
+      "id": "test",
+      "label": "Tests (distant)",
+      "command": "./gradlew test || ./mvnw test",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "spring",
+  "categories": [
+    "backend"
+  ]
+}

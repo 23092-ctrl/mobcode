@@ -1,0 +1,29 @@
+{
+  "id": "prisma",
+  "name": "Prisma",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Schémas Prisma ORM.",
+  "extensions": [
+    "prisma"
+  ],
+  "highlight": "graphql",
+  "comment": {
+    "line": "//"
+  },
+  "lsp": {
+    "command": "prisma-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g @prisma/language-server"
+  },
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [],
+  "categories": [
+    "database"
+  ]
+}

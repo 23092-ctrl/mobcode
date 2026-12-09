@@ -1,0 +1,56 @@
+{
+  "id": "d",
+  "name": "D",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Langage système moderne (LDC, dub).",
+  "extensions": [
+    "d",
+    "di"
+  ],
+  "highlight": "d",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "dub.json",
+    "dub.sdl"
+  ],
+  "packages": [
+    "ldc",
+    "dub",
+    "build-base",
+    "zlib-dev"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter (LDC)",
+      "command": "ldc2 -of=/tmp/${fileStem} ${file} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "dub",
+      "label": "dub run",
+      "command": "dub run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "dub test",
+      "command": "dub test",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "systems",
+    "general"
+  ]
+}

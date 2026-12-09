@@ -1,0 +1,41 @@
+{
+  "id": "crystal",
+  "name": "Crystal",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Syntaxe Ruby, performances natives.",
+  "extensions": [
+    "cr"
+  ],
+  "highlight": "crystal",
+  "comment": {
+    "line": "#"
+  },
+  "detect": [
+    "shard.yml"
+  ],
+  "packages": [
+    "crystal",
+    "shards"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "crystal run ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "spec",
+      "label": "crystal spec",
+      "command": "crystal spec",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "general"
+  ]
+}

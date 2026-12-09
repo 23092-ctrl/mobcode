@@ -1,0 +1,23 @@
+{
+  "id": "github-release",
+  "name": "GitHub Release",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Publie binaires/APK avec notes générées.",
+  "packages": [
+    "github-cli",
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "release",
+      "label": "Créer une release (tag courant)",
+      "command": "gh release create \"${TAG:-$(git describe --tags --abbrev=0)}\" --generate-notes ${RELEASE_FILES:-}",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

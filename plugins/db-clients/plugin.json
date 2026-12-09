@@ -1,0 +1,49 @@
+{
+  "id": "db-clients",
+  "name": "Clients de bases distantes",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Se connecter aux bases de staging/production (Supabase, Neon, PlanetScale, Upstash, Atlas…).",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "postgresql18-client",
+    "mariadb-client",
+    "redis",
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "psql",
+      "label": "PostgreSQL ($DATABASE_URL)",
+      "command": "psql \"${DATABASE_URL:?Définissez DATABASE_URL dans .mobcode/env}\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL / MariaDB ($MYSQL_URL)",
+      "command": "mariadb --protocol=TCP -h \"${MYSQL_HOST:?}\" -u \"${MYSQL_USER:-root}\" -p \"${MYSQL_DB:-}\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "redis",
+      "label": "Redis ($REDIS_URL)",
+      "command": "redis-cli -u \"${REDIS_URL:?}\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "mongo",
+      "label": "MongoDB ($MONGO_URL)",
+      "command": "npx --yes mongosh \"${MONGO_URL:?}\"",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "database"
+  ]
+}

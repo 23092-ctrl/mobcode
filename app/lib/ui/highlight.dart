@@ -1,0 +1,126 @@
+// Highlight grammars used by the plugin catalog. Only these are compiled
+// into the app (importing all 190 re_highlight grammars would bloat the APK).
+// A plugin whose `highlight` id is not listed here falls back to plain text.
+// Regenerate with the catalog (tools/gen_plugins.py) when adding languages.
+import 'package:re_highlight/re_highlight.dart';
+import 'package:re_highlight/languages/bash.dart';
+import 'package:re_highlight/languages/c.dart';
+import 'package:re_highlight/languages/clojure.dart';
+import 'package:re_highlight/languages/cpp.dart';
+import 'package:re_highlight/languages/csharp.dart';
+import 'package:re_highlight/languages/css.dart';
+import 'package:re_highlight/languages/dart.dart';
+import 'package:re_highlight/languages/dockerfile.dart';
+import 'package:re_highlight/languages/elixir.dart';
+import 'package:re_highlight/languages/erlang.dart';
+import 'package:re_highlight/languages/fsharp.dart';
+import 'package:re_highlight/languages/go.dart';
+import 'package:re_highlight/languages/graphql.dart';
+import 'package:re_highlight/languages/groovy.dart';
+import 'package:re_highlight/languages/haskell.dart';
+import 'package:re_highlight/languages/ini.dart';
+import 'package:re_highlight/languages/java.dart';
+import 'package:re_highlight/languages/javascript.dart';
+import 'package:re_highlight/languages/json.dart';
+import 'package:re_highlight/languages/julia.dart';
+import 'package:re_highlight/languages/kotlin.dart';
+import 'package:re_highlight/languages/glsl.dart';
+import 'package:re_highlight/languages/fortran.dart';
+import 'package:re_highlight/languages/ada.dart';
+import 'package:re_highlight/languages/nim.dart';
+import 'package:re_highlight/languages/crystal.dart';
+import 'package:re_highlight/languages/d.dart';
+import 'package:re_highlight/languages/matlab.dart';
+import 'package:re_highlight/languages/scheme.dart';
+import 'package:re_highlight/languages/lisp.dart';
+import 'package:re_highlight/languages/prolog.dart';
+import 'package:re_highlight/languages/verilog.dart';
+import 'package:re_highlight/languages/vhdl.dart';
+import 'package:re_highlight/languages/delphi.dart';
+import 'package:re_highlight/languages/tcl.dart';
+import 'package:re_highlight/languages/awk.dart';
+import 'package:re_highlight/languages/http.dart';
+import 'package:re_highlight/languages/latex.dart';
+import 'package:re_highlight/languages/lua.dart';
+import 'package:re_highlight/languages/makefile.dart';
+import 'package:re_highlight/languages/markdown.dart';
+import 'package:re_highlight/languages/nix.dart';
+import 'package:re_highlight/languages/ocaml.dart';
+import 'package:re_highlight/languages/perl.dart';
+import 'package:re_highlight/languages/php.dart';
+import 'package:re_highlight/languages/powershell.dart';
+import 'package:re_highlight/languages/protobuf.dart';
+import 'package:re_highlight/languages/python.dart';
+import 'package:re_highlight/languages/r.dart';
+import 'package:re_highlight/languages/ruby.dart';
+import 'package:re_highlight/languages/rust.dart';
+import 'package:re_highlight/languages/scala.dart';
+import 'package:re_highlight/languages/scss.dart';
+import 'package:re_highlight/languages/sql.dart';
+import 'package:re_highlight/languages/swift.dart';
+import 'package:re_highlight/languages/typescript.dart';
+import 'package:re_highlight/languages/x86asm.dart';
+import 'package:re_highlight/languages/xml.dart';
+import 'package:re_highlight/languages/yaml.dart';
+
+final Map<String, Mode> highlightModes = {
+  'bash': langBash,
+  'c': langC,
+  'clojure': langClojure,
+  'cpp': langCpp,
+  'csharp': langCsharp,
+  'css': langCss,
+  'dart': langDart,
+  'dockerfile': langDockerfile,
+  'elixir': langElixir,
+  'erlang': langErlang,
+  'fsharp': langFsharp,
+  'glsl': langGlsl,
+  'go': langGo,
+  'graphql': langGraphql,
+  'groovy': langGroovy,
+  'haskell': langHaskell,
+  'ini': langIni,
+  'http': langHttp,
+  'awk': langAwk,
+  'tcl': langTcl,
+  'delphi': langDelphi,
+  'vhdl': langVhdl,
+  'verilog': langVerilog,
+  'prolog': langProlog,
+  'lisp': langLisp,
+  'scheme': langScheme,
+  'matlab': langMatlab,
+  'd': langD,
+  'crystal': langCrystal,
+  'nim': langNim,
+  'ada': langAda,
+  'fortran': langFortran,
+  'java': langJava,
+  'javascript': langJavascript,
+  'json': langJson,
+  'julia': langJulia,
+  'kotlin': langKotlin,
+  'latex': langLatex,
+  'lua': langLua,
+  'makefile': langMakefile,
+  'markdown': langMarkdown,
+  'nix': langNix,
+  'ocaml': langOcaml,
+  'perl': langPerl,
+  'php': langPhp,
+  'powershell': langPowershell,
+  'protobuf': langProtobuf,
+  'python': langPython,
+  'r': langR,
+  'ruby': langRuby,
+  'rust': langRust,
+  'scala': langScala,
+  'scss': langScss,
+  'sql': langSql,
+  'swift': langSwift,
+  'typescript': langTypescript,
+  'x86asm': langX86Asm,
+  'xml': langXml,
+  'yaml': langYaml,
+};

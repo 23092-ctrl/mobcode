@@ -1,0 +1,34 @@
+{
+  "id": "angular",
+  "name": "Angular",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Framework web d'entreprise.",
+  "extends": [
+    "typescript"
+  ],
+  "detect": [
+    "angular.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "ng serve",
+      "command": "npx ng serve --host 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "ng build",
+      "command": "npx ng build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web"
+  ]
+}

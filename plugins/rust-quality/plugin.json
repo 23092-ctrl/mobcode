@@ -1,0 +1,65 @@
+{
+  "id": "rust-quality",
+  "name": "Rust : clippy, fmt, doc, bench",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Qualité Rust sur tout le workspace.",
+  "extends": [
+    "rust"
+  ],
+  "detect": [
+    "Cargo.toml"
+  ],
+  "packages": [
+    "rust",
+    "cargo"
+  ],
+  "tasks": [
+    {
+      "id": "clippy",
+      "label": "clippy (strict)",
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "fmt",
+      "label": "Vérifier le format",
+      "command": "cargo fmt --all -- --check",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "fmt-fix",
+      "label": "Formater",
+      "command": "cargo fmt --all",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "doc",
+      "label": "Documentation",
+      "command": "cargo doc --workspace --no-deps",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "bench",
+      "label": "Benchmarks (distant)",
+      "command": "cargo bench",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "check",
+      "label": "cargo check (rapide)",
+      "command": "cargo check --workspace --all-targets",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ]
+}

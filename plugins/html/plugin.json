@@ -1,0 +1,46 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Structure des pages web.",
+  "extensions": [
+    "html",
+    "htm",
+    "xhtml"
+  ],
+  "highlight": "xml",
+  "comment": {
+    "block": [
+      "<!--",
+      "-->"
+    ]
+  },
+  "detect": [
+    "index.html"
+  ],
+  "lsp": {
+    "command": "vscode-html-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g vscode-langservers-extracted"
+  },
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "preview",
+      "label": "Aperçu (serveur statique)",
+      "command": "npx --yes serve -l 5000 .",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "web"
+  ]
+}

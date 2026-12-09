@@ -1,0 +1,46 @@
+{
+  "id": "pandoc",
+  "name": "Pandoc (conversion de documents)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Convertit Markdown, reStructuredText, LaTeX, Word, EPUB…",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "pandoc-cli",
+    "typst"
+  ],
+  "tasks": [
+    {
+      "id": "html",
+      "label": "Markdown → HTML autonome",
+      "command": "pandoc -s --toc -o \"${fileDir}/${fileStem}.html\" ${file} && echo \"→ ${fileStem}.html\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "docx",
+      "label": "→ Word (.docx)",
+      "command": "pandoc -o \"${fileDir}/${fileStem}.docx\" ${file} && echo \"→ ${fileStem}.docx\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "epub",
+      "label": "→ EPUB",
+      "command": "pandoc -o \"${fileDir}/${fileStem}.epub\" ${file} && echo \"→ ${fileStem}.epub\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "pdf",
+      "label": "→ PDF (via Typst)",
+      "command": "pandoc --pdf-engine=typst -o \"${fileDir}/${fileStem}.pdf\" ${file} && echo \"→ ${fileStem}.pdf\"",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "docs"
+  ]
+}

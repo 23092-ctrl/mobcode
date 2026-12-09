@@ -1,0 +1,36 @@
+{
+  "id": "phoenix",
+  "name": "Elixir · Phoenix",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Web temps réel en Elixir.",
+  "extends": [
+    "elixir"
+  ],
+  "detect": [
+    "mix.exs"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "server",
+      "label": "phx.server",
+      "command": "mix phx.server",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "deps",
+      "label": "deps.get",
+      "command": "mix deps.get",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "phoenix",
+  "categories": [
+    "backend",
+    "web"
+  ]
+}

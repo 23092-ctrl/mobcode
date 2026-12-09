@@ -1,0 +1,26 @@
+{
+  "id": "love2d",
+  "name": "LÖVE (Lua)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Jeux 2D en Lua.",
+  "extends": [
+    "lua"
+  ],
+  "detect": [
+    "conf.lua"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "zip",
+      "label": "Empaqueter .love",
+      "command": "zip -9 -r game.love . -x '.git/*'",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "game"
+  ]
+}

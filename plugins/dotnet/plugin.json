@@ -1,0 +1,28 @@
+{
+  "id": "dotnet",
+  "name": "ASP.NET Core",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "ASP.NET Core.",
+  "extends": [
+    "csharp"
+  ],
+  "detect": [
+    "Program.cs"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "watch",
+      "label": "dotnet watch",
+      "command": "dotnet watch run --urls http://0.0.0.0:5000",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "backend",
+    "web"
+  ]
+}

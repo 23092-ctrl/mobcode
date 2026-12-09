@@ -1,0 +1,38 @@
+{
+  "id": "rspec",
+  "name": "RSpec / RuboCop",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Tests et lint Ruby.",
+  "extends": [
+    "ruby"
+  ],
+  "detect": [
+    ".rspec",
+    "spec/"
+  ],
+  "packages": [
+    "ruby",
+    "ruby-bundler"
+  ],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "rspec",
+      "command": "bundle exec rspec",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "lint",
+      "label": "rubocop",
+      "command": "bundle exec rubocop",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

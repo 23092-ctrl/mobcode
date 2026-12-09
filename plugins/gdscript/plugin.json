@@ -1,0 +1,45 @@
+{
+  "id": "gdscript",
+  "name": "GDScript",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Scripts du moteur Godot.",
+  "extensions": [
+    "gd"
+  ],
+  "highlight": "python",
+  "comment": {
+    "line": "#"
+  },
+  "lsp": {
+    "command": "python3",
+    "args": [
+      "-c",
+      "import os,socket,subprocess,sys,threading,time\nport=int(os.environ.get('GODOT_LSP_PORT','6005'));g=os.environ.get('GODOT','godot')\ndef conn():\n  try: return socket.create_connection(('127.0.0.1',port),timeout=1)\n  except OSError: return None\ns=conn()\nif s is None:\n  try: subprocess.Popen([g,'--headless','--editor','--path','.','--lsp-port',str(port)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n  except FileNotFoundError: sys.stderr.write('Godot introuvable : installez Godot 4 sur cet hote (variable GODOT)\\n');sys.exit(127)\n  for _ in range(90):\n    time.sleep(1);s=conn()\n    if s: break\nif s is None: sys.exit(1)\ns.settimeout(None)\ndef up():\n  while True:\n    b=sys.stdin.buffer.read1(65536)\n    if not b: break\n    s.sendall(b)\nthreading.Thread(target=up,daemon=True).start()\nwhile True:\n  d=s.recv(65536)\n  if not d: break\n  sys.stdout.buffer.write(d);sys.stdout.buffer.flush()\n"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache py3-pip; else true; fi"
+  },
+  "packages": [
+    "python3",
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "lint",
+      "label": "gdlint (fichier)",
+      "command": "gdlint ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "format",
+      "label": "gdformat (fichier)",
+      "command": "gdformat ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "game"
+  ]
+}

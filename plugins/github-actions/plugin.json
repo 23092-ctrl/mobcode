@@ -1,0 +1,33 @@
+{
+  "id": "github-actions",
+  "name": "GitHub Actions",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "github-cli"
+  ],
+  "tasks": [
+    {
+      "id": "run-workflow",
+      "label": "Lancer le workflow",
+      "command": "gh workflow run deploy.yml --ref \"$(git branch --show-current)\"",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "watch",
+      "label": "Suivre le run",
+      "command": "gh run watch",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect": [
+    ".github/workflows/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "pygame",
+  "name": "Pygame",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Jeux en Python, jouables dans l'aperçu via pygbag (WebAssembly).",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [
+    "python3",
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "web",
+      "label": "Jouer dans l'aperçu (pygbag)",
+      "command": ".venv/bin/python -m pygbag --bind 0.0.0.0 --port 8000 .",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build-web",
+      "label": "Exporter en web (pygbag)",
+      "command": ".venv/bin/python -m pygbag --build .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "Exécuter (bureau, distant)",
+      "command": "python3 main.py",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "pygame",
+  "categories": [
+    "game"
+  ],
+  "prepare": [
+    {
+      "label": "Environnement Python (pygame système + pygbag)",
+      "check": "[ -x .venv/bin/python ] && .venv/bin/python -c 'import pygame, pygbag'",
+      "run": "python3 -m venv --system-site-packages .venv && apk add --no-cache py3-pygame >/dev/null 2>&1; .venv/bin/python -m pip install -q pygbag"
+    }
+  ]
+}

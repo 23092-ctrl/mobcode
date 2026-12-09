@@ -1,0 +1,45 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Programmation fonctionnelle pure.",
+  "extensions": [
+    "hs",
+    "lhs"
+  ],
+  "highlight": "haskell",
+  "comment": {
+    "line": "--",
+    "block": [
+      "{-",
+      "-}"
+    ]
+  },
+  "detect": [
+    "stack.yaml"
+  ],
+  "lsp": {
+    "command": "haskell-language-server-wrapper",
+    "args": [
+      "--lsp"
+    ],
+    "install": "if command -v apk >/dev/null; then echo 'haskell-language-server n'\\''est pas disponible pour Alpine Linux ARM64 (téléphone). Utilisez un projet SSH sur un serveur Linux. La complétion de base reste active.'; exit 1; else ghcup install hls; fi"
+  },
+  "packages": [
+    "ghc",
+    "cabal"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "runghc",
+      "command": "runghc ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "mkdocs",
+  "name": "MkDocs",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Sites de documentation.",
+  "extends": [
+    "markdown"
+  ],
+  "detect": [
+    "mkdocs.yml"
+  ],
+  "packages": [
+    "mkdocs",
+    "mkdocs-material",
+    "py3-regex"
+  ],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "mkdocs serve",
+      "command": "python3 -m mkdocs serve -a 0.0.0.0:8000",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "mkdocs build",
+      "command": "python3 -m mkdocs build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "docs"
+  ]
+}

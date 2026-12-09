@@ -1,0 +1,54 @@
+{
+  "id": "pnpm",
+  "name": "pnpm",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Gestionnaire de paquets efficace pour monorepos (workspaces).",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "install",
+      "label": "pnpm install",
+      "command": "npx --yes pnpm install",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "Build (tous les paquets)",
+      "command": "npx --yes pnpm -r build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests (tous les paquets)",
+      "command": "npx --yes pnpm -r test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "dev",
+      "label": "pnpm dev",
+      "command": "npx --yes pnpm dev",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

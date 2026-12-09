@@ -1,0 +1,54 @@
+{
+  "id": "adb",
+  "name": "ADB (appareils Android)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Débogage sans fil d'un autre téléphone (ou du même, via « Débogage sans fil ») : installer, logs, shell.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "android-tools"
+  ],
+  "tasks": [
+    {
+      "id": "pair",
+      "label": "Associer (débogage sans fil)",
+      "command": "adb pair ${ADB_PAIR:?Définissez ADB_PAIR=ip:port}",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "connect",
+      "label": "Se connecter",
+      "command": "adb connect ${ADB_DEVICE:?Définissez ADB_DEVICE=ip:port} && adb devices -l",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "install",
+      "label": "Installer l'APK ouvert",
+      "command": "adb install -r ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "logcat",
+      "label": "Logcat (erreurs)",
+      "command": "adb logcat '*:E'",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "shell",
+      "label": "Shell de l'appareil",
+      "command": "adb shell",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "mobile",
+    "embedded"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "vercel --prod",
+      "command": "npx --yes vercel deploy --prod",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "vercel.json",
+    ".vercel/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

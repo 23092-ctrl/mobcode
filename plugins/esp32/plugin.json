@@ -1,0 +1,56 @@
+{
+  "id": "esp32",
+  "name": "ESP32 / ESP8266 (esptool)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Outils Espressif. Le port USB n'est pas accessible depuis Android : flash via un hôte SSH.",
+  "extends": [],
+  "detect": [
+    "sdkconfig",
+    "sdkconfig.defaults"
+  ],
+  "packages": [
+    "python3",
+    "pipx"
+  ],
+  "tasks": [
+    {
+      "id": "chip",
+      "label": "Infos de la puce (distant)",
+      "command": "esptool --port ${PORT:-/dev/ttyUSB0} chip-id",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "image",
+      "label": "Analyser une image firmware",
+      "command": "esptool image-info ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "idf-build",
+      "label": "ESP-IDF : idf.py build (distant)",
+      "command": "idf.py build",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "idf-flash",
+      "label": "ESP-IDF : flash + moniteur (distant)",
+      "command": "idf.py -p ${PORT:-/dev/ttyUSB0} flash monitor",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "embedded"
+  ],
+  "prepare": [
+    {
+      "label": "Installer esptool",
+      "check": "command -v esptool",
+      "run": "pipx install esptool && pipx ensurepath"
+    }
+  ]
+}

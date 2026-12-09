@@ -1,0 +1,35 @@
+{
+  "id": "phpunit",
+  "name": "PHPUnit",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Tests PHP.",
+  "extends": [
+    "php"
+  ],
+  "detect": [
+    "phpunit.xml",
+    "phpunit.xml.dist"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "vendor/bin/phpunit --colors=always",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "file",
+      "label": "Tests du fichier",
+      "command": "vendor/bin/phpunit --colors=always ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

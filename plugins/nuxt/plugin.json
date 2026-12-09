@@ -1,0 +1,38 @@
+{
+  "id": "nuxt",
+  "name": "Nuxt",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Vue full-stack.",
+  "extends": [
+    "javascript",
+    "typescript",
+    "vue-sfc"
+  ],
+  "detect": [
+    "nuxt.config.ts",
+    "nuxt.config.js"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "nuxt dev",
+      "command": "npx nuxi dev --host 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "nuxt build",
+      "command": "npx nuxi build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web",
+    "backend"
+  ]
+}

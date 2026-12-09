@@ -1,0 +1,31 @@
+{
+  "id": "pre-commit",
+  "name": "pre-commit",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Hooks de qualité multi-langages avant chaque commit.",
+  "extends": [],
+  "detect": [
+    ".pre-commit-config.yaml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Lancer tous les hooks",
+      "command": "pre-commit run --all-files",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ],
+  "prepare": [
+    {
+      "label": "Installer pre-commit",
+      "check": "command -v pre-commit >/dev/null",
+      "run": "python3 -m pip install --user pre-commit"
+    }
+  ]
+}

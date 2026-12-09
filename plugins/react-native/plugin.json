@@ -1,0 +1,37 @@
+{
+  "id": "react-native",
+  "name": "React Native / Expo",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Apps mobiles React Native / Expo.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "app.json",
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "expo start (tunnel)",
+      "command": "npx expo start --tunnel",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "eas-build",
+      "label": "EAS build Android",
+      "command": "npx eas-cli build -p android --non-interactive",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "\"expo\"",
+  "categories": [
+    "mobile"
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "mobcode_core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ignore = "0.4.33"
+regex = "1.13.1"
+ropey = "1.6.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

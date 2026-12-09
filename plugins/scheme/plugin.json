@@ -1,0 +1,44 @@
+{
+  "id": "scheme",
+  "name": "Scheme",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Lisp minimaliste, enseignement (SICP).",
+  "extensions": [
+    "scm",
+    "ss",
+    "sld",
+    "sls"
+  ],
+  "highlight": "scheme",
+  "comment": {
+    "line": ";",
+    "block": [
+      "#|",
+      "|#"
+    ]
+  },
+  "packages": [
+    "guile"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter (Guile)",
+      "command": "guile --no-auto-compile ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "repl",
+      "label": "REPL Guile",
+      "command": "guile",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general",
+    "scripting"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Agent de code open source, compatible avec de nombreux fournisseurs de modèles (y compris Ollama local).",
+  "extends": [],
+  "detect": [
+    "opencode.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm",
+    "libgcc",
+    "libstdc++",
+    "ripgrep",
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "Lancer OpenCode (agent)",
+      "command": "opencode",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Installer OpenCode",
+      "check": "command -v opencode",
+      "run": "npm i -g opencode-ai"
+    }
+  ]
+}

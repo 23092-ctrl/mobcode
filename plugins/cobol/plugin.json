@@ -1,0 +1,40 @@
+{
+  "id": "cobol",
+  "name": "COBOL",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Applications de gestion et mainframe (GnuCOBOL).",
+  "extensions": [
+    "cob",
+    "cbl",
+    "cpy",
+    "cobol"
+  ],
+  "highlight": null,
+  "comment": {
+    "line": "*>"
+  },
+  "packages": [
+    "gnucobol"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter (format libre)",
+      "command": "cobc -x -free -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "run-fixed",
+      "label": "Compiler et exécuter (format fixe)",
+      "command": "cobc -x -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "general"
+  ]
+}

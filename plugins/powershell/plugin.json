@@ -1,0 +1,36 @@
+{
+  "id": "powershell",
+  "name": "PowerShell",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Automatisation Windows et multiplateforme.",
+  "extensions": [
+    "ps1",
+    "psm1",
+    "psd1"
+  ],
+  "highlight": "powershell",
+  "comment": {
+    "line": "#",
+    "block": [
+      "<#",
+      "#>"
+    ]
+  },
+  "packages": [
+    "powershell"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "pwsh ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "scripting",
+    "devops"
+  ]
+}

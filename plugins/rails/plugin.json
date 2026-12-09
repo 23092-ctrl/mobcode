@@ -1,0 +1,35 @@
+{
+  "id": "rails",
+  "name": "Ruby on Rails",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Ruby on Rails.",
+  "extends": [
+    "ruby"
+  ],
+  "detect": [
+    "config/routes.rb"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "server",
+      "label": "rails server",
+      "command": "bin/rails server -b 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "migrate",
+      "label": "db:migrate",
+      "command": "bin/rails db:migrate",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "web"
+  ]
+}

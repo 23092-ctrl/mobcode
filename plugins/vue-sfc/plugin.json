@@ -1,0 +1,34 @@
+{
+  "id": "vue-sfc",
+  "name": "Vue SFC",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Composants Vue monofichier.",
+  "extensions": [
+    "vue"
+  ],
+  "highlight": "xml",
+  "comment": {
+    "block": [
+      "<!--",
+      "-->"
+    ]
+  },
+  "lsp": {
+    "command": "vue-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g @vue/language-server typescript@6",
+    "init_options": {
+      "typescript": {
+        "tsdk": "${npmGlobalRoot}/typescript/lib"
+      }
+    }
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "web"
+  ]
+}

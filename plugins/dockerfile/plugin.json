@@ -1,0 +1,30 @@
+{
+  "id": "dockerfile",
+  "name": "Dockerfile",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Images de conteneurs.",
+  "extensions": [
+    "dockerfile"
+  ],
+  "highlight": "dockerfile",
+  "comment": {
+    "line": "#"
+  },
+  "filenames": [
+    "Dockerfile",
+    "Containerfile"
+  ],
+  "lsp": {
+    "command": "docker-langserver",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g dockerfile-language-server-nodejs"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "devops"
+  ]
+}

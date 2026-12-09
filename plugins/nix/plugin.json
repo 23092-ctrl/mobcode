@@ -1,0 +1,31 @@
+{
+  "id": "nix",
+  "name": "Nix",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Environnements reproductibles.",
+  "extensions": [
+    "nix"
+  ],
+  "highlight": "nix",
+  "comment": {
+    "line": "#",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "filenames": [
+    "flake.lock"
+  ],
+  "lsp": {
+    "command": "nil",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache nil; else nix profile install nixpkgs#nil; fi"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "devops"
+  ]
+}

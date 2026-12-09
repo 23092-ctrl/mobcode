@@ -1,0 +1,58 @@
+{
+  "id": "poetry",
+  "name": "Poetry",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Dépendances et packaging Python avec Poetry.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "poetry.lock",
+    "pyproject.toml"
+  ],
+  "packages": [
+    "poetry"
+  ],
+  "tasks": [
+    {
+      "id": "install",
+      "label": "poetry install",
+      "command": "poetry install",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "poetry run pytest",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "Exécuter le fichier",
+      "command": "poetry run python ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "poetry build",
+      "command": "poetry build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ],
+  "detect_contains": "tool.poetry",
+  "prepare": [
+    {
+      "label": "poetry install",
+      "check": "[ -d .venv ] && [ ! poetry.lock -nt .venv ]",
+      "run": "poetry config virtualenvs.in-project true && poetry install && touch .venv"
+    }
+  ]
+}

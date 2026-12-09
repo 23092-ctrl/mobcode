@@ -1,0 +1,37 @@
+{
+  "id": "docker-compose",
+  "name": "Docker Compose",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Applications multi-conteneurs.",
+  "extends": [
+    "yaml",
+    "dockerfile"
+  ],
+  "detect": [
+    "docker-compose.yml",
+    "compose.yaml",
+    "compose.yml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "up",
+      "label": "compose up (distant)",
+      "command": "docker compose up -d --build",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "logs",
+      "label": "compose logs",
+      "command": "docker compose logs -f --tail 200",
+      "scope": "project",
+      "target": "remote",
+      "background": true
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

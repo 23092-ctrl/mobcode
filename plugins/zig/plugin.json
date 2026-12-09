@@ -1,0 +1,45 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Programmation système simple et explicite.",
+  "extensions": [
+    "zig",
+    "zon"
+  ],
+  "highlight": "rust",
+  "comment": {
+    "line": "//"
+  },
+  "detect": [
+    "build.zig"
+  ],
+  "lsp": {
+    "command": "zls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache zls; else echo 'Installez zls : https://github.com/zigtools/zls'; exit 1; fi"
+  },
+  "packages": [
+    "zig"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "zig run",
+      "command": "zig run ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "zig build",
+      "command": "zig build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "systems"
+  ]
+}

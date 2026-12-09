@@ -1,0 +1,52 @@
+{
+  "id": "fpm",
+  "name": "fpm (Fortran)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Projets Fortran modernes : build, tests, dépendances.",
+  "extends": [
+    "fortran"
+  ],
+  "detect": [
+    "fpm.toml"
+  ],
+  "packages": [
+    "gfortran",
+    "git",
+    "pipx"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "fpm run",
+      "command": "fpm run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "fpm test",
+      "command": "fpm test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "fpm build",
+      "command": "fpm build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "data",
+    "systems"
+  ],
+  "prepare": [
+    {
+      "label": "Installer fpm (Fortran Package Manager)",
+      "check": "command -v fpm",
+      "run": "pipx install fpm && ln -sf $HOME/.local/bin/fpm /usr/local/bin/fpm"
+    }
+  ]
+}

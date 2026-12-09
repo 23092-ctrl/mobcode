@@ -1,0 +1,53 @@
+{
+  "id": "prettier",
+  "name": "Prettier",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Formateur de code (JS, TS, CSS, HTML, JSON, Markdown).",
+  "extends": [
+    "javascript",
+    "typescript",
+    "css",
+    "html",
+    "json",
+    "markdown"
+  ],
+  "detect": [
+    ".prettierrc",
+    ".prettierrc.json",
+    "prettier.config.js",
+    ".prettierrc.js",
+    ".prettierrc.mjs"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "check",
+      "label": "Vérifier le format",
+      "command": "npx prettier --check .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "write",
+      "label": "Formater tout",
+      "command": "npx prettier --write .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "file",
+      "label": "Formater le fichier",
+      "command": "npx prettier --write ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

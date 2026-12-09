@@ -1,0 +1,56 @@
+{
+  "id": "gradle",
+  "name": "Gradle",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Projets Gradle (Java, Kotlin, Groovy), wrapper du projet utilisé en priorité.",
+  "extends": [
+    "java",
+    "kotlin",
+    "groovy"
+  ],
+  "detect": [
+    "build.gradle",
+    "build.gradle.kts",
+    "settings.gradle",
+    "settings.gradle.kts"
+  ],
+  "packages": [
+    "gradle",
+    "openjdk21"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Build",
+      "command": "if [ -x ./gradlew ]; then ./gradlew build; else gradle build; fi",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "if [ -x ./gradlew ]; then ./gradlew test; else gradle test; fi",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "tasks",
+      "label": "Lister les tâches",
+      "command": "if [ -x ./gradlew ]; then ./gradlew tasks; else gradle tasks; fi",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "deps",
+      "label": "Dépendances",
+      "command": "if [ -x ./gradlew ]; then ./gradlew dependencies; else gradle dependencies; fi",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

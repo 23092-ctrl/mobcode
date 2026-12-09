@@ -1,0 +1,5 @@
+core/target/
+app/android/app/src/main/jniLibs/*/libmobcode_core.so
+.DS_Store
+tools/.cache/
+tools/conformance/.templates/

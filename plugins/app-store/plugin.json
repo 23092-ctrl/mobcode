@@ -1,0 +1,20 @@
+{
+  "id": "app-store",
+  "name": "App Store / TestFlight (fastlane)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Signature et upload sur un Mac distant (SSH).",
+  "packages": [],
+  "tasks": [
+    {
+      "id": "beta",
+      "label": "Envoyer sur TestFlight",
+      "command": "fastlane beta",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

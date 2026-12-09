@@ -1,0 +1,71 @@
+{
+  "id": "python",
+  "name": "Python",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Langage polyvalent : scripts, web, data science, IA.",
+  "extensions": [
+    "py",
+    "pyi",
+    "pyw"
+  ],
+  "highlight": "python",
+  "comment": {
+    "line": "#",
+    "block": [
+      "\"\"\"",
+      "\"\"\""
+    ]
+  },
+  "detect": [
+    "pyproject.toml",
+    "requirements.txt",
+    "setup.py",
+    "Pipfile"
+  ],
+  "lsp": {
+    "command": "pylsp",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache py3-lsp-server; else python3 -m pip install --user python-lsp-server; fi"
+  },
+  "packages": [
+    "python3",
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter le fichier",
+      "command": "python3 ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests (pytest)",
+      "command": "python3 -m pytest",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "venv",
+      "label": "Créer un venv",
+      "command": "python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general",
+    "backend",
+    "data",
+    "scripting"
+  ],
+  "prepare": [
+    {
+      "label": "Créer l'environnement Python (.venv) et installer requirements.txt",
+      "check": "[ ! -f requirements.txt ] || [ .venv/.mobcode-deps -nt requirements.txt ]",
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && .venv/bin/python -m pip install -r requirements.txt && touch .venv/.mobcode-deps"
+    }
+  ]
+}

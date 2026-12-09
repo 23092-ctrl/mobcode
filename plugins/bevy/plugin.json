@@ -1,0 +1,34 @@
+{
+  "id": "bevy",
+  "name": "Bevy (Rust)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Moteur de jeu ECS en Rust.",
+  "extends": [
+    "rust"
+  ],
+  "detect": [
+    "Cargo.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "check",
+      "label": "cargo check",
+      "command": "cargo check",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "run",
+      "label": "Lancer (bureau, distant)",
+      "command": "cargo run",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "bevy",
+  "categories": [
+    "game"
+  ]
+}

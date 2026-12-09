@@ -1,0 +1,43 @@
+{
+  "id": "clojure",
+  "name": "Clojure",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Lisp moderne sur la JVM.",
+  "extensions": [
+    "clj",
+    "cljs",
+    "cljc",
+    "edn"
+  ],
+  "highlight": "clojure",
+  "comment": {
+    "line": ";"
+  },
+  "detect": [
+    "deps.edn",
+    "project.clj"
+  ],
+  "lsp": {
+    "command": "clojure-lsp",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then { command -v java >/dev/null || apk add --no-cache openjdk21-jre-headless; } && mkdir -p /opt && { command -v curl >/dev/null || apk add --no-cache curl; } && curl -fL --retry 3 -o /opt/clojure-lsp.jar https://github.com/clojure-lsp/clojure-lsp/releases/latest/download/clojure-lsp-standalone.jar && printf '#!/bin/sh\\nexec java -jar /opt/clojure-lsp.jar \"$@\"\\n' > /usr/local/bin/clojure-lsp && chmod +x /usr/local/bin/clojure-lsp; else echo 'Installez clojure-lsp : https://clojure-lsp.io'; exit 1; fi"
+  },
+  "packages": [
+    "openjdk21",
+    "clojure"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "clojure -M ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general",
+    "backend"
+  ]
+}

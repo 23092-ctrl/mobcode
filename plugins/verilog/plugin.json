@@ -1,0 +1,53 @@
+{
+  "id": "verilog",
+  "name": "Verilog / SystemVerilog",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Conception matérielle FPGA/ASIC : simulation Icarus, lint Verilator.",
+  "extensions": [
+    "v",
+    "sv",
+    "svh",
+    "vh"
+  ],
+  "highlight": "verilog",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "packages": [
+    "iverilog",
+    "verilator",
+    "verilator-dev"
+  ],
+  "tasks": [
+    {
+      "id": "sim",
+      "label": "Simuler (Icarus Verilog)",
+      "command": "iverilog -g2012 -o /tmp/${fileStem}.vvp ${file} && vvp /tmp/${fileStem}.vvp",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "lint",
+      "label": "Lint (Verilator)",
+      "command": "verilator --lint-only -Wall ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "wave",
+      "label": "Simuler et garder le VCD (dumpfile)",
+      "command": "cd ${fileDir} && iverilog -g2012 -o /tmp/${fileStem}.vvp ${file} && vvp /tmp/${fileStem}.vvp && ls *.vcd",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "embedded",
+    "systems"
+  ]
+}

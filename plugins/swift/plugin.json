@@ -1,0 +1,39 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Applications Apple (compilation sur un Mac distant).",
+  "extensions": [
+    "swift"
+  ],
+  "highlight": "swift",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "Package.swift"
+  ],
+  "lsp": {
+    "command": "sourcekit-lsp",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then echo 'Swift n'\\''est pas disponible pour Alpine Linux ARM64 (téléphone). Utilisez un projet SSH sur un serveur Linux ou macOS. La complétion de base reste active.'; exit 1; else echo 'sourcekit-lsp est fourni avec la toolchain Swift : https://swift.org/install'; exit 1; fi"
+  },
+  "packages": [],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "swift build (distant)",
+      "command": "swift build",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "mobile"
+  ]
+}

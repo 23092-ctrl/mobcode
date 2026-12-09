@@ -1,0 +1,56 @@
+{
+  "id": "pytest",
+  "name": "pytest",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Tests Python : suite complète, fichier courant, couverture.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "pytest.ini",
+    "conftest.py",
+    "tests/"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "Tous les tests",
+      "command": "python3 -m pytest -q",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "file",
+      "label": "Tests du fichier",
+      "command": "python3 -m pytest -q ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "cov",
+      "label": "Couverture",
+      "command": "python3 -m pytest --cov -q",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "failed",
+      "label": "Relancer les échecs",
+      "command": "python3 -m pytest --lf -q",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ],
+  "prepare": [
+    {
+      "label": "Installer pytest",
+      "check": "python3 -m pytest --version >/dev/null 2>&1",
+      "run": "python3 -m pip install pytest pytest-cov"
+    }
+  ]
+}

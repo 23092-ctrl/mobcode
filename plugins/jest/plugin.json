@@ -1,0 +1,47 @@
+{
+  "id": "jest",
+  "name": "Jest",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Tests JavaScript/TypeScript.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "jest.config.js",
+    "jest.config.ts",
+    "jest.config.mjs"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "npx jest",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "file",
+      "label": "Tests du fichier",
+      "command": "npx jest ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "cov",
+      "label": "Couverture",
+      "command": "npx jest --coverage",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "csharp",
+  "name": "C#",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": ".NET : web, desktop et jeux (Unity).",
+  "extensions": [
+    "cs",
+    "csx"
+  ],
+  "highlight": "csharp",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "*.csproj"
+  ],
+  "lsp": {
+    "command": "csharp-ls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache dotnet10-sdk && dotnet tool update --tool-path /usr/local/bin csharp-ls; else dotnet tool update -g csharp-ls; fi"
+  },
+  "packages": [
+    "dotnet10-sdk"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "dotnet run",
+      "command": "dotnet run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "dotnet build",
+      "command": "dotnet build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "game",
+    "desktop"
+  ]
+}

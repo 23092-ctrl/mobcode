@@ -1,0 +1,32 @@
+{
+  "id": "opentofu",
+  "name": "OpenTofu / Terraform",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Infrastructure as code.",
+  "packages": [
+    "opentofu"
+  ],
+  "tasks": [
+    {
+      "id": "plan",
+      "label": "tofu plan",
+      "command": "tofu init -input=false && tofu plan",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "apply",
+      "label": "tofu apply",
+      "command": "tofu apply",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "*.tf"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

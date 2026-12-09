@@ -1,0 +1,34 @@
+{
+  "id": "melos",
+  "name": "Melos (monorepo Dart)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Monorepos Dart/Flutter.",
+  "extends": [
+    "dart"
+  ],
+  "detect": [
+    "melos.yaml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "bootstrap",
+      "label": "melos bootstrap",
+      "command": "melos bootstrap",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "test",
+      "label": "melos run test",
+      "command": "melos run test",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "mobile"
+  ]
+}

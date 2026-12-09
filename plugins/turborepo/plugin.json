@@ -1,0 +1,46 @@
+{
+  "id": "turborepo",
+  "name": "Turborepo",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Orchestrateur de monorepos avec cache incrémental.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "turbo.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "turbo build",
+      "command": "npx turbo run build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "turbo test",
+      "command": "npx turbo run test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "dev",
+      "label": "turbo dev",
+      "command": "npx turbo run dev",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

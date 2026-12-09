@@ -1,0 +1,60 @@
+{
+  "id": "apk-reverse",
+  "name": "Reverse Android (jadx, apktool)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Ouvrez un .apk dans l'explorateur puis décompilez-le : code Java (jadx), smali et ressources (apktool).",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "openjdk21-jre-headless",
+    "curl",
+    "unzip"
+  ],
+  "tasks": [
+    {
+      "id": "jadx",
+      "label": "Décompiler en Java (jadx)",
+      "command": "jadx -d \"${fileDir}/${fileStem}-jadx\" ${file} && echo \"→ ${fileDir}/${fileStem}-jadx\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "apktool",
+      "label": "Décoder ressources + smali (apktool)",
+      "command": "apktool d -f -o \"${fileDir}/${fileStem}-apktool\" ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "rebuild",
+      "label": "Reconstruire l'APK (apktool b)",
+      "command": "apktool b \"${fileDir}/${fileStem}-apktool\" -o \"${fileDir}/${fileStem}-rebuilt.apk\"",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "manifest",
+      "label": "Afficher le manifeste décodé",
+      "command": "apktool d -f -s -o /tmp/mc-apk ${file} >/dev/null && cat /tmp/mc-apk/AndroidManifest.xml",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "security",
+    "mobile"
+  ],
+  "prepare": [
+    {
+      "label": "Installer jadx",
+      "check": "command -v jadx",
+      "run": "v=$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /tmp/jadx.zip https://github.com/skylot/jadx/releases/download/$v/jadx-${v#v}.zip && rm -rf /opt/jadx && unzip -q /tmp/jadx.zip -d /opt/jadx && ln -sf /opt/jadx/bin/jadx /usr/local/bin/jadx && rm /tmp/jadx.zip"
+    },
+    {
+      "label": "Installer apktool",
+      "check": "command -v apktool",
+      "run": "v=$(curl -fsSL https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /opt/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/$v/apktool_${v#v}.jar && printf '#!/bin/sh\\nexec java -jar /opt/apktool.jar \"$@\"\\n' > /usr/local/bin/apktool && chmod +x /usr/local/bin/apktool"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "zephyr",
+  "name": "Zephyr RTOS",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "RTOS pour objets connectés (build sur hôte SSH).",
+  "extends": [
+    "c",
+    "cpp"
+  ],
+  "detect": [
+    "west.yml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "west build (distant)",
+      "command": "west build -b ${BOARD:?Définissez BOARD} -p auto",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "flash",
+      "label": "west flash (distant)",
+      "command": "west flash",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "embedded"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "foundry",
+  "name": "Foundry",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Toolkit Ethereum en Solidity.",
+  "extends": [
+    "solidity"
+  ],
+  "detect": [
+    "foundry.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "forge build",
+      "command": "forge build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "forge test",
+      "command": "forge test",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "blockchain"
+  ]
+}

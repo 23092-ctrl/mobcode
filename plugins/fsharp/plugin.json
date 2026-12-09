@@ -1,0 +1,44 @@
+{
+  "id": "fsharp",
+  "name": "F#",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Fonctionnel sur .NET.",
+  "extensions": [
+    "fs",
+    "fsi",
+    "fsx"
+  ],
+  "highlight": "fsharp",
+  "comment": {
+    "line": "//",
+    "block": [
+      "(*",
+      "*)"
+    ]
+  },
+  "detect": [
+    "*.fsproj"
+  ],
+  "lsp": {
+    "command": "fsautocomplete",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache dotnet10-sdk && dotnet tool update --tool-path /usr/local/bin fsautocomplete; else dotnet tool update -g fsautocomplete; fi"
+  },
+  "packages": [
+    "dotnet10-sdk"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "dotnet fsi",
+      "command": "dotnet fsi ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general",
+    "data"
+  ]
+}

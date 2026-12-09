@@ -1,0 +1,63 @@
+{
+  "id": "fortran",
+  "name": "Fortran",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Calcul scientifique et HPC : gfortran, LAPACK/BLAS, fpm, intelligence fortls, débogage GDB.",
+  "extensions": [
+    "f90",
+    "f95",
+    "f03",
+    "f08",
+    "f",
+    "for",
+    "ftn",
+    "F90",
+    "F"
+  ],
+  "highlight": "fortran",
+  "comment": {
+    "line": "!"
+  },
+  "detect": [
+    "fpm.toml"
+  ],
+  "lsp": {
+    "command": "fortls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache py3-pip pipx && pipx install fortls && ln -sf $HOME/.local/bin/fortls /usr/local/bin/fortls; else pipx install fortls; fi"
+  },
+  "packages": [
+    "gfortran",
+    "musl-dev",
+    "gdb"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter",
+      "command": "gfortran -O2 -Wall -fcheck=all ${file} -o /tmp/${fileStem} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "lapack",
+      "label": "Compiler avec LAPACK/BLAS",
+      "command": "gfortran -O2 ${file} -o /tmp/${fileStem} -llapack -lblas && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "debug-build",
+      "label": "Compiler pour GDB (-g)",
+      "command": "gfortran -g -O0 -fcheck=all ${file} -o /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "data",
+    "systems",
+    "general"
+  ]
+}

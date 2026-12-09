@@ -1,0 +1,43 @@
+{
+  "id": "hardhat",
+  "name": "Hardhat",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Environnement Ethereum JavaScript.",
+  "extends": [
+    "solidity",
+    "javascript"
+  ],
+  "detect": [
+    "hardhat.config.js",
+    "hardhat.config.ts"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "compile",
+      "label": "compile",
+      "command": "npx hardhat compile",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "test",
+      "command": "npx hardhat test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "node",
+      "label": "Nœud local",
+      "command": "npx hardhat node --hostname 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "blockchain"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Logiciels critiques et embarqués (GNAT).",
+  "extensions": [
+    "adb",
+    "ads",
+    "ada"
+  ],
+  "highlight": "ada",
+  "comment": {
+    "line": "--"
+  },
+  "detect": [
+    "*.gpr"
+  ],
+  "packages": [
+    "gcc-gnat",
+    "musl-dev"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter (GNAT)",
+      "command": "mkdir -p /tmp/gnat && gnatmake -q -D /tmp/gnat -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "systems",
+    "embedded"
+  ]
+}

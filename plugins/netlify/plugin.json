@@ -1,0 +1,26 @@
+{
+  "id": "netlify",
+  "name": "Netlify",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "netlify deploy --prod",
+      "command": "npx --yes netlify-cli deploy --prod",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "netlify.toml"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

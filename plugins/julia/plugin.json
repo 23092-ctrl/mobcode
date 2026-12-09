@@ -1,0 +1,43 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Calcul scientifique haute performance.",
+  "extensions": [
+    "jl"
+  ],
+  "highlight": "julia",
+  "comment": {
+    "line": "#",
+    "block": [
+      "#=",
+      "=#"
+    ]
+  },
+  "detect": [
+    "Project.toml"
+  ],
+  "lsp": {
+    "command": "julia",
+    "args": [
+      "--startup-file=no",
+      "-e",
+      "using LanguageServer; runserver()"
+    ],
+    "install": "if command -v apk >/dev/null; then echo 'Julia n'\\''est pas disponible pour Alpine Linux ARM64 (téléphone). Utilisez un projet SSH sur un serveur Linux x86_64. La complétion de base reste active.'; exit 1; else julia -e 'using Pkg; Pkg.add(\"LanguageServer\")'; fi"
+  },
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "julia ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "data"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "crates-io",
+  "name": "crates.io",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "cargo"
+  ],
+  "tasks": [
+    {
+      "id": "dry",
+      "label": "Simulation",
+      "command": "cargo publish --dry-run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "publish",
+      "label": "Publier",
+      "command": "cargo publish",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

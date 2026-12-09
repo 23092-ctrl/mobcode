@@ -1,0 +1,36 @@
+{
+  "id": "axum",
+  "name": "Rust · Axum / Actix",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Serveurs web Rust.",
+  "extends": [
+    "rust"
+  ],
+  "detect": [
+    "Cargo.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "cargo run",
+      "command": "cargo run",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "watch",
+      "label": "cargo watch",
+      "command": "cargo watch -x run",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "axum",
+  "categories": [
+    "backend"
+  ]
+}

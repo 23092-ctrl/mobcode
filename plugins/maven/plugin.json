@@ -1,0 +1,59 @@
+{
+  "id": "maven",
+  "name": "Maven",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Projets Java/Kotlin Maven, y compris multi-modules (build parallèle -T1C).",
+  "extends": [
+    "java",
+    "kotlin"
+  ],
+  "detect": [
+    "pom.xml"
+  ],
+  "packages": [
+    "maven",
+    "openjdk21"
+  ],
+  "tasks": [
+    {
+      "id": "compile",
+      "label": "Compiler",
+      "command": "mvn -q -T1C compile",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "mvn -T1C test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "package",
+      "label": "Packager",
+      "command": "mvn -T1C -DskipTests package",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "deps",
+      "label": "Arbre des dépendances",
+      "command": "mvn dependency:tree",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "verify",
+      "label": "Vérification complète",
+      "command": "mvn -T1C verify",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

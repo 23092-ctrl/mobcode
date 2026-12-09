@@ -1,0 +1,30 @@
+{
+  "id": "tcl",
+  "name": "Tcl",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Scripts et outils EDA.",
+  "extensions": [
+    "tcl",
+    "tk"
+  ],
+  "highlight": "tcl",
+  "comment": {
+    "line": "#"
+  },
+  "packages": [
+    "tcl"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter (tclsh)",
+      "command": "tclsh ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "scripting"
+  ]
+}

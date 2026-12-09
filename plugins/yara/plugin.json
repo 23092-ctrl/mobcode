@@ -1,0 +1,33 @@
+{
+  "id": "yara",
+  "name": "YARA (détection de motifs)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Règles de détection de malwares et de motifs binaires.",
+  "extends": [],
+  "detect": [
+    "*.yar"
+  ],
+  "packages": [
+    "yara"
+  ],
+  "tasks": [
+    {
+      "id": "scan-file",
+      "label": "Scanner le fichier ouvert (rules.yar)",
+      "command": "yara -s -r ${YARA_RULES:-rules.yar} ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "scan-project",
+      "label": "Scanner le projet",
+      "command": "yara -r ${YARA_RULES:-rules.yar} .",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "security"
+  ]
+}

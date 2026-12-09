@@ -1,0 +1,37 @@
+{
+  "id": "nextjs",
+  "name": "Next.js",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "React full-stack avec rendu serveur.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "next dev",
+      "command": "npx next dev -H 0.0.0.0 -p 3000",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "next build",
+      "command": "npx next build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "\"next\"",
+  "categories": [
+    "web",
+    "backend"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "commonlisp",
+  "name": "Common Lisp",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Lisp industriel (SBCL).",
+  "extensions": [
+    "lisp",
+    "lsp",
+    "cl",
+    "asd"
+  ],
+  "highlight": "lisp",
+  "comment": {
+    "line": ";",
+    "block": [
+      "#|",
+      "|#"
+    ]
+  },
+  "packages": [
+    "sbcl"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter (SBCL)",
+      "command": "sbcl --script ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "repl",
+      "label": "REPL SBCL",
+      "command": "sbcl",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "bazel",
+  "name": "Bazel",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Monorepos multi-langages à grande échelle (exécuté sur l'hôte).",
+  "extends": [
+    "cpp",
+    "java",
+    "go",
+    "python"
+  ],
+  "detect": [
+    "MODULE.bazel",
+    "WORKSPACE",
+    "WORKSPACE.bazel"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "bazel build //...",
+      "command": "bazel build //...",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "test",
+      "label": "bazel test //...",
+      "command": "bazel test //...",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ]
+}

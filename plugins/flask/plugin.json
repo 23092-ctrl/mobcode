@@ -1,0 +1,30 @@
+{
+  "id": "flask",
+  "name": "Flask",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Micro-framework web Python.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "flask run",
+      "command": "python3 -m flask run --host 0.0.0.0 --debug",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "lask",
+  "categories": [
+    "backend",
+    "web"
+  ]
+}

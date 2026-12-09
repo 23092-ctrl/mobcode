@@ -1,0 +1,46 @@
+{
+  "id": "langchain",
+  "name": "LangChain / LangGraph",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Chaînes, RAG et agents à états (LangGraph).",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [
+    "python3",
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": ".venv/bin/python ${MAIN:-main.py}",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "studio",
+      "label": "LangGraph dev server",
+      "command": ".venv/bin/langgraph dev --host 0.0.0.0",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "langchain",
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Environnement Python (.venv + requirements)",
+      "check": "[ -x .venv/bin/python ] && [ .venv/.mobcode-deps -nt requirements.txt ] 2>/dev/null",
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; } && touch .venv/.mobcode-deps"
+    }
+  ]
+}

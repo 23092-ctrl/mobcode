@@ -1,0 +1,24 @@
+{
+  "id": "github-pages",
+  "name": "GitHub Pages",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Site statique gratuit sur <user>.github.io.",
+  "packages": [
+    "nodejs",
+    "npm",
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "Publier le dossier de build",
+      "command": "npx --yes gh-pages -d ${PAGES_DIR:-dist}",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

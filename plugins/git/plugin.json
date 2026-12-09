@@ -1,0 +1,40 @@
+{
+  "id": "git",
+  "name": "Git",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Versionnement et push vers GitHub/GitLab/Gitea (déclenche la CI).",
+  "packages": [
+    "git",
+    "cmd:ssh"
+  ],
+  "tasks": [
+    {
+      "id": "status",
+      "label": "git status",
+      "command": "git status -sb",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "commit-push",
+      "label": "Commit + push",
+      "command": "git add -A && git commit -m \"${MOBCODE_MESSAGE:-mobcode: update}\" ; git push",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "pull",
+      "label": "git pull --rebase",
+      "command": "git pull --rebase",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    ".git/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

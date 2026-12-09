@@ -1,0 +1,32 @@
+{
+  "id": "kubernetes",
+  "name": "Kubernetes",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "kubectl"
+  ],
+  "tasks": [
+    {
+      "id": "apply",
+      "label": "kubectl apply",
+      "command": "kubectl apply -f k8s/",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "rollout",
+      "label": "Statut du rollout",
+      "command": "kubectl rollout status deploy/\"$APP\"",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect": [
+    "k8s/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

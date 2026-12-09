@@ -1,0 +1,66 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Productivité et Ruby on Rails.",
+  "extensions": [
+    "rb",
+    "rake",
+    "gemspec"
+  ],
+  "highlight": "ruby",
+  "comment": {
+    "line": "#",
+    "block": [
+      "=begin",
+      "=end"
+    ]
+  },
+  "filenames": [
+    "Gemfile",
+    "Rakefile"
+  ],
+  "detect": [
+    "Gemfile"
+  ],
+  "lsp": {
+    "command": "solargraph",
+    "args": [
+      "stdio"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache ruby ruby-dev build-base && gem install --no-document --bindir /usr/local/bin solargraph; else gem install --user-install --no-document solargraph; fi"
+  },
+  "packages": [
+    "ruby",
+    "ruby-dev"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "ruby ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "bundle",
+      "label": "bundle install",
+      "command": "bundle install",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web",
+    "backend",
+    "scripting"
+  ],
+  "prepare": [
+    {
+      "label": "bundle install",
+      "check": "[ ! -f Gemfile ] || bundle check >/dev/null 2>&1",
+      "run": "bundle install"
+    }
+  ]
+}

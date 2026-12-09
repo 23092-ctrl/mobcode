@@ -1,0 +1,21 @@
+{
+  "id": "http",
+  "name": "Requêtes HTTP (.http)",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Tester des API REST depuis l'éditeur : requêtes, variables, réponse formatée (format REST Client / JetBrains).",
+  "extensions": [
+    "http",
+    "rest"
+  ],
+  "highlight": "http",
+  "comment": {
+    "line": "#"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "web",
+    "backend"
+  ]
+}

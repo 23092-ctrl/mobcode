@@ -1,0 +1,39 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Télécoms et systèmes distribués.",
+  "extensions": [
+    "erl",
+    "hrl"
+  ],
+  "highlight": "erlang",
+  "comment": {
+    "line": "%"
+  },
+  "detect": [
+    "rebar.config"
+  ],
+  "lsp": {
+    "command": "erlang_ls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache erlang-ls; else echo 'Installez erlang_ls : https://erlang-ls.github.io'; exit 1; fi"
+  },
+  "packages": [
+    "erlang28",
+    "rebar3"
+  ],
+  "tasks": [
+    {
+      "id": "compile",
+      "label": "erlc",
+      "command": "erlc ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend"
+  ]
+}

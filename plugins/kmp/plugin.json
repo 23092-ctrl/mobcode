@@ -1,0 +1,34 @@
+{
+  "id": "kmp",
+  "name": "Kotlin Multiplatform",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Code Kotlin partagé Android/iOS/desktop.",
+  "extends": [
+    "kotlin"
+  ],
+  "detect": [
+    "settings.gradle.kts"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "android",
+      "label": "Android debug (distant)",
+      "command": "./gradlew :composeApp:assembleDebug",
+      "scope": "project",
+      "target": "remote"
+    },
+    {
+      "id": "test",
+      "label": "Tests (distant)",
+      "command": "./gradlew allTests",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "multiplatform",
+  "categories": [
+    "mobile"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "electron",
+  "name": "Electron",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Apps desktop en technologies web.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "make",
+      "label": "Packager (distant)",
+      "command": "npx electron-forge make",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "\"electron\"",
+  "categories": [
+    "desktop"
+  ]
+}

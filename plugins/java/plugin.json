@@ -1,0 +1,44 @@
+{
+  "id": "java",
+  "name": "Java",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Plateforme d'entreprise et Android.",
+  "extensions": [
+    "java"
+  ],
+  "highlight": "java",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "pom.xml"
+  ],
+  "lsp": {
+    "command": "jdtls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache jdtls; else echo 'Installez jdtls : https://github.com/eclipse-jdtls/eclipse.jdt.ls'; exit 1; fi"
+  },
+  "packages": [
+    "openjdk21",
+    "maven"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter le fichier",
+      "command": "java ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "mobile",
+    "general"
+  ]
+}

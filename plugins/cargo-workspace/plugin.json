@@ -1,0 +1,34 @@
+{
+  "id": "cargo-workspace",
+  "name": "Cargo workspace",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Espaces de travail Cargo multi-crates.",
+  "extends": [
+    "rust"
+  ],
+  "detect": [
+    "Cargo.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "check",
+      "label": "cargo check --workspace",
+      "command": "cargo check --workspace",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "clippy",
+      "label": "cargo clippy",
+      "command": "cargo clippy --workspace --all-targets",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "[workspace]",
+  "categories": [
+    "systems"
+  ]
+}

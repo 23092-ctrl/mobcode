@@ -1,0 +1,28 @@
+{
+  "id": "gh-actions",
+  "name": "GitHub Actions",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Workflows CI/CD GitHub.",
+  "extends": [
+    "yaml"
+  ],
+  "detect": [
+    ".github/workflows/"
+  ],
+  "packages": [
+    "actionlint"
+  ],
+  "tasks": [
+    {
+      "id": "lint",
+      "label": "actionlint",
+      "command": "actionlint",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

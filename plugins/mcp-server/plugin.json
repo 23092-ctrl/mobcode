@@ -1,0 +1,46 @@
+{
+  "id": "mcp-server",
+  "name": "Serveur MCP (TypeScript)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Exposer des outils et données aux agents IA via le Model Context Protocol.",
+  "extends": [
+    "typescript",
+    "javascript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Compiler",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "inspector",
+      "label": "MCP Inspector (tester les outils)",
+      "command": "npx --yes @modelcontextprotocol/inspector node ${MCP_ENTRY:-build/index.js}",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "@modelcontextprotocol/sdk",
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Installer les dépendances (node_modules)",
+      "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+    }
+  ]
+}

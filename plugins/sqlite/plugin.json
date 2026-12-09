@@ -1,0 +1,42 @@
+{
+  "id": "sqlite",
+  "name": "SQLite",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Ouvrir, inspecter et requêter des bases SQLite (applis mobiles, prototypes).",
+  "extends": [],
+  "detect": [
+    "*.db",
+    "*.sqlite",
+    "*.sqlite3"
+  ],
+  "packages": [
+    "sqlite"
+  ],
+  "tasks": [
+    {
+      "id": "open",
+      "label": "Ouvrir la base (sqlite3)",
+      "command": "sqlite3 -box ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "tables",
+      "label": "Tables et schéma",
+      "command": "sqlite3 ${file} '.tables' '.schema'",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "run-sql",
+      "label": "Exécuter ce fichier .sql sur ${DB:-app.db}",
+      "command": "sqlite3 -box \"${DB:-app.db}\" < ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "database"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "yarn",
+  "name": "Yarn",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Gestionnaire de paquets Yarn (v1 et Berry).",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "yarn.lock"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "install",
+      "label": "yarn install",
+      "command": "npx --yes yarn install",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "yarn build",
+      "command": "npx --yes yarn build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "yarn test",
+      "command": "npx --yes yarn test",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ]
+}

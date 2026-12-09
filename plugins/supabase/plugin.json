@@ -1,0 +1,33 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "functions",
+      "label": "Déployer les Edge Functions",
+      "command": "npx --yes supabase functions deploy",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "db",
+      "label": "Pousser les migrations",
+      "command": "npx --yes supabase db push",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "supabase/"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

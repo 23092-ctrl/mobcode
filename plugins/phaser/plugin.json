@@ -1,0 +1,47 @@
+{
+  "id": "phaser",
+  "name": "Phaser (jeux web 2D)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Jeux 2D HTML5, jouables dans l'aperçu du téléphone.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "Lancer le jeu (aperçu)",
+      "command": "npm run dev -- --host",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "build",
+      "label": "Build de production",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "\"phaser\"",
+  "categories": [
+    "game",
+    "web"
+  ],
+  "prepare": [
+    {
+      "label": "Installer les dépendances (node_modules)",
+      "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+    }
+  ]
+}

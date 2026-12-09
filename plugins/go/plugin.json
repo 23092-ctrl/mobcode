@@ -1,0 +1,61 @@
+{
+  "id": "go",
+  "name": "Go",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Services réseau et outils cloud rapides à compiler.",
+  "extensions": [
+    "go"
+  ],
+  "highlight": "go",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "filenames": [
+    "go.mod",
+    "go.sum"
+  ],
+  "detect": [
+    "go.mod"
+  ],
+  "lsp": {
+    "command": "gopls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache gopls; else go install golang.org/x/tools/gopls@latest; fi"
+  },
+  "packages": [
+    "go"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "go run",
+      "command": "go run .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "build",
+      "label": "go build",
+      "command": "go build ./...",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "go test",
+      "command": "go test ./...",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "backend",
+    "devops",
+    "systems"
+  ]
+}

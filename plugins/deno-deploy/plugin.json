@@ -1,0 +1,26 @@
+{
+  "id": "deno-deploy",
+  "name": "Deno Deploy",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "deno"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "deployctl deploy",
+      "command": "deno run -A jsr:@deno/deployctl deploy",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "deno.json",
+    "deno.jsonc"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

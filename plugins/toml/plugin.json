@@ -1,0 +1,27 @@
+{
+  "id": "toml",
+  "name": "TOML",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Configuration lisible (Cargo, pyproject…).",
+  "extensions": [
+    "toml"
+  ],
+  "highlight": "ini",
+  "comment": {
+    "line": "#"
+  },
+  "lsp": {
+    "command": "taplo",
+    "args": [
+      "lsp",
+      "stdio"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache taplo; else cargo install taplo-cli --locked; fi"
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "general"
+  ]
+}

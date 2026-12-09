@@ -1,0 +1,44 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "JVM fonctionnelle (Spark, Akka).",
+  "extensions": [
+    "scala",
+    "sc",
+    "sbt"
+  ],
+  "highlight": "scala",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "build.sbt"
+  ],
+  "lsp": {
+    "command": "metals",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then { command -v java >/dev/null || apk add --no-cache openjdk21-jdk; } && { command -v curl >/dev/null || apk add --no-cache curl; } && curl -fL --retry 3 -o /usr/local/bin/cs https://github.com/coursier/launchers/raw/master/coursier && chmod +x /usr/local/bin/cs && cs bootstrap org.scalameta:metals_2.13:latest.release -o /usr/local/bin/metals -f; else cs install metals; fi"
+  },
+  "packages": [
+    "openjdk21"
+  ],
+  "tasks": [
+    {
+      "id": "compile",
+      "label": "sbt compile (distant)",
+      "command": "sbt compile",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "categories": [
+    "backend",
+    "data"
+  ]
+}

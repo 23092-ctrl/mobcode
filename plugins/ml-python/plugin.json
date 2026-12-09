@@ -1,0 +1,29 @@
+{
+  "id": "ml-python",
+  "name": "PyTorch / TensorFlow",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Deep learning (entraînement sur GPU distant).",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "train",
+      "label": "Entraîner (distant)",
+      "command": "python3 train.py",
+      "scope": "project",
+      "target": "remote"
+    }
+  ],
+  "detect_contains": "torch",
+  "categories": [
+    "data",
+    "ai"
+  ]
+}

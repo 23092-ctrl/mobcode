@@ -1,0 +1,29 @@
+{
+  "id": "tailwind",
+  "name": "Tailwind CSS",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "CSS utilitaire.",
+  "extends": [
+    "css",
+    "html"
+  ],
+  "detect": [
+    "tailwind.config.js",
+    "tailwind.config.ts"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "watch",
+      "label": "Compiler en continu",
+      "command": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "web"
+  ]
+}

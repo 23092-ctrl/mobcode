@@ -1,0 +1,71 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Performances maximales : moteurs, systèmes, jeux.",
+  "extensions": [
+    "cpp",
+    "cc",
+    "cxx",
+    "hpp",
+    "hh",
+    "hxx"
+  ],
+  "highlight": "cpp",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "CMakeLists.txt"
+  ],
+  "lsp": {
+    "command": "clangd",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache cmd:clangd; else sudo apt-get install -y clangd; fi"
+  },
+  "packages": [
+    "build-base",
+    "cmake",
+    "samurai",
+    "gdb"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter (projet)",
+      "command": "if [ -f CMakeLists.txt ]; then { [ -f build/build.ninja ] || [ -f build/Makefile ]; } || cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON || exit $?; ln -sf build/compile_commands.json compile_commands.json 2>/dev/null; cmake --build build -j\"$(nproc)\" || exit $?; exe=$(find build -maxdepth 3 -type f -perm -100 ! -path '*CMakeFiles*' ! -name '*.so*' ! -name '*.a' ! -name '*test*' ! -name '*Test*' ! -name '*.sh' ! -name '*.py'); pick=$(echo \"$exe\" | grep -m1 \"/$(basename \"$PWD\")$\" || echo \"$exe\" | head -n1); [ -n \"$pick\" ] || { echo 'Aucun exécutable produit par CMake (bibliothèque seule ?)'; exit 1; }; printf '\\033[36m▶ %s\\033[0m\\n' \"$pick\"; \"./$pick\"; elif [ -f Makefile ] || [ -f makefile ]; then make -j\"$(nproc)\"; else d=${fileDir}; if [ \"$(grep -lE '(^|[^a-zA-Z_])main[[:space:]]*\\(' \"$d\"/*.cpp 2>/dev/null | wc -l)\" -gt 1 ]; then set -- ${file}; else set -- \"$d\"/*.cpp; fi; c++ -std=c++20 -Wall -g -I\"$d\" -I\"$d/include\" -Iinclude -I\"$d/../include\" \"$@\" -o /tmp/${fileStem} && /tmp/${fileStem}; fi",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "run-file",
+      "label": "Compiler et exécuter ce fichier seul",
+      "command": "c++ -std=c++20 -Wall -I. -Iinclude ${file} -o /tmp/${fileStem} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "strict",
+      "label": "Vérifier (avertissements stricts)",
+      "command": "c++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "debug",
+      "label": "Déboguer (gdb)",
+      "command": "c++ -std=c++20 -g -O0 ${file} -o /tmp/${fileStem} && gdb -q /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "systems",
+    "game"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Script embarqué (jeux, Neovim, Roblox…).",
+  "extensions": [
+    "lua"
+  ],
+  "highlight": "lua",
+  "comment": {
+    "line": "--",
+    "block": [
+      "--[[",
+      "]]"
+    ]
+  },
+  "lsp": {
+    "command": "lua-language-server",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache lua-language-server; else echo 'Installez lua-language-server : https://luals.github.io'; exit 1; fi"
+  },
+  "packages": [
+    "lua5.4"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter",
+      "command": "lua5.4 ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "scripting",
+    "game"
+  ]
+}

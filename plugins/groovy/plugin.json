@@ -1,0 +1,31 @@
+{
+  "id": "groovy",
+  "name": "Groovy",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Scripts Gradle et Jenkins.",
+  "extensions": [
+    "groovy",
+    "gvy",
+    "gradle"
+  ],
+  "highlight": "groovy",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "filenames": [
+    "Jenkinsfile"
+  ],
+  "packages": [
+    "openjdk21"
+  ],
+  "tasks": [],
+  "categories": [
+    "devops",
+    "scripting"
+  ]
+}

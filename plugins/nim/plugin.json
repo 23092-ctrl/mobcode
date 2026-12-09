@@ -1,0 +1,47 @@
+{
+  "id": "nim",
+  "name": "Nim",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Compilé, rapide, syntaxe à la Python.",
+  "extensions": [
+    "nim",
+    "nims",
+    "nimble"
+  ],
+  "highlight": "nim",
+  "comment": {
+    "line": "#",
+    "block": [
+      "#[",
+      "]#"
+    ]
+  },
+  "detect": [
+    "*.nimble"
+  ],
+  "packages": [
+    "nim",
+    "build-base"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Compiler et exécuter",
+      "command": "nim c -r --hints:off -o:/tmp/${fileStem} ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "release",
+      "label": "Build release",
+      "command": "nim c -d:release --hints:off ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "systems",
+    "general"
+  ]
+}

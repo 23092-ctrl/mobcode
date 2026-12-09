@@ -1,0 +1,27 @@
+{
+  "id": "render",
+  "name": "Render / Railway (git)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "Push de déploiement",
+      "command": "git push origin HEAD",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "render.yaml",
+    "railway.json",
+    "railway.toml"
+  ],
+  "categories": [
+    "devops"
+  ]
+}

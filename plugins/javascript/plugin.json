@@ -1,0 +1,74 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Le langage du web, côté navigateur et serveur (Node.js).",
+  "extensions": [
+    "js",
+    "mjs",
+    "cjs",
+    "jsx"
+  ],
+  "highlight": "javascript",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "package.json"
+  ],
+  "lsp": {
+    "command": "typescript-language-server",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g typescript@6 typescript-language-server",
+    "init_options": {
+      "tsserver": {
+        "fallbackPath": "${npmGlobalRoot}/typescript/lib"
+      }
+    }
+  },
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter avec Node",
+      "command": "node ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "install",
+      "label": "npm install",
+      "command": "npm install",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "npm test",
+      "command": "npm test",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web",
+    "backend"
+  ],
+  "prepare": [
+    {
+      "label": "Installer les dépendances (node_modules)",
+      "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+    }
+  ]
+}

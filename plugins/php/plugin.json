@@ -1,0 +1,129 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Applications web côté serveur.",
+  "extensions": [
+    "php",
+    "phtml"
+  ],
+  "highlight": "php",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "detect": [
+    "composer.json",
+    "index.php",
+    "public/index.php"
+  ],
+  "lsp": {
+    "command": "intelephense",
+    "args": [
+      "--stdio"
+    ],
+    "install": "{ command -v npm >/dev/null || { command -v apk >/dev/null && apk add --no-cache nodejs npm; } || { echo 'Node.js (npm) est requis : installez-le sur l'\\''hôte.'; exit 1; }; } && npm i -g intelephense"
+  },
+  "packages": [
+    "php85",
+    "composer",
+    "git",
+    "unzip",
+    "php85-ctype",
+    "php85-curl",
+    "php85-dom",
+    "php85-fileinfo",
+    "php85-iconv",
+    "php85-intl",
+    "php85-mbstring",
+    "php85-openssl",
+    "php85-pdo",
+    "php85-pdo_mysql",
+    "php85-pdo_pgsql",
+    "php85-pdo_sqlite",
+    "php85-sqlite3",
+    "php85-mysqli",
+    "php85-session",
+    "php85-simplexml",
+    "php85-tokenizer",
+    "php85-xml",
+    "php85-xmlreader",
+    "php85-xmlwriter",
+    "php85-zip",
+    "php85-phar",
+    "php85-bcmath",
+    "php85-gd",
+    "php85-sodium",
+    "php85-pcntl",
+    "php85-posix",
+    "php85-exif"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Exécuter (CLI)",
+      "command": "php ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "page",
+      "label": "Ouvrir la page dans l'aperçu",
+      "command": "( sleep 1; printf \"\\n▶ Aperçu : http://127.0.0.1:${PORT:-8000}/%s\\n\" ${fileBasename} ) & exec php -S 0.0.0.0:${PORT:-8000} -t ${fileDir}",
+      "scope": "file",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "serve",
+      "label": "Serveur PHP (public/ ou racine)",
+      "command": "d=.; [ -d public ] && d=public; php -S 0.0.0.0:${PORT:-8000} -t \"$d\"",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "lint",
+      "label": "Vérifier la syntaxe (php -l)",
+      "command": "php -l ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "lint-all",
+      "label": "Vérifier la syntaxe du projet",
+      "command": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors'; true",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "debug",
+      "label": "Déboguer avec Xdebug (port 9003)",
+      "command": "apk info -e php85-pecl-xdebug >/dev/null || apk add --no-cache php85-pecl-xdebug; php -d zend_extension=xdebug -d xdebug.mode=debug -d xdebug.start_with_request=yes ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "info",
+      "label": "Version et extensions",
+      "command": "php -v && php -m",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "web",
+    "backend"
+  ],
+  "prepare": [
+    {
+      "label": "composer install",
+      "check": "[ ! -f composer.json ] || [ vendor/autoload.php -nt composer.json ]",
+      "run": "composer install --no-interaction --prefer-dist && touch vendor/autoload.php"
+    }
+  ]
+}

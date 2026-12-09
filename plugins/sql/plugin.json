@@ -1,0 +1,38 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Requêtes et schémas de bases de données.",
+  "extensions": [
+    "sql"
+  ],
+  "highlight": "sql",
+  "comment": {
+    "line": "--",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "lsp": {
+    "command": "sqls",
+    "args": [],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache go && GOBIN=/usr/local/bin go install github.com/sqls-server/sqls@latest; else go install github.com/sqls-server/sqls@latest; fi"
+  },
+  "packages": [
+    "sqlite"
+  ],
+  "tasks": [
+    {
+      "id": "sqlite",
+      "label": "Exécuter dans SQLite",
+      "command": "sqlite3 dev.db < ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "database"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "express",
+  "name": "Node.js / Express",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "API et serveurs Node.js.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "npm start",
+      "command": "npm start",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "\"express\"",
+  "categories": [
+    "backend"
+  ]
+}

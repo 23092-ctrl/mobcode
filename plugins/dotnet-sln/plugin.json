@@ -1,0 +1,52 @@
+{
+  "id": "dotnet-sln",
+  "name": ".NET (solution)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Solutions .NET multi-projets.",
+  "extends": [
+    "csharp",
+    "fsharp"
+  ],
+  "detect": [
+    "*.sln",
+    "*.slnx"
+  ],
+  "packages": [
+    "dotnet10-sdk"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "dotnet build",
+      "command": "dotnet build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "dotnet test",
+      "command": "dotnet test",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "restore",
+      "label": "dotnet restore",
+      "command": "dotnet restore",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "format",
+      "label": "dotnet format",
+      "command": "dotnet format",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ]
+}

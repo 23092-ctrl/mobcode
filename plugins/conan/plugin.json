@@ -1,0 +1,37 @@
+{
+  "id": "conan",
+  "name": "Conan",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Gestionnaire de paquets C/C++.",
+  "extends": [
+    "cpp"
+  ],
+  "detect": [
+    "conanfile.txt",
+    "conanfile.py"
+  ],
+  "packages": [
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "install",
+      "label": "conan install",
+      "command": "conan install . --output-folder=build --build=missing",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ],
+  "prepare": [
+    {
+      "label": "Installer Conan",
+      "check": "command -v conan >/dev/null",
+      "run": "python3 -m pip install --user conan"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Agent de code d'Anthropic dans le terminal : comprend le projet, modifie les fichiers, lance les tests. Connexion par compte Claude ou ANTHROPIC_API_KEY.",
+  "extends": [],
+  "detect": [
+    "CLAUDE.md",
+    ".claude/"
+  ],
+  "packages": [
+    "nodejs",
+    "npm",
+    "libgcc",
+    "libstdc++",
+    "ripgrep",
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "Lancer Claude Code (agent)",
+      "command": "USE_BUILTIN_RIPGREP=0 claude",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "continue",
+      "label": "Reprendre la dernière session",
+      "command": "USE_BUILTIN_RIPGREP=0 claude --continue",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "review",
+      "label": "Revue du diff git",
+      "command": "USE_BUILTIN_RIPGREP=0 claude -p 'Fais une revue du diff git en cours : bugs, sécurité, lisibilité.'",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "init",
+      "label": "Créer CLAUDE.md (mémoire du projet)",
+      "command": "USE_BUILTIN_RIPGREP=0 claude -p /init",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "update",
+      "label": "Mettre à jour Claude Code",
+      "command": "npm i -g @anthropic-ai/claude-code@latest",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Installer Claude Code",
+      "check": "command -v claude",
+      "run": "npm i -g @anthropic-ai/claude-code"
+    }
+  ]
+}

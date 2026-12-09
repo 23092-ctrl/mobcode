@@ -1,0 +1,56 @@
+{
+  "id": "cpp-quality",
+  "name": "Analyse C/C++ (cppcheck, clang-tidy, Valgrind)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Analyse statique, formatage et détection de fuites mémoire.",
+  "extends": [
+    "c",
+    "cpp"
+  ],
+  "detect": [
+    "CMakeLists.txt",
+    "Makefile",
+    "meson.build"
+  ],
+  "packages": [
+    "cppcheck",
+    "cmd:clang-tidy",
+    "valgrind",
+    "gdb"
+  ],
+  "tasks": [
+    {
+      "id": "cppcheck",
+      "label": "cppcheck",
+      "command": "cppcheck --enable=warning,performance,portability --inline-suppr --quiet .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "tidy",
+      "label": "clang-tidy (fichier)",
+      "command": "clang-tidy -p . ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "format",
+      "label": "clang-format (fichier)",
+      "command": "clang-format -i ${file}",
+      "scope": "file",
+      "target": "auto"
+    },
+    {
+      "id": "valgrind",
+      "label": "Valgrind (exécutable)",
+      "command": "valgrind --leak-check=full ./build/$(basename \"$PWD\")",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "systems"
+  ]
+}

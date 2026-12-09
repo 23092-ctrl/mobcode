@@ -1,0 +1,28 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare Pages / Workers",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "wrangler deploy",
+      "command": "npx --yes wrangler deploy",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "wrangler.toml",
+    "wrangler.jsonc",
+    "wrangler.json"
+  ],
+  "categories": [
+    "devops"
+  ]
+}
