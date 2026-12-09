@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../run/lan_share.dart';
 import '../theme/ide_theme.dart';
 import '../../l10n.dart';
 
@@ -23,6 +26,8 @@ class _PreviewViewState extends State<PreviewView> {
   int _progress = 0;
   String? _error;
   bool _desktop = false;
+  LanShare? _share;
+  String? _shareUrl;
 
   @override
   void initState() {
@@ -45,7 +50,69 @@ class _PreviewViewState extends State<PreviewView> {
   @override
   void didUpdateWidget(PreviewView old) {
     super.didUpdateWidget(old);
-    if (old.url != widget.url) _web.loadRequest(widget.url);
+    if (old.url != widget.url) {
+      _web.loadRequest(widget.url);
+      _stopSharing();
+    }
+  }
+
+  @override
+  void dispose() {
+    _share?.close();
+    super.dispose();
+  }
+
+  void _stopSharing() {
+    _share?.close();
+    if (mounted) {
+      setState(() {
+        _share = null;
+        _shareUrl = null;
+      });
+    }
+  }
+
+  /// Opens the running app to phones on the same Wi-Fi (or this phone's hotspot) and shows
+  /// a QR code they can scan.
+  Future<void> _shareOnWifi() async {
+    if (_share == null) {
+      final addrs = await LanShare.lanAddresses();
+      if (!mounted) return;
+      if (addrs.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              tr(
+                'Connect to Wi-Fi or turn on the hotspot to share with nearby phones',
+                'Connectez-vous au Wi-Fi ou activez le partage de connexion pour partager',
+              ),
+            ),
+          ),
+        );
+        return;
+      }
+      final share = await LanShare.start(widget.url.port);
+      if (!mounted) {
+        await share.close();
+        return;
+      }
+      setState(() {
+        _share = share;
+        _shareUrl = 'http://${addrs.first}:${share.port}${widget.url.path}';
+      });
+    }
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Ide.panel,
+      builder: (ctx) => _ShareSheet(
+        url: _shareUrl!,
+        onStop: () {
+          Navigator.pop(ctx);
+          _stopSharing();
+        },
+      ),
+    );
   }
 
   Future<void> _toggleDesktop() async {
@@ -99,6 +166,7 @@ class _PreviewViewState extends State<PreviewView> {
                 ),
               ),
               btn(Icons.desktop_windows_outlined, tr('Desktop view', 'Vue bureau'), _toggleDesktop, on: _desktop),
+              btn(Icons.qr_code_2_rounded, tr('Share on Wi-Fi', 'Partager en Wi-Fi'), _shareOnWifi, on: _share != null),
               btn(
                 Icons.open_in_new_rounded,
                 tr('Open in browser', 'Ouvrir dans le navigateur'),
@@ -120,7 +188,10 @@ class _PreviewViewState extends State<PreviewView> {
                         const Icon(Icons.wifi_off_rounded, color: Ide.textFaint, size: 32),
                         const SizedBox(height: 10),
                         Text(
-                          tr('The server is not answering yet on $display', 'Le serveur ne répond pas encore sur $display'),
+                          tr(
+                            'The server is not answering yet on $display',
+                            'Le serveur ne répond pas encore sur $display',
+                          ),
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: Ide.textMuted),
                         ),
@@ -136,4 +207,61 @@ class _PreviewViewState extends State<PreviewView> {
       ],
     );
   }
+}
+
+class _ShareSheet extends StatelessWidget {
+  final String url;
+  final VoidCallback onStop;
+  const _ShareSheet({required this.url, required this.onStop});
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            tr('Scan to open it on another phone', 'Scannez pour l\'ouvrir sur un autre téléphone'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+            child: QrImageView(data: url, size: 200, backgroundColor: Colors.white),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(child: SelectableText(url, style: Ide.code(size: 14))),
+              IconButton(
+                tooltip: tr('Copy', 'Copier'),
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                onPressed: () => Clipboard.setData(ClipboardData(text: url)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            tr(
+              'Anyone on the same Wi-Fi (or on this phone\'s hotspot) can open it while the preview is open. '
+                  'Edits show up when they reload.',
+              'Toute personne sur le même Wi-Fi (ou sur le partage de connexion de ce téléphone) peut l\'ouvrir '
+                  'tant que l\'aperçu est ouvert. Les modifications apparaissent quand elle recharge.',
+            ),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Ide.textMuted, fontSize: 12.5),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: onStop,
+            icon: const Icon(Icons.stop_circle_outlined, size: 18),
+            label: Text(tr('Stop sharing', 'Arrêter le partage')),
+          ),
+        ],
+      ),
+    ),
+  );
 }
