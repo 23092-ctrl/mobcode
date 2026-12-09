@@ -3,7 +3,7 @@
   "name": "TypeScript",
   "kind": "language",
   "version": "1.0.0",
-  "description": "JavaScript typé pour les grandes bases de code.",
+  "description": "Typed JavaScript for large codebases.",
   "extensions": [
     "ts",
     "tsx",
@@ -40,17 +40,19 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter (tsx)",
+      "label": "Run (tsx)",
       "command": "npx --yes tsx ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter (tsx)"
     },
     {
       "id": "check",
-      "label": "Vérifier les types",
+      "label": "Type check",
       "command": "npx tsc --noEmit",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier les types"
     }
   ],
   "categories": [
@@ -59,9 +61,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer les dépendances (node_modules)",
+      "label": "Install dependencies (node_modules)",
       "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
-      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules",
+      "label_fr": "Installer les dépendances (node_modules)"
     }
-  ]
+  ],
+  "description_fr": "JavaScript typé pour les grandes bases de code."
 }

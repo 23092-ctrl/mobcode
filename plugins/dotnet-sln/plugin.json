@@ -3,7 +3,7 @@
   "name": ".NET (solution)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Solutions .NET multi-projets.",
+  "description": "Multi-project .NET solutions.",
   "extends": [
     "csharp",
     "fsharp"
@@ -48,5 +48,6 @@
   "categories": [
     "tooling",
     "backend"
-  ]
+  ],
+  "description_fr": "Solutions .NET multi-projets."
 }

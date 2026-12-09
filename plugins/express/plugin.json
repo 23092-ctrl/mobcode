@@ -3,7 +3,7 @@
   "name": "Node.js / Express",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "API et serveurs Node.js.",
+  "description": "Node.js APIs and servers.",
   "extends": [
     "javascript",
     "typescript"
@@ -25,5 +25,6 @@
   "detect_contains": "\"express\"",
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "API et serveurs Node.js."
 }

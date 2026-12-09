@@ -3,7 +3,7 @@
   "name": "Tailwind CSS",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "CSS utilitaire.",
+  "description": "Utility-first CSS.",
   "extends": [
     "css",
     "html"
@@ -16,14 +16,16 @@
   "tasks": [
     {
       "id": "watch",
-      "label": "Compiler en continu",
+      "label": "Build continuously",
       "command": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Compiler en continu"
     }
   ],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "CSS utilitaire."
 }

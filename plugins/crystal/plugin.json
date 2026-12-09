@@ -3,7 +3,7 @@
   "name": "Crystal",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Syntaxe Ruby, performances natives.",
+  "description": "Ruby syntax, native performance.",
   "extensions": [
     "cr"
   ],
@@ -21,10 +21,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "crystal run ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "spec",
@@ -37,5 +38,6 @@
   "categories": [
     "backend",
     "general"
-  ]
+  ],
+  "description_fr": "Syntaxe Ruby, performances natives."
 }

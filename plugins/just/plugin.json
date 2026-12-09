@@ -3,7 +3,7 @@
   "name": "just",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Lanceur de commandes de projet (alternative moderne à make).",
+  "description": "Project command runner (a modern alternative to make).",
   "extends": [],
   "detect": [
     "justfile",
@@ -16,20 +16,23 @@
   "tasks": [
     {
       "id": "list",
-      "label": "Lister les recettes",
+      "label": "List recipes",
       "command": "just --list",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lister les recettes"
     },
     {
       "id": "default",
-      "label": "Recette par défaut",
+      "label": "Default recipe",
       "command": "just",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Recette par défaut"
     }
   ],
   "categories": [
     "tooling"
-  ]
+  ],
+  "description_fr": "Lanceur de commandes de projet (alternative moderne à make)."
 }

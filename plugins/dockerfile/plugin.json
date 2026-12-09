@@ -3,7 +3,7 @@
   "name": "Dockerfile",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Images de conteneurs.",
+  "description": "Container images.",
   "extensions": [
     "dockerfile"
   ],
@@ -26,5 +26,6 @@
   "tasks": [],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Images de conteneurs."
 }

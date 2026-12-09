@@ -3,7 +3,7 @@
   "name": "Scala",
   "kind": "language",
   "version": "1.0.0",
-  "description": "JVM fonctionnelle (Spark, Akka).",
+  "description": "Functional JVM (Spark, Akka).",
   "extensions": [
     "scala",
     "sc",
@@ -31,14 +31,16 @@
   "tasks": [
     {
       "id": "compile",
-      "label": "sbt compile (distant)",
+      "label": "sbt compile (remote)",
       "command": "sbt compile",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "sbt compile (distant)"
     }
   ],
   "categories": [
     "backend",
     "data"
-  ]
+  ],
+  "description_fr": "JVM fonctionnelle (Spark, Akka)."
 }

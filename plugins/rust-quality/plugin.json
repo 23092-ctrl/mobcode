@@ -3,7 +3,7 @@
   "name": "Rust : clippy, fmt, doc, bench",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Qualité Rust sur tout le workspace.",
+  "description": "Rust quality across the workspace.",
   "extends": [
     "rust"
   ],
@@ -24,42 +24,48 @@
     },
     {
       "id": "fmt",
-      "label": "Vérifier le format",
+      "label": "Check formatting",
       "command": "cargo fmt --all -- --check",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier le format"
     },
     {
       "id": "fmt-fix",
-      "label": "Formater",
+      "label": "Format",
       "command": "cargo fmt --all",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Formater"
     },
     {
       "id": "doc",
       "label": "Documentation",
       "command": "cargo doc --workspace --no-deps",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Documentation"
     },
     {
       "id": "bench",
-      "label": "Benchmarks (distant)",
+      "label": "Benchmarks (remote)",
       "command": "cargo bench",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Benchmarks (distant)"
     },
     {
       "id": "check",
-      "label": "cargo check (rapide)",
+      "label": "cargo check (fast)",
       "command": "cargo check --workspace --all-targets",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "cargo check (rapide)"
     }
   ],
   "categories": [
     "tooling",
     "systems"
-  ]
+  ],
+  "description_fr": "Qualité Rust sur tout le workspace."
 }

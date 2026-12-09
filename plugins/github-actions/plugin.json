@@ -10,18 +10,20 @@
   "tasks": [
     {
       "id": "run-workflow",
-      "label": "Lancer le workflow",
+      "label": "Run the workflow",
       "command": "gh workflow run deploy.yml --ref \"$(git branch --show-current)\"",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lancer le workflow"
     },
     {
       "id": "watch",
-      "label": "Suivre le run",
+      "label": "Follow the run",
       "command": "gh run watch",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Suivre le run"
     }
   ],
   "detect": [

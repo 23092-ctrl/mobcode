@@ -3,7 +3,7 @@
   "name": "Django",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Framework web Python « batteries included ».",
+  "description": "“Batteries included” Python web framework.",
   "extends": [
     "python"
   ],
@@ -36,14 +36,16 @@
     },
     {
       "id": "test",
-      "label": "Tests Django",
+      "label": "Django tests",
       "command": "python3 manage.py test",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Tests Django"
     }
   ],
   "categories": [
     "backend",
     "web"
-  ]
+  ],
+  "description_fr": "Framework web Python « batteries included »."
 }

@@ -3,7 +3,7 @@
   "name": "Kotlin",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Langage moderne d'Android et du backend JVM.",
+  "description": "Modern language for Android and the JVM backend.",
   "extensions": [
     "kt",
     "kts"
@@ -27,14 +27,16 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter le script",
+      "label": "Run the script",
       "command": "kotlinc -script ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le script"
     }
   ],
   "categories": [
     "mobile",
     "backend"
-  ]
+  ],
+  "description_fr": "Langage moderne d'Android et du backend JVM."
 }

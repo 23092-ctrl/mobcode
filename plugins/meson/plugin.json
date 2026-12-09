@@ -26,10 +26,11 @@
     },
     {
       "id": "compile",
-      "label": "Compiler",
+      "label": "Build",
       "command": "meson compile -C build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler"
     },
     {
       "id": "test",

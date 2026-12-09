@@ -3,7 +3,7 @@
   "name": "VHDL",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Conception matérielle (GHDL sur hôte SSH).",
+  "description": "Hardware design (GHDL on an SSH host).",
   "extensions": [
     "vhd",
     "vhdl"
@@ -16,21 +16,24 @@
   "tasks": [
     {
       "id": "analyze",
-      "label": "Analyser (GHDL, distant)",
+      "label": "Analyze (GHDL, remote)",
       "command": "ghdl -a ${file}",
       "scope": "file",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Analyser (GHDL, distant)"
     },
     {
       "id": "run",
-      "label": "Élaborer et simuler (GHDL, distant)",
+      "label": "Elaborate and simulate (GHDL, remote)",
       "command": "ghdl -a ${file} && ghdl -r ${GHDL_TOP:-${fileStem}}",
       "scope": "file",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Élaborer et simuler (GHDL, distant)"
     }
   ],
   "categories": [
     "embedded",
     "systems"
-  ]
+  ],
+  "description_fr": "Conception matérielle (GHDL sur hôte SSH)."
 }

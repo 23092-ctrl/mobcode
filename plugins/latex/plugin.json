@@ -3,7 +3,7 @@
   "name": "LaTeX",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Documents scientifiques et PDF.",
+  "description": "Scientific documents and PDFs.",
   "extensions": [
     "tex",
     "sty",
@@ -25,13 +25,15 @@
   "tasks": [
     {
       "id": "pdf",
-      "label": "Compiler en PDF",
+      "label": "Build to PDF",
       "command": "pdflatex -interaction=nonstopmode ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler en PDF"
     }
   ],
   "categories": [
     "docs"
-  ]
+  ],
+  "description_fr": "Documents scientifiques et PDF."
 }

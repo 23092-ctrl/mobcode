@@ -3,7 +3,7 @@
   "name": "Android (Gradle)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps Android natives (build sur l'hôte).",
+  "description": "Native Android apps (built on the host).",
   "extends": [
     "kotlin",
     "java"
@@ -16,27 +16,31 @@
   "tasks": [
     {
       "id": "assemble",
-      "label": "assembleDebug (distant)",
+      "label": "assembleDebug (remote)",
       "command": "./gradlew assembleDebug",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "assembleDebug (distant)"
     },
     {
       "id": "bundle",
-      "label": "bundleRelease (distant)",
+      "label": "bundleRelease (remote)",
       "command": "./gradlew bundleRelease",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "bundleRelease (distant)"
     },
     {
       "id": "test",
-      "label": "Tests unitaires (distant)",
+      "label": "Unit tests (remote)",
       "command": "./gradlew test",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Tests unitaires (distant)"
     }
   ],
   "categories": [
     "mobile"
-  ]
+  ],
+  "description_fr": "Apps Android natives (build sur l'hôte)."
 }

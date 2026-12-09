@@ -3,7 +3,7 @@
   "name": "Ktor",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Serveurs Kotlin asynchrones.",
+  "description": "Asynchronous Kotlin servers.",
   "extends": [
     "kotlin"
   ],
@@ -14,15 +14,17 @@
   "tasks": [
     {
       "id": "run",
-      "label": "run (distant)",
+      "label": "run (remote)",
       "command": "./gradlew run",
       "scope": "project",
       "target": "remote",
-      "background": true
+      "background": true,
+      "label_fr": "run (distant)"
     }
   ],
   "detect_contains": "io.ktor",
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "Serveurs Kotlin asynchrones."
 }

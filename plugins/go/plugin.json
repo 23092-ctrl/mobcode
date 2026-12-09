@@ -3,7 +3,7 @@
   "name": "Go",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Services réseau et outils cloud rapides à compiler.",
+  "description": "Network services and cloud tools that compile fast.",
   "extensions": [
     "go"
   ],
@@ -57,5 +57,6 @@
     "backend",
     "devops",
     "systems"
-  ]
+  ],
+  "description_fr": "Services réseau et outils cloud rapides à compiler."
 }

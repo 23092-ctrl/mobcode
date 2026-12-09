@@ -3,7 +3,7 @@
   "name": "Java",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Plateforme d'entreprise et Android.",
+  "description": "Enterprise platform and Android.",
   "extensions": [
     "java"
   ],
@@ -30,15 +30,17 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter le fichier",
+      "label": "Run file",
       "command": "java ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le fichier"
     }
   ],
   "categories": [
     "backend",
     "mobile",
     "general"
-  ]
+  ],
+  "description_fr": "Plateforme d'entreprise et Android."
 }

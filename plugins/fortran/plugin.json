@@ -3,7 +3,7 @@
   "name": "Fortran",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Calcul scientifique et HPC : gfortran, LAPACK/BLAS, fpm, intelligence fortls, débogage GDB.",
+  "description": "Scientific computing and HPC: gfortran, LAPACK/BLAS, fpm, fortls intelligence, GDB debugging.",
   "extensions": [
     "f90",
     "f95",
@@ -35,29 +35,33 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter",
+      "label": "Build and run",
       "command": "gfortran -O2 -Wall -fcheck=all ${file} -o /tmp/${fileStem} && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter"
     },
     {
       "id": "lapack",
-      "label": "Compiler avec LAPACK/BLAS",
+      "label": "Build with LAPACK/BLAS",
       "command": "gfortran -O2 ${file} -o /tmp/${fileStem} -llapack -lblas && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler avec LAPACK/BLAS"
     },
     {
       "id": "debug-build",
-      "label": "Compiler pour GDB (-g)",
+      "label": "Build for GDB (-g)",
       "command": "gfortran -g -O0 -fcheck=all ${file} -o /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler pour GDB (-g)"
     }
   ],
   "categories": [
     "data",
     "systems",
     "general"
-  ]
+  ],
+  "description_fr": "Calcul scientifique et HPC : gfortran, LAPACK/BLAS, fpm, intelligence fortls, débogage GDB."
 }

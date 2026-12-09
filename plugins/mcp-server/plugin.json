@@ -3,7 +3,7 @@
   "name": "Serveur MCP (TypeScript)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Exposer des outils et données aux agents IA via le Model Context Protocol.",
+  "description": "Expose tools and data to AI agents through the Model Context Protocol.",
   "extends": [
     "typescript",
     "javascript"
@@ -18,18 +18,20 @@
   "tasks": [
     {
       "id": "build",
-      "label": "Compiler",
+      "label": "Build",
       "command": "npm run build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler"
     },
     {
       "id": "inspector",
-      "label": "MCP Inspector (tester les outils)",
+      "label": "MCP Inspector (test the tools)",
       "command": "npx --yes @modelcontextprotocol/inspector node ${MCP_ENTRY:-build/index.js}",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "MCP Inspector (tester les outils)"
     }
   ],
   "detect_contains": "@modelcontextprotocol/sdk",
@@ -38,9 +40,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer les dépendances (node_modules)",
+      "label": "Install dependencies (node_modules)",
       "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
-      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules",
+      "label_fr": "Installer les dépendances (node_modules)"
     }
-  ]
+  ],
+  "description_fr": "Exposer des outils et données aux agents IA via le Model Context Protocol."
 }

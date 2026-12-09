@@ -3,7 +3,7 @@
   "name": "Go · Gin",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Framework web Go.",
+  "description": "Go web framework.",
   "extends": [
     "go"
   ],
@@ -24,5 +24,6 @@
   "detect_contains": "gin-gonic",
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "Framework web Go."
 }

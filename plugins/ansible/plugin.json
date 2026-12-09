@@ -3,7 +3,7 @@
   "name": "Ansible",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Automatisation de configuration.",
+  "description": "Configuration automation.",
   "extends": [
     "yaml"
   ],
@@ -18,20 +18,23 @@
   "tasks": [
     {
       "id": "check",
-      "label": "Simulation (--check)",
+      "label": "Dry run (--check)",
       "command": "ansible-playbook site.yml --check",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Simulation (--check)"
     },
     {
       "id": "apply",
-      "label": "Appliquer",
+      "label": "Apply",
       "command": "ansible-playbook site.yml",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Appliquer"
     }
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Automatisation de configuration."
 }

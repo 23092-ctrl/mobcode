@@ -17,10 +17,11 @@
     },
     {
       "id": "rollout",
-      "label": "Statut du rollout",
+      "label": "Rollout status",
       "command": "kubectl rollout status deploy/\"$APP\"",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Statut du rollout"
     }
   ],
   "detect": [

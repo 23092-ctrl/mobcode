@@ -3,7 +3,7 @@
   "name": "Laravel",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Framework PHP élégant.",
+  "description": "Elegant PHP framework.",
   "extends": [
     "php"
   ],
@@ -39,7 +39,8 @@
       "label": "Tests (artisan test)",
       "command": "php artisan test",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Tests (artisan test)"
     },
     {
       "id": "routes",
@@ -57,10 +58,11 @@
     },
     {
       "id": "make",
-      "label": "Générer (artisan make:…)",
+      "label": "Generate (artisan make:…)",
       "command": "php artisan make:${MAKE:-controller} ${NAME:?Définissez NAME, ex. NAME=PostController}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Générer (artisan make:…)"
     },
     {
       "id": "vite",
@@ -77,9 +79,11 @@
   ],
   "prepare": [
     {
-      "label": "Configurer .env, clé et base SQLite",
+      "label": "Set up .env, key and SQLite database",
       "check": "[ -f .env ] && grep -q '^APP_KEY=base64' .env",
-      "run": "{ [ -f .env ] || cp .env.example .env; } && php artisan key:generate --force && { ! grep -q '^DB_CONNECTION=sqlite' .env || { mkdir -p database && touch database/database.sqlite; }; }"
+      "run": "{ [ -f .env ] || cp .env.example .env; } && php artisan key:generate --force && { ! grep -q '^DB_CONNECTION=sqlite' .env || { mkdir -p database && touch database/database.sqlite; }; }",
+      "label_fr": "Configurer .env, clé et base SQLite"
     }
-  ]
+  ],
+  "description_fr": "Framework PHP élégant."
 }

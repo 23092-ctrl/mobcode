@@ -3,7 +3,7 @@
   "name": "Properties / .env",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Fichiers .env, .ini et properties.",
+  "description": ".env, .ini and properties files.",
   "extensions": [
     "properties",
     "env",
@@ -24,5 +24,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Fichiers .env, .ini et properties."
 }

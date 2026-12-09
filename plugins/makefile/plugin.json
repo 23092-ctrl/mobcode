@@ -3,7 +3,7 @@
   "name": "Makefile",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Automatisation de builds.",
+  "description": "Build automation.",
   "extensions": [
     "mk",
     "mak"
@@ -22,5 +22,6 @@
   "categories": [
     "systems",
     "scripting"
-  ]
+  ],
+  "description_fr": "Automatisation de builds."
 }

@@ -3,7 +3,7 @@
   "name": "Analyse de binaires (ELF/PE)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Inspection statique : en-têtes, sections, protections, chaînes, désassemblage, hexdump.",
+  "description": "Static inspection: headers, sections, protections, strings, disassembly, hexdump.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -14,49 +14,56 @@
   "tasks": [
     {
       "id": "info",
-      "label": "Identifier le fichier",
+      "label": "Identify the file",
       "command": "file ${file} && echo && readelf -h ${file} 2>/dev/null | sed -n '1,20p'",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Identifier le fichier"
     },
     {
       "id": "sections",
-      "label": "Sections, segments, bibliothèques",
+      "label": "Sections, segments, libraries",
       "command": "readelf -S -l -d ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Sections, segments, bibliothèques"
     },
     {
       "id": "hardening",
       "label": "Protections (PIE, NX, RELRO, canary)",
       "command": "f=${file}; readelf -h \"$f\" | grep -q 'DYN' && echo 'PIE      : oui' || echo 'PIE      : non'; readelf -lW \"$f\" | grep -q 'GNU_STACK.*RWE' && echo 'NX       : non' || echo 'NX       : oui'; readelf -lW \"$f\" | grep -q GNU_RELRO && { readelf -dW \"$f\" | grep -q BIND_NOW && echo 'RELRO    : complet' || echo 'RELRO    : partiel'; } || echo 'RELRO    : aucun'; readelf -sW \"$f\" | grep -q __stack_chk_fail && echo 'Canary   : oui' || echo 'Canary   : non'",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Protections (PIE, NX, RELRO, canary)"
     },
     {
       "id": "strings",
-      "label": "Chaînes lisibles",
+      "label": "Readable strings",
       "command": "strings -n 6 -t x ${file} | head -n 2000",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Chaînes lisibles"
     },
     {
       "id": "disasm",
-      "label": "Désassembler (objdump, Intel)",
+      "label": "Disassemble (objdump, Intel)",
       "command": "objdump -d -M intel --no-show-raw-insn -C ${file} | head -n 3000",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Désassembler (objdump, Intel)"
     },
     {
       "id": "hexdump",
-      "label": "Dump hexadécimal",
+      "label": "Hex dump",
       "command": "hexyl --length 4096 ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Dump hexadécimal"
     }
   ],
   "categories": [
     "security",
     "systems"
-  ]
+  ],
+  "description_fr": "Inspection statique : en-têtes, sections, protections, chaînes, désassemblage, hexdump."
 }

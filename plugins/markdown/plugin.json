@@ -3,7 +3,7 @@
   "name": "Markdown",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Documentation et notes.",
+  "description": "Documentation and notes.",
   "extensions": [
     "md",
     "markdown",
@@ -27,5 +27,6 @@
   "tasks": [],
   "categories": [
     "docs"
-  ]
+  ],
+  "description_fr": "Documentation et notes."
 }

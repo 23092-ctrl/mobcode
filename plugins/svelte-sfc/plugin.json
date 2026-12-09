@@ -3,7 +3,7 @@
   "name": "Svelte",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Composants Svelte.",
+  "description": "Svelte components.",
   "extensions": [
     "svelte"
   ],
@@ -25,5 +25,6 @@
   "tasks": [],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Composants Svelte."
 }

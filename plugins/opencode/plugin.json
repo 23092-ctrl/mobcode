@@ -3,7 +3,7 @@
   "name": "OpenCode",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Agent de code open source, compatible avec de nombreux fournisseurs de modèles (y compris Ollama local).",
+  "description": "Open-source coding agent that works with many model providers (local Ollama included).",
   "extends": [],
   "detect": [
     "opencode.json"
@@ -19,10 +19,11 @@
   "tasks": [
     {
       "id": "start",
-      "label": "Lancer OpenCode (agent)",
+      "label": "Start OpenCode (agent)",
       "command": "opencode",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lancer OpenCode (agent)"
     }
   ],
   "categories": [
@@ -30,9 +31,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer OpenCode",
+      "label": "Install OpenCode",
       "check": "command -v opencode",
-      "run": "npm i -g opencode-ai"
+      "run": "npm i -g opencode-ai",
+      "label_fr": "Installer OpenCode"
     }
-  ]
+  ],
+  "description_fr": "Agent de code open source, compatible avec de nombreux fournisseurs de modèles (y compris Ollama local)."
 }

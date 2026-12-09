@@ -3,7 +3,7 @@
   "name": "Solidity",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Smart contracts Ethereum.",
+  "description": "Ethereum smart contracts.",
   "extensions": [
     "sol"
   ],
@@ -29,5 +29,6 @@
   "tasks": [],
   "categories": [
     "blockchain"
-  ]
+  ],
+  "description_fr": "Smart contracts Ethereum."
 }

@@ -3,7 +3,7 @@
   "name": "AWS (S3, Lambda)",
   "kind": "deploy",
   "version": "1.0.0",
-  "description": "Identifiants via `aws configure` (stockés dans l'environnement Linux).",
+  "description": "Credentials via `aws configure` (stored in the Linux environment).",
   "packages": [
     "aws-cli",
     "zip"
@@ -11,20 +11,23 @@
   "tasks": [
     {
       "id": "s3",
-      "label": "Synchroniser vers S3",
+      "label": "Sync to S3",
       "command": "aws s3 sync ${S3_DIR:-dist} \"s3://${S3_BUCKET:?Définissez S3_BUCKET}\" --delete",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Synchroniser vers S3"
     },
     {
       "id": "lambda",
-      "label": "Mettre à jour une Lambda",
+      "label": "Update a Lambda",
       "command": "zip -qr /tmp/fn.zip . -x '.git/*' && aws lambda update-function-code --function-name \"${LAMBDA:?}\" --zip-file fileb:///tmp/fn.zip",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Mettre à jour une Lambda"
     }
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Identifiants via `aws configure` (stockés dans l'environnement Linux)."
 }

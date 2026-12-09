@@ -3,7 +3,7 @@
   "name": "Nix",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Environnements reproductibles.",
+  "description": "Reproducible environments.",
   "extensions": [
     "nix"
   ],
@@ -27,5 +27,6 @@
   "tasks": [],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Environnements reproductibles."
 }

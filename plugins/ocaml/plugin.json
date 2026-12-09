@@ -3,7 +3,7 @@
   "name": "OCaml",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Fonctionnel typé et rapide.",
+  "description": "Typed, fast and functional.",
   "extensions": [
     "ml",
     "mli"
@@ -30,10 +30,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "ocaml ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "build",
@@ -45,5 +46,6 @@
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Fonctionnel typé et rapide."
 }

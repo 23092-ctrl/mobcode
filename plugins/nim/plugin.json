@@ -3,7 +3,7 @@
   "name": "Nim",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Compilé, rapide, syntaxe à la Python.",
+  "description": "Compiled and fast, with Python-like syntax.",
   "extensions": [
     "nim",
     "nims",
@@ -27,10 +27,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter",
+      "label": "Build and run",
       "command": "nim c -r --hints:off -o:/tmp/${fileStem} ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter"
     },
     {
       "id": "release",
@@ -43,5 +44,6 @@
   "categories": [
     "systems",
     "general"
-  ]
+  ],
+  "description_fr": "Compilé, rapide, syntaxe à la Python."
 }

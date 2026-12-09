@@ -3,7 +3,7 @@
   "name": "vcpkg",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Dépendances C/C++ Microsoft (exécuté sur l'hôte).",
+  "description": "Microsoft C/C++ dependencies (runs on the host).",
   "extends": [
     "cpp"
   ],
@@ -14,14 +14,16 @@
   "tasks": [
     {
       "id": "install",
-      "label": "vcpkg install (distant)",
+      "label": "vcpkg install (remote)",
       "command": "vcpkg install",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "vcpkg install (distant)"
     }
   ],
   "categories": [
     "tooling",
     "systems"
-  ]
+  ],
+  "description_fr": "Dépendances C/C++ Microsoft (exécuté sur l'hôte)."
 }

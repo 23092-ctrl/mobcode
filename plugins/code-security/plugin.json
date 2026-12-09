@@ -3,7 +3,7 @@
   "name": "Sécurité du code (secrets, dépendances)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Avant de pousser : clés API oubliées, dépendances avec CVE connues, SBOM pour la conformité.",
+  "description": "Before you push: leaked API keys, dependencies with known CVEs, an SBOM for compliance.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -16,45 +16,51 @@
   "tasks": [
     {
       "id": "secrets",
-      "label": "Chercher des secrets (gitleaks)",
+      "label": "Scan for secrets (gitleaks)",
       "command": "gitleaks dir . --redact --no-banner -v",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Chercher des secrets (gitleaks)"
     },
     {
       "id": "secrets-git",
-      "label": "Secrets dans l'historique git",
+      "label": "Secrets in git history",
       "command": "gitleaks git . --redact --no-banner",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Secrets dans l'historique git"
     },
     {
       "id": "deps",
-      "label": "Dépendances vulnérables (OSV)",
+      "label": "Vulnerable dependencies (OSV)",
       "command": "osv-scanner scan source -r .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Dépendances vulnérables (OSV)"
     },
     {
       "id": "sbom",
-      "label": "Générer un SBOM (SPDX)",
+      "label": "Generate an SBOM (SPDX)",
       "command": "syft dir:. -o spdx-json=sbom.spdx.json && echo '→ sbom.spdx.json'",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Générer un SBOM (SPDX)"
     },
     {
       "id": "vulns",
-      "label": "Vulnérabilités du projet (grype)",
+      "label": "Project vulnerabilities (grype)",
       "command": "grype dir:. --only-fixed",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vulnérabilités du projet (grype)"
     },
     {
       "id": "shell",
-      "label": "Analyser les scripts shell",
+      "label": "Check shell scripts",
       "command": "find . -name '*.sh' -not -path './node_modules/*' -exec shellcheck {} +",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Analyser les scripts shell"
     }
   ],
   "categories": [
@@ -63,9 +69,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer gitleaks",
+      "label": "Install gitleaks",
       "check": "command -v gitleaks",
-      "run": "v=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && a=$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/') && curl -fL https://github.com/gitleaks/gitleaks/releases/download/$v/gitleaks_${v#v}_linux_$a.tar.gz | tar xz -C /usr/local/bin gitleaks"
+      "run": "v=$(curl -fsSL https://api.github.com/repos/gitleaks/gitleaks/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && a=$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/') && curl -fL https://github.com/gitleaks/gitleaks/releases/download/$v/gitleaks_${v#v}_linux_$a.tar.gz | tar xz -C /usr/local/bin gitleaks",
+      "label_fr": "Installer gitleaks"
     }
-  ]
+  ],
+  "description_fr": "Avant de pousser : clés API oubliées, dépendances avec CVE connues, SBOM pour la conformité."
 }

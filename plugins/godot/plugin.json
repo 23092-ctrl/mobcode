@@ -3,7 +3,7 @@
   "name": "Godot 4",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Jeux 2D/3D avec Godot 4 : GDScript, shaders, scènes. Édition, lint et format sur le téléphone ; import, tests GUT et exports (Web jouable dans l'aperçu, APK Android) sur l'hôte où Godot est installé.",
+  "description": "2D/3D games with Godot 4: GDScript, shaders, scenes. Edit, lint and format on the phone; import, GUT tests and exports (Web playable in the preview, Android APK) on the host where Godot is installed.",
   "extends": [
     "gdscript",
     "gdshader",
@@ -19,67 +19,76 @@
   "tasks": [
     {
       "id": "lint",
-      "label": "Analyser les scripts (gdlint)",
+      "label": "Lint scripts (gdlint)",
       "command": "gdlint .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Analyser les scripts (gdlint)"
     },
     {
       "id": "format",
-      "label": "Formater les scripts (gdformat)",
+      "label": "Format scripts (gdformat)",
       "command": "gdformat .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Formater les scripts (gdformat)"
     },
     {
       "id": "check",
-      "label": "Vérifier le projet (Godot headless)",
+      "label": "Check the project (headless Godot)",
       "command": "${GODOT:-godot} --headless --path . --import --quit",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Vérifier le projet (Godot headless)"
     },
     {
       "id": "test",
-      "label": "Tests GUT",
+      "label": "GUT tests",
       "command": "${GODOT:-godot} --headless --path . -s addons/gut/gut_cmdln.gd -gexit",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Tests GUT"
     },
     {
       "id": "export-web",
-      "label": "Exporter pour le web",
+      "label": "Export for the web",
       "command": "mkdir -p build/web && ${GODOT:-godot} --headless --path . --export-release Web build/web/index.html",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Exporter pour le web"
     },
     {
       "id": "serve-web",
-      "label": "Jouer dans l'aperçu web",
+      "label": "Play in the web preview",
       "command": "python3 -m http.server 8060 --bind 0.0.0.0 -d build/web",
       "scope": "project",
       "target": "remote",
-      "background": true
+      "background": true,
+      "label_fr": "Jouer dans l'aperçu web"
     },
     {
       "id": "export-android",
-      "label": "Exporter APK Android",
+      "label": "Export Android APK",
       "command": "mkdir -p build && ${GODOT:-godot} --headless --path . --export-release Android build/game.apk",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Exporter APK Android"
     },
     {
       "id": "export-linux",
-      "label": "Exporter Linux",
+      "label": "Export Linux",
       "command": "mkdir -p build/linux && ${GODOT:-godot} --headless --path . --export-release Linux build/linux/game.x86_64",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Exporter Linux"
     },
     {
       "id": "templates",
-      "label": "Installer les modèles d'export",
+      "label": "Install export templates",
       "command": "V=$(${GODOT:-godot} --version | sed -E 's/^([0-9]+\\.[0-9]+(\\.[0-9]+)?)\\.([a-z]+[0-9]*).*/\\1-\\3/'); D=~/.local/share/godot/export_templates/$(${GODOT:-godot} --version | sed -E 's/^([0-9.]+\\.[a-z]+[0-9]*).*/\\1/'); mkdir -p \"$D\" && curl -fL \"https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_export_templates.tpz\" -o /tmp/t.tpz && unzip -o -j /tmp/t.tpz 'templates/*' -d \"$D\" && rm /tmp/t.tpz",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Installer les modèles d'export"
     }
   ],
   "categories": [
@@ -87,9 +96,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer gdtoolkit (gdlint, gdformat)",
+      "label": "Install gdtoolkit (gdlint, gdformat)",
       "check": "command -v gdlint >/dev/null",
-      "run": "python3 -m pip install --user 'gdtoolkit==4.*'"
+      "run": "python3 -m pip install --user 'gdtoolkit==4.*'",
+      "label_fr": "Installer gdtoolkit (gdlint, gdformat)"
     }
-  ]
+  ],
+  "description_fr": "Jeux 2D/3D avec Godot 4 : GDScript, shaders, scènes. Édition, lint et format sur le téléphone ; import, tests GUT et exports (Web jouable dans l'aperçu, APK Android) sur l'hôte où Godot est installé."
 }

@@ -3,7 +3,7 @@
   "name": "Tauri",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps desktop légères Rust + web.",
+  "description": "Lightweight Rust + web desktop apps.",
   "extends": [
     "rust",
     "typescript"
@@ -15,13 +15,15 @@
   "tasks": [
     {
       "id": "build",
-      "label": "tauri build (distant)",
+      "label": "tauri build (remote)",
       "command": "npx tauri build",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "tauri build (distant)"
     }
   ],
   "categories": [
     "desktop"
-  ]
+  ],
+  "description_fr": "Apps desktop légères Rust + web."
 }

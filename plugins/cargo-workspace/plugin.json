@@ -3,7 +3,7 @@
   "name": "Cargo workspace",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Espaces de travail Cargo multi-crates.",
+  "description": "Multi-crate Cargo workspaces.",
   "extends": [
     "rust"
   ],
@@ -30,5 +30,6 @@
   "detect_contains": "[workspace]",
   "categories": [
     "systems"
-  ]
+  ],
+  "description_fr": "Espaces de travail Cargo multi-crates."
 }

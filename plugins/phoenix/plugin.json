@@ -3,7 +3,7 @@
   "name": "Elixir · Phoenix",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Web temps réel en Elixir.",
+  "description": "Real-time web in Elixir.",
   "extends": [
     "elixir"
   ],
@@ -32,5 +32,6 @@
   "categories": [
     "backend",
     "web"
-  ]
+  ],
+  "description_fr": "Web temps réel en Elixir."
 }

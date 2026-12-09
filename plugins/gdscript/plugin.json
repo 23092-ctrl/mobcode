@@ -3,7 +3,7 @@
   "name": "GDScript",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Scripts du moteur Godot.",
+  "description": "Godot engine scripts.",
   "extensions": [
     "gd"
   ],
@@ -26,20 +26,23 @@
   "tasks": [
     {
       "id": "lint",
-      "label": "gdlint (fichier)",
+      "label": "gdlint (file)",
       "command": "gdlint ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "gdlint (fichier)"
     },
     {
       "id": "format",
-      "label": "gdformat (fichier)",
+      "label": "gdformat (file)",
       "command": "gdformat ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "gdformat (fichier)"
     }
   ],
   "categories": [
     "game"
-  ]
+  ],
+  "description_fr": "Scripts du moteur Godot."
 }

@@ -3,7 +3,7 @@
   "name": "C#",
   "kind": "language",
   "version": "1.0.0",
-  "description": ".NET : web, desktop et jeux (Unity).",
+  "description": ".NET: web, desktop and games (Unity).",
   "extensions": [
     "cs",
     "csx"
@@ -47,5 +47,6 @@
     "backend",
     "game",
     "desktop"
-  ]
+  ],
+  "description_fr": ".NET : web, desktop et jeux (Unity)."
 }

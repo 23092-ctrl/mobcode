@@ -3,7 +3,7 @@
   "name": "Astro",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Sites web rapides orientés contenu.",
+  "description": "Fast content-focused websites.",
   "extends": [
     "javascript",
     "typescript"
@@ -32,5 +32,6 @@
   ],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Sites web rapides orientés contenu."
 }

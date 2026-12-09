@@ -3,7 +3,7 @@
   "name": "Ionic / Capacitor",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps mobiles hybrides à partir du web.",
+  "description": "Hybrid mobile apps from the web.",
   "extends": [
     "javascript",
     "typescript"
@@ -23,14 +23,16 @@
     },
     {
       "id": "android",
-      "label": "Build Android (distant)",
+      "label": "Android build (remote)",
       "command": "npx cap build android",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Build Android (distant)"
     }
   ],
   "categories": [
     "mobile",
     "web"
-  ]
+  ],
+  "description_fr": "Apps mobiles hybrides à partir du web."
 }

@@ -3,7 +3,7 @@
   "name": "Reverse Android (jadx, apktool)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Ouvrez un .apk dans l'explorateur puis décompilez-le : code Java (jadx), smali et ressources (apktool).",
+  "description": "Open an .apk in the explorer, then decompile it: Java code (jadx), smali and resources (apktool).",
   "extends": [],
   "detect": [],
   "packages": [
@@ -14,31 +14,35 @@
   "tasks": [
     {
       "id": "jadx",
-      "label": "Décompiler en Java (jadx)",
+      "label": "Decompile to Java (jadx)",
       "command": "jadx -d \"${fileDir}/${fileStem}-jadx\" ${file} && echo \"→ ${fileDir}/${fileStem}-jadx\"",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Décompiler en Java (jadx)"
     },
     {
       "id": "apktool",
-      "label": "Décoder ressources + smali (apktool)",
+      "label": "Decode resources + smali (apktool)",
       "command": "apktool d -f -o \"${fileDir}/${fileStem}-apktool\" ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Décoder ressources + smali (apktool)"
     },
     {
       "id": "rebuild",
-      "label": "Reconstruire l'APK (apktool b)",
+      "label": "Rebuild the APK (apktool b)",
       "command": "apktool b \"${fileDir}/${fileStem}-apktool\" -o \"${fileDir}/${fileStem}-rebuilt.apk\"",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Reconstruire l'APK (apktool b)"
     },
     {
       "id": "manifest",
-      "label": "Afficher le manifeste décodé",
+      "label": "Show the decoded manifest",
       "command": "apktool d -f -s -o /tmp/mc-apk ${file} >/dev/null && cat /tmp/mc-apk/AndroidManifest.xml",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Afficher le manifeste décodé"
     }
   ],
   "categories": [
@@ -47,14 +51,17 @@
   ],
   "prepare": [
     {
-      "label": "Installer jadx",
+      "label": "Install jadx",
       "check": "command -v jadx",
-      "run": "v=$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /tmp/jadx.zip https://github.com/skylot/jadx/releases/download/$v/jadx-${v#v}.zip && rm -rf /opt/jadx && unzip -q /tmp/jadx.zip -d /opt/jadx && ln -sf /opt/jadx/bin/jadx /usr/local/bin/jadx && rm /tmp/jadx.zip"
+      "run": "v=$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /tmp/jadx.zip https://github.com/skylot/jadx/releases/download/$v/jadx-${v#v}.zip && rm -rf /opt/jadx && unzip -q /tmp/jadx.zip -d /opt/jadx && ln -sf /opt/jadx/bin/jadx /usr/local/bin/jadx && rm /tmp/jadx.zip",
+      "label_fr": "Installer jadx"
     },
     {
-      "label": "Installer apktool",
+      "label": "Install apktool",
       "check": "command -v apktool",
-      "run": "v=$(curl -fsSL https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /opt/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/$v/apktool_${v#v}.jar && printf '#!/bin/sh\\nexec java -jar /opt/apktool.jar \"$@\"\\n' > /usr/local/bin/apktool && chmod +x /usr/local/bin/apktool"
+      "run": "v=$(curl -fsSL https://api.github.com/repos/iBotPeaches/Apktool/releases/latest | sed -n 's/.*\"tag_name\": *\"\\([^\"]*\\)\".*/\\1/p') && [ -n \"$v\" ] && curl -fL -o /opt/apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/$v/apktool_${v#v}.jar && printf '#!/bin/sh\\nexec java -jar /opt/apktool.jar \"$@\"\\n' > /usr/local/bin/apktool && chmod +x /usr/local/bin/apktool",
+      "label_fr": "Installer apktool"
     }
-  ]
+  ],
+  "description_fr": "Ouvrez un .apk dans l'explorateur puis décompilez-le : code Java (jadx), smali et ressources (apktool)."
 }

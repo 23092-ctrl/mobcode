@@ -3,7 +3,7 @@
   "name": "iOS / Swift (distant)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Compilation iOS sur un Mac distant via SSH (Apple impose macOS).",
+  "description": "iOS builds on a remote Mac over SSH (Apple requires macOS).",
   "extends": [
     "swift"
   ],
@@ -14,20 +14,23 @@
   "tasks": [
     {
       "id": "build",
-      "label": "swift build (Mac distant)",
+      "label": "swift build (remote Mac)",
       "command": "swift build",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "swift build (Mac distant)"
     },
     {
       "id": "test",
-      "label": "swift test (Mac distant)",
+      "label": "swift test (remote Mac)",
       "command": "swift test",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "swift test (Mac distant)"
     }
   ],
   "categories": [
     "mobile"
-  ]
+  ],
+  "description_fr": "Compilation iOS sur un Mac distant via SSH (Apple impose macOS)."
 }

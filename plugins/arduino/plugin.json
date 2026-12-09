@@ -3,7 +3,7 @@
   "name": "Arduino",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Microcontrôleurs Arduino.",
+  "description": "Arduino microcontrollers.",
   "extensions": [
     "ino"
   ],
@@ -27,5 +27,6 @@
   "categories": [
     "embedded",
     "systems"
-  ]
+  ],
+  "description_fr": "Microcontrôleurs Arduino."
 }

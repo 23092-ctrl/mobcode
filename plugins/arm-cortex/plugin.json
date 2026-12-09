@@ -3,7 +3,7 @@
   "name": "ARM Cortex-M (arm-none-eabi)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "STM32, nRF52, RP2040… : compilation croisée, taille, désassemblage, émulation QEMU.",
+  "description": "STM32, nRF52, RP2040…: cross-compiling, size, disassembly, QEMU emulation.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -16,41 +16,47 @@
   "tasks": [
     {
       "id": "build",
-      "label": "Compiler (Cortex-M4, newlib-nano)",
+      "label": "Build (Cortex-M4, newlib-nano)",
       "command": "arm-none-eabi-gcc -mcpu=${MCPU:-cortex-m4} -mthumb -Os -Wall --specs=nano.specs --specs=nosys.specs -o /tmp/${fileStem}.elf ${file} && arm-none-eabi-size /tmp/${fileStem}.elf",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler (Cortex-M4, newlib-nano)"
     },
     {
       "id": "bin",
-      "label": "Exporter .bin",
+      "label": "Export .bin",
       "command": "arm-none-eabi-objcopy -O binary /tmp/${fileStem}.elf \"${fileDir}/${fileStem}.bin\" && echo \"→ ${fileDir}/${fileStem}.bin\"",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exporter .bin"
     },
     {
       "id": "disasm",
-      "label": "Désassembler",
+      "label": "Disassemble",
       "command": "arm-none-eabi-objdump -d -C /tmp/${fileStem}.elf | head -n 2000",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Désassembler"
     },
     {
       "id": "qemu",
-      "label": "Exécuter dans QEMU (lm3s6965)",
+      "label": "Run in QEMU (lm3s6965)",
       "command": "qemu-system-arm -M lm3s6965evb -nographic -semihosting -kernel /tmp/${fileStem}.elf",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter dans QEMU (lm3s6965)"
     },
     {
       "id": "flash",
-      "label": "Flasher (OpenOCD, distant)",
+      "label": "Flash (OpenOCD, remote)",
       "command": "openocd -f interface/${OCD_IFACE:-stlink}.cfg -f target/${OCD_TARGET:-stm32f4x}.cfg -c \"program ${fileStem}.elf verify reset exit\"",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Flasher (OpenOCD, distant)"
     }
   ],
   "categories": [
     "embedded"
-  ]
+  ],
+  "description_fr": "STM32, nRF52, RP2040… : compilation croisée, taille, désassemblage, émulation QEMU."
 }

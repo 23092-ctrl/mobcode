@@ -3,7 +3,7 @@
   "name": "Godot Shader",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Support du langage Godot Shader",
+  "description": "Godot Shader language support",
   "extensions": [
     "gdshader",
     "gdshaderinc"
@@ -20,5 +20,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Support du langage Godot Shader"
 }

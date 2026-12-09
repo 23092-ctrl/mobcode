@@ -3,15 +3,16 @@
   "name": "Google Play (fastlane)",
   "kind": "deploy",
   "version": "1.0.0",
-  "description": "Signature et upload sur la machine distante (le keystore ne doit jamais être sur le téléphone en clair).",
+  "description": "Signing and upload on the remote machine (the keystore must never sit on the phone in the clear).",
   "packages": [],
   "tasks": [
     {
       "id": "internal",
-      "label": "Publier en test interne",
+      "label": "Publish to internal testing",
       "command": "fastlane supply --aab build/app/outputs/bundle/release/app-release.aab --track internal",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Publier en test interne"
     }
   ],
   "detect": [
@@ -19,5 +20,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Signature et upload sur la machine distante (le keystore ne doit jamais être sur le téléphone en clair)."
 }

@@ -3,7 +3,7 @@
   "name": "Racket",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Langage de la famille Lisp pour l'enseignement et les DSL.",
+  "description": "Lisp-family language for teaching and DSLs.",
   "extensions": [
     "rkt",
     "rktl"
@@ -33,10 +33,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "racket ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "test",
@@ -48,5 +49,6 @@
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Langage de la famille Lisp pour l'enseignement et les DSL."
 }

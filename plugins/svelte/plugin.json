@@ -3,7 +3,7 @@
   "name": "SvelteKit",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps web compilées SvelteKit.",
+  "description": "Compiled SvelteKit web apps.",
   "extends": [
     "javascript",
     "typescript",
@@ -16,11 +16,12 @@
   "tasks": [
     {
       "id": "dev",
-      "label": "Serveur de dev",
+      "label": "Dev server",
       "command": "npm run dev -- --host 0.0.0.0 --port 5173",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Serveur de dev"
     },
     {
       "id": "build",
@@ -32,5 +33,6 @@
   ],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Apps web compilées SvelteKit."
 }

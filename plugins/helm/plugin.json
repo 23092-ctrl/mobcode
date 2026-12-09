@@ -3,7 +3,7 @@
   "name": "Helm",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Paquets Kubernetes.",
+  "description": "Kubernetes packages.",
   "extends": [
     "yaml"
   ],
@@ -31,5 +31,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Paquets Kubernetes."
 }

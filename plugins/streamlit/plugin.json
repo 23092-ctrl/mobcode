@@ -3,7 +3,7 @@
   "name": "Streamlit",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps data en Python pur.",
+  "description": "Data apps in pure Python.",
   "extends": [
     "python"
   ],
@@ -26,5 +26,6 @@
   "categories": [
     "data",
     "web"
-  ]
+  ],
+  "description_fr": "Apps data en Python pur."
 }

@@ -3,7 +3,7 @@
   "name": "MkDocs",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Sites de documentation.",
+  "description": "Documentation sites.",
   "extends": [
     "markdown"
   ],
@@ -34,5 +34,6 @@
   ],
   "categories": [
     "docs"
-  ]
+  ],
+  "description_fr": "Sites de documentation."
 }

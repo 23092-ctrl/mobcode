@@ -3,7 +3,7 @@
   "name": "Melos (monorepo Dart)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Monorepos Dart/Flutter.",
+  "description": "Dart/Flutter monorepos.",
   "extends": [
     "dart"
   ],
@@ -30,5 +30,6 @@
   "categories": [
     "tooling",
     "mobile"
-  ]
+  ],
+  "description_fr": "Monorepos Dart/Flutter."
 }

@@ -3,7 +3,7 @@
   "name": "TypeScript (projets référencés)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Build incrémental des grands projets TypeScript (project references).",
+  "description": "Incremental builds of large TypeScript projects (project references).",
   "extends": [
     "typescript"
   ],
@@ -35,5 +35,6 @@
     "tooling",
     "web"
   ],
-  "detect_contains": "references"
+  "detect_contains": "references",
+  "description_fr": "Build incrémental des grands projets TypeScript (project references)."
 }

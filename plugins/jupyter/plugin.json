@@ -3,7 +3,7 @@
   "name": "Jupyter",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Notebooks interactifs.",
+  "description": "Interactive notebooks.",
   "extends": [
     "python"
   ],
@@ -24,14 +24,16 @@
     },
     {
       "id": "execute",
-      "label": "Exécuter les notebooks",
+      "label": "Run the notebooks",
       "command": "python3 -m jupyter nbconvert --to notebook --execute --inplace *.ipynb",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter les notebooks"
     }
   ],
   "categories": [
     "data",
     "ai"
-  ]
+  ],
+  "description_fr": "Notebooks interactifs."
 }

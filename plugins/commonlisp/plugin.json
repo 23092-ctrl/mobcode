@@ -3,7 +3,7 @@
   "name": "Common Lisp",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Lisp industriel (SBCL).",
+  "description": "Industrial Lisp (SBCL).",
   "extensions": [
     "lisp",
     "lsp",
@@ -24,20 +24,23 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter (SBCL)",
+      "label": "Run (SBCL)",
       "command": "sbcl --script ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter (SBCL)"
     },
     {
       "id": "repl",
-      "label": "REPL SBCL",
+      "label": "SBCL REPL",
       "command": "sbcl",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "REPL SBCL"
     }
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Lisp industriel (SBCL)."
 }

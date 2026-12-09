@@ -3,7 +3,7 @@
   "name": "Shell",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Scripts shell et automatisation.",
+  "description": "Shell scripts and automation.",
   "extensions": [
     "sh",
     "bash",
@@ -31,14 +31,16 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "sh ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     }
   ],
   "categories": [
     "scripting",
     "devops"
-  ]
+  ],
+  "description_fr": "Scripts shell et automatisation."
 }

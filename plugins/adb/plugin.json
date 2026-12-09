@@ -3,7 +3,7 @@
   "name": "ADB (appareils Android)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Débogage sans fil d'un autre téléphone (ou du même, via « Débogage sans fil ») : installer, logs, shell.",
+  "description": "Wireless debugging of another phone (or this one, via “Wireless debugging”): install, logs, shell.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -12,43 +12,49 @@
   "tasks": [
     {
       "id": "pair",
-      "label": "Associer (débogage sans fil)",
+      "label": "Pair (wireless debugging)",
       "command": "adb pair ${ADB_PAIR:?Définissez ADB_PAIR=ip:port}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Associer (débogage sans fil)"
     },
     {
       "id": "connect",
-      "label": "Se connecter",
+      "label": "Connect",
       "command": "adb connect ${ADB_DEVICE:?Définissez ADB_DEVICE=ip:port} && adb devices -l",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Se connecter"
     },
     {
       "id": "install",
-      "label": "Installer l'APK ouvert",
+      "label": "Install the open APK",
       "command": "adb install -r ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Installer l'APK ouvert"
     },
     {
       "id": "logcat",
-      "label": "Logcat (erreurs)",
+      "label": "Logcat (errors)",
       "command": "adb logcat '*:E'",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Logcat (erreurs)"
     },
     {
       "id": "shell",
-      "label": "Shell de l'appareil",
+      "label": "Device shell",
       "command": "adb shell",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Shell de l'appareil"
     }
   ],
   "categories": [
     "mobile",
     "embedded"
-  ]
+  ],
+  "description_fr": "Débogage sans fil d'un autre téléphone (ou du même, via « Débogage sans fil ») : installer, logs, shell."
 }

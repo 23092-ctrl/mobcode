@@ -3,7 +3,7 @@
   "name": "Next.js",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "React full-stack avec rendu serveur.",
+  "description": "Full-stack React with server rendering.",
   "extends": [
     "javascript",
     "typescript"
@@ -33,5 +33,6 @@
   "categories": [
     "web",
     "backend"
-  ]
+  ],
+  "description_fr": "React full-stack avec rendu serveur."
 }

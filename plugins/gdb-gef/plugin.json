@@ -3,7 +3,7 @@
   "name": "GDB + GEF (exploitation)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "GDB amélioré : registres, pile, heap, recherche de gadgets, checksec.",
+  "description": "Enhanced GDB: registers, stack, heap, gadget search, checksec.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -16,10 +16,11 @@
   "tasks": [
     {
       "id": "debug",
-      "label": "Déboguer le binaire (GEF)",
+      "label": "Debug the binary (GEF)",
       "command": "gdb -q -x /opt/gef.py ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Déboguer le binaire (GEF)"
     },
     {
       "id": "checksec",
@@ -35,9 +36,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer GEF",
+      "label": "Install GEF",
       "check": "[ -f /opt/gef.py ]",
-      "run": "curl -fL -o /opt/gef.py https://raw.githubusercontent.com/hugsy/gef/main/gef.py"
+      "run": "curl -fL -o /opt/gef.py https://raw.githubusercontent.com/hugsy/gef/main/gef.py",
+      "label_fr": "Installer GEF"
     }
-  ]
+  ],
+  "description_fr": "GDB amélioré : registres, pile, heap, recherche de gadgets, checksec."
 }

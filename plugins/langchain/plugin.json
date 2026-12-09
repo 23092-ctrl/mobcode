@@ -3,7 +3,7 @@
   "name": "LangChain / LangGraph",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Chaînes, RAG et agents à états (LangGraph).",
+  "description": "Chains, RAG and stateful agents (LangGraph).",
   "extends": [
     "python"
   ],
@@ -18,10 +18,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": ".venv/bin/python ${MAIN:-main.py}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "studio",
@@ -38,9 +39,11 @@
   ],
   "prepare": [
     {
-      "label": "Environnement Python (.venv + requirements)",
+      "label": "Python environment (.venv + requirements)",
       "check": "[ -x .venv/bin/python ] && [ .venv/.mobcode-deps -nt requirements.txt ] 2>/dev/null",
-      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; } && touch .venv/.mobcode-deps"
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; } && touch .venv/.mobcode-deps",
+      "label_fr": "Environnement Python (.venv + requirements)"
     }
-  ]
+  ],
+  "description_fr": "Chaînes, RAG et agents à états (LangGraph)."
 }

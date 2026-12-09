@@ -3,7 +3,7 @@
   "name": "Idris 2",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Programmation avec types dépendants.",
+  "description": "Programming with dependent types.",
   "extensions": [
     "idr",
     "lidr"
@@ -25,20 +25,23 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter main",
+      "label": "Run main",
       "command": "idris2 ${file} -x main",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter main"
     },
     {
       "id": "check",
-      "label": "Vérifier les types",
+      "label": "Type check",
       "command": "idris2 --check ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier les types"
     }
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Programmation avec types dépendants."
 }

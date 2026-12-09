@@ -3,7 +3,7 @@
   "name": "Haskell",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Programmation fonctionnelle pure.",
+  "description": "Pure functional programming.",
   "extensions": [
     "hs",
     "lhs"
@@ -41,5 +41,6 @@
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Programmation fonctionnelle pure."
 }

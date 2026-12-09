@@ -3,7 +3,7 @@
   "name": "Gradle",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Projets Gradle (Java, Kotlin, Groovy), wrapper du projet utilisé en priorité.",
+  "description": "Gradle projects (Java, Kotlin, Groovy); the project wrapper is used first.",
   "extends": [
     "java",
     "kotlin",
@@ -36,21 +36,24 @@
     },
     {
       "id": "tasks",
-      "label": "Lister les tâches",
+      "label": "List tasks",
       "command": "if [ -x ./gradlew ]; then ./gradlew tasks; else gradle tasks; fi",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lister les tâches"
     },
     {
       "id": "deps",
-      "label": "Dépendances",
+      "label": "Dependencies",
       "command": "if [ -x ./gradlew ]; then ./gradlew dependencies; else gradle dependencies; fi",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Dépendances"
     }
   ],
   "categories": [
     "tooling",
     "backend"
-  ]
+  ],
+  "description_fr": "Projets Gradle (Java, Kotlin, Groovy), wrapper du projet utilisé en priorité."
 }

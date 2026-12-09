@@ -1481,6 +1481,21 @@ def apply_lsp_installs(plugins):
         if m["id"] in LSP_INSTALL and "lsp" in m:
             m["lsp"]["install"] = LSP_INSTALL[m["id"]]
 
+# Catalog text is written in French below; plugin_i18n.json maps it to English. Manifests carry
+# English in label/description and the French original in label_fr/description_fr.
+I18N = json.load(open(os.path.join(os.path.dirname(__file__), "plugin_i18n.json"), encoding="utf-8"))
+
+def localize(m):
+    def pair(obj, key):
+        fr = obj.get(key)
+        if fr and fr in I18N:
+            obj[key], obj[key + "_fr"] = I18N[fr], fr
+    pair(m, "description")
+    for t in m.get("tasks", []):
+        pair(t, "label")
+    for p in m.get("prepare", []):
+        pair(p, "label")
+
 def main():
     if os.path.isdir(ROOT):
         shutil.rmtree(ROOT)
@@ -1514,6 +1529,7 @@ def main():
     for m in LANGS + FRAMEWORKS + DEPLOYS:
         assert m["id"] not in ids, m["id"]
         ids.add(m["id"])
+        localize(m)
         d = os.path.join(ROOT, m["id"])
         os.makedirs(d)
         with open(os.path.join(d, "plugin.json"), "w") as f:

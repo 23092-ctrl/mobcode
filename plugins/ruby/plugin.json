@@ -3,7 +3,7 @@
   "name": "Ruby",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Productivité et Ruby on Rails.",
+  "description": "Productivity and Ruby on Rails.",
   "extensions": [
     "rb",
     "rake",
@@ -38,10 +38,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "ruby ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "bundle",
@@ -62,5 +63,6 @@
       "check": "[ ! -f Gemfile ] || bundle check >/dev/null 2>&1",
       "run": "bundle install"
     }
-  ]
+  ],
+  "description_fr": "Productivité et Ruby on Rails."
 }

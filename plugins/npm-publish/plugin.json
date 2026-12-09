@@ -14,14 +14,16 @@
       "label": "Simulation",
       "command": "npm publish --dry-run",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Simulation"
     },
     {
       "id": "publish",
-      "label": "Publier",
+      "label": "Publish",
       "command": "npm publish --access public",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Publier"
     }
   ],
   "categories": [

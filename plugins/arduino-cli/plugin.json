@@ -3,7 +3,7 @@
   "name": "Arduino (arduino-cli)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Croquis Arduino, ESP32, RP2040 avec arduino-cli (cores et bibliothèques).",
+  "description": "Arduino, ESP32, RP2040 sketches with arduino-cli (cores and libraries).",
   "extends": [
     "arduino",
     "cpp"
@@ -19,38 +19,43 @@
   "tasks": [
     {
       "id": "compile",
-      "label": "Compiler le croquis",
+      "label": "Compile the sketch",
       "command": "arduino-cli compile --fqbn ${ARDUINO_FQBN:-arduino:avr:uno} --export-binaries .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler le croquis"
     },
     {
       "id": "boards",
-      "label": "Cartes et cores installés",
+      "label": "Installed boards and cores",
       "command": "arduino-cli board listall | head -n 200",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Cartes et cores installés"
     },
     {
       "id": "core",
-      "label": "Installer un core (ESP32, RP2040…)",
+      "label": "Install a core (ESP32, RP2040…)",
       "command": "arduino-cli core install ${ARDUINO_CORE:-esp32:esp32}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Installer un core (ESP32, RP2040…)"
     },
     {
       "id": "lib",
-      "label": "Installer une bibliothèque",
+      "label": "Install a library",
       "command": "arduino-cli lib install \"${ARDUINO_LIB:?Définissez ARDUINO_LIB}\"",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Installer une bibliothèque"
     },
     {
       "id": "upload",
-      "label": "Téléverser (distant)",
+      "label": "Upload (remote)",
       "command": "arduino-cli upload -p ${PORT:-/dev/ttyUSB0} --fqbn ${ARDUINO_FQBN:-arduino:avr:uno} .",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Téléverser (distant)"
     }
   ],
   "categories": [
@@ -58,9 +63,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer arduino-cli + core AVR",
+      "label": "Install arduino-cli + AVR core",
       "check": "command -v arduino-cli && arduino-cli core list | grep -q arduino:avr",
-      "run": "{ command -v arduino-cli >/dev/null || { a=$(uname -m | sed 's/aarch64/ARM64/;s/x86_64/64bit/') && curl -fL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_$a.tar.gz | tar xz -C /usr/local/bin arduino-cli; }; } && arduino-cli core update-index && arduino-cli core install arduino:avr"
+      "run": "{ command -v arduino-cli >/dev/null || { a=$(uname -m | sed 's/aarch64/ARM64/;s/x86_64/64bit/') && curl -fL https://downloads.arduino.cc/arduino-cli/arduino-cli_latest_Linux_$a.tar.gz | tar xz -C /usr/local/bin arduino-cli; }; } && arduino-cli core update-index && arduino-cli core install arduino:avr",
+      "label_fr": "Installer arduino-cli + core AVR"
     }
-  ]
+  ],
+  "description_fr": "Croquis Arduino, ESP32, RP2040 avec arduino-cli (cores et bibliothèques)."
 }

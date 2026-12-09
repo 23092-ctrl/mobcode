@@ -12,17 +12,19 @@
   "tasks": [
     {
       "id": "build",
-      "label": "Construire",
+      "label": "Build",
       "command": "python3 -m build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Construire"
     },
     {
       "id": "upload",
-      "label": "Publier",
+      "label": "Publish",
       "command": "twine upload dist/*",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Publier"
     }
   ],
   "categories": [

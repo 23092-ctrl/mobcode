@@ -3,7 +3,7 @@
   "name": "F#",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Fonctionnel sur .NET.",
+  "description": "Functional on .NET.",
   "extensions": [
     "fs",
     "fsi",
@@ -40,5 +40,6 @@
   "categories": [
     "general",
     "data"
-  ]
+  ],
+  "description_fr": "Fonctionnel sur .NET."
 }

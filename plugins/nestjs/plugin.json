@@ -3,7 +3,7 @@
   "name": "NestJS",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Backend Node.js structuré.",
+  "description": "Structured Node.js backend.",
   "extends": [
     "typescript"
   ],
@@ -30,5 +30,6 @@
   ],
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "Backend Node.js structuré."
 }

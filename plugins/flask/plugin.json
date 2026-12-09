@@ -3,7 +3,7 @@
   "name": "Flask",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Micro-framework web Python.",
+  "description": "Python web micro-framework.",
   "extends": [
     "python"
   ],
@@ -26,5 +26,6 @@
   "categories": [
     "backend",
     "web"
-  ]
+  ],
+  "description_fr": "Micro-framework web Python."
 }

@@ -3,7 +3,7 @@
   "name": "PostgreSQL local",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Serveur PostgreSQL 18 sur le téléphone pour développer un backend hors ligne (données dans /var/lib/mobcode/pg).",
+  "description": "PostgreSQL 18 server on the phone to build a backend offline (data in /var/lib/mobcode/pg).",
   "extends": [],
   "detect": [],
   "packages": [
@@ -13,43 +13,49 @@
   "tasks": [
     {
       "id": "start",
-      "label": "Démarrer PostgreSQL (127.0.0.1:5432)",
+      "label": "Start PostgreSQL (127.0.0.1:5432)",
       "command": "mkdir -p /run/postgresql /var/lib/mobcode/pg && chown postgres /run/postgresql /var/lib/mobcode/pg && { [ -s /var/lib/mobcode/pg/PG_VERSION ] || su postgres -c 'initdb -D /var/lib/mobcode/pg -U postgres --auth=trust -E UTF8' >/dev/null; } && su postgres -c \"pg_ctl -D /var/lib/mobcode/pg -l /var/lib/mobcode/pg/server.log -w -o '-c listen_addresses=127.0.0.1 -c shared_memory_type=mmap -c dynamic_shared_memory_type=mmap' start\" && echo 'postgres://postgres@127.0.0.1:5432/postgres'",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Démarrer PostgreSQL (127.0.0.1:5432)"
     },
     {
       "id": "stop",
-      "label": "Arrêter",
+      "label": "Stop",
       "command": "su postgres -c \"pg_ctl -D /var/lib/mobcode/pg -l /var/lib/mobcode/pg/server.log -w -o '-c listen_addresses=127.0.0.1 -c shared_memory_type=mmap -c dynamic_shared_memory_type=mmap' stop\"",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Arrêter"
     },
     {
       "id": "psql",
-      "label": "Console psql",
+      "label": "psql console",
       "command": "psql -h 127.0.0.1 -U postgres ${PGDATABASE:-postgres}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Console psql"
     },
     {
       "id": "createdb",
-      "label": "Créer la base du projet",
+      "label": "Create the project database",
       "command": "createdb -h 127.0.0.1 -U postgres \"${PGDATABASE:-$(basename \"$PWD\" | tr -c 'a-zA-Z0-9_\\n' _)}\" && echo créée",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Créer la base du projet"
     },
     {
       "id": "logs",
-      "label": "Journal du serveur",
+      "label": "Server log",
       "command": "tail -n 100 -f /var/lib/mobcode/pg/server.log",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Journal du serveur"
     }
   ],
   "categories": [
     "database",
     "backend"
-  ]
+  ],
+  "description_fr": "Serveur PostgreSQL 18 sur le téléphone pour développer un backend hors ligne (données dans /var/lib/mobcode/pg)."
 }

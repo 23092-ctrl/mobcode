@@ -3,7 +3,7 @@
   "name": "D",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Langage système moderne (LDC, dub).",
+  "description": "Modern systems language (LDC, dub).",
   "extensions": [
     "d",
     "di"
@@ -29,10 +29,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter (LDC)",
+      "label": "Build and run (LDC)",
       "command": "ldc2 -of=/tmp/${fileStem} ${file} && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter (LDC)"
     },
     {
       "id": "dub",
@@ -52,5 +53,6 @@
   "categories": [
     "systems",
     "general"
-  ]
+  ],
+  "description_fr": "Langage système moderne (LDC, dub)."
 }

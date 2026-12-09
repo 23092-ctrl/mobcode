@@ -3,7 +3,7 @@
   "name": "Zig",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Programmation système simple et explicite.",
+  "description": "Simple, explicit systems programming.",
   "extensions": [
     "zig",
     "zon"
@@ -36,10 +36,12 @@
       "label": "zig build",
       "command": "zig build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "zig build"
     }
   ],
   "categories": [
     "systems"
-  ]
+  ],
+  "description_fr": "Programmation système simple et explicite."
 }

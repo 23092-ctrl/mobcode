@@ -3,7 +3,7 @@
   "name": "Composer",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Dépendances PHP.",
+  "description": "PHP dependencies.",
   "extends": [
     "php"
   ],
@@ -68,28 +68,32 @@
     },
     {
       "id": "require",
-      "label": "Ajouter un paquet",
+      "label": "Add a package",
       "command": "composer require ${PKG:?Définissez PKG, ex. PKG=guzzlehttp/guzzle}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Ajouter un paquet"
     },
     {
       "id": "audit",
-      "label": "Audit de sécurité",
+      "label": "Security audit",
       "command": "composer audit",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Audit de sécurité"
     },
     {
       "id": "laravel-new",
-      "label": "Nouveau projet Laravel (dossier laravel-app/)",
+      "label": "New Laravel project (laravel-app/ folder)",
       "command": "composer create-project laravel/laravel laravel-app",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Nouveau projet Laravel (dossier laravel-app/)"
     }
   ],
   "categories": [
     "tooling",
     "backend"
-  ]
+  ],
+  "description_fr": "Dépendances PHP."
 }

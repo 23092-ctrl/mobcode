@@ -3,7 +3,7 @@
   "name": "FastAPI",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "API Python rapides et typées.",
+  "description": "Fast, typed Python APIs.",
   "extends": [
     "python"
   ],
@@ -25,5 +25,6 @@
   "detect_contains": "fastapi",
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "API Python rapides et typées."
 }

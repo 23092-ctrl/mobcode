@@ -3,7 +3,7 @@
   "name": "Nuxt",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Vue full-stack.",
+  "description": "Full-stack Vue.",
   "extends": [
     "javascript",
     "typescript",
@@ -34,5 +34,6 @@
   "categories": [
     "web",
     "backend"
-  ]
+  ],
+  "description_fr": "Vue full-stack."
 }

@@ -3,7 +3,7 @@
   "name": "Ollama (modèles locaux)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Modèles de langage hors ligne. Sur téléphone, restez sur des modèles ≤ 3B ; l'API (port 11434) sert Aider/OpenCode.",
+  "description": "Offline language models. On a phone, stay with models ≤ 3B; the API (port 11434) serves Aider/OpenCode.",
   "extends": [],
   "detect": [
     "Modelfile"
@@ -14,35 +14,40 @@
   "tasks": [
     {
       "id": "serve",
-      "label": "Démarrer le serveur Ollama",
+      "label": "Start the Ollama server",
       "command": "ollama serve",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Démarrer le serveur Ollama"
     },
     {
       "id": "pull-small",
-      "label": "Télécharger un petit modèle (qwen2.5-coder 1.5B)",
+      "label": "Download a small model (qwen2.5-coder 1.5B)",
       "command": "ollama pull qwen2.5-coder:1.5b",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Télécharger un petit modèle (qwen2.5-coder 1.5B)"
     },
     {
       "id": "chat",
-      "label": "Discuter avec le modèle",
+      "label": "Chat with the model",
       "command": "ollama run ${OLLAMA_MODEL:-qwen2.5-coder:1.5b}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Discuter avec le modèle"
     },
     {
       "id": "list",
-      "label": "Modèles installés",
+      "label": "Installed models",
       "command": "ollama list",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Modèles installés"
     }
   ],
   "categories": [
     "ai"
-  ]
+  ],
+  "description_fr": "Modèles de langage hors ligne. Sur téléphone, restez sur des modèles ≤ 3B ; l'API (port 11434) sert Aider/OpenCode."
 }

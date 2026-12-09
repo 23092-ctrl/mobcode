@@ -3,7 +3,7 @@
   "name": "pnpm",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Gestionnaire de paquets efficace pour monorepos (workspaces).",
+  "description": "Efficient package manager for monorepos (workspaces).",
   "extends": [
     "javascript",
     "typescript"
@@ -26,17 +26,19 @@
     },
     {
       "id": "build",
-      "label": "Build (tous les paquets)",
+      "label": "Build (all packages)",
       "command": "npx --yes pnpm -r build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Build (tous les paquets)"
     },
     {
       "id": "test",
-      "label": "Tests (tous les paquets)",
+      "label": "Tests (all packages)",
       "command": "npx --yes pnpm -r test",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Tests (tous les paquets)"
     },
     {
       "id": "dev",
@@ -50,5 +52,6 @@
   "categories": [
     "tooling",
     "web"
-  ]
+  ],
+  "description_fr": "Gestionnaire de paquets efficace pour monorepos (workspaces)."
 }

@@ -3,7 +3,7 @@
   "name": "RSpec / RuboCop",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Tests et lint Ruby.",
+  "description": "Ruby tests and lint.",
   "extends": [
     "ruby"
   ],
@@ -34,5 +34,6 @@
   "categories": [
     "tooling",
     "backend"
-  ]
+  ],
+  "description_fr": "Tests et lint Ruby."
 }

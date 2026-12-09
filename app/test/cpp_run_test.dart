@@ -36,7 +36,7 @@ void main() {
     }
     final r = await runIn(ws, 'src/main.cpp');
     expect(r.exitCode, 0, reason: '${r.stdout}\n${r.stderr}');
-    expect(r.stdout, contains('Bonjour, fnkk !'));
+    expect(r.stdout, contains('Hello, fnkk!'));
     expect(File(p.join(ws, 'compile_commands.json')).existsSync(), isTrue);
     final again = await runIn(ws, 'src/main.cpp');
     expect(again.stdout, isNot(contains('Configuring')), reason: 'no reconfigure on second run');

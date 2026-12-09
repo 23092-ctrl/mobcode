@@ -3,7 +3,7 @@
   "name": "Angular",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Framework web d'entreprise.",
+  "description": "Enterprise web framework.",
   "extends": [
     "typescript"
   ],
@@ -30,5 +30,6 @@
   ],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Framework web d'entreprise."
 }

@@ -3,7 +3,7 @@
   "name": "Rust",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Sûreté mémoire et performances natives.",
+  "description": "Memory safety and native performance.",
   "extensions": [
     "rs"
   ],
@@ -61,5 +61,6 @@
     "systems",
     "backend",
     "general"
-  ]
+  ],
+  "description_fr": "Sûreté mémoire et performances natives."
 }

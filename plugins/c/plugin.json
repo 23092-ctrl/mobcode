@@ -3,7 +3,7 @@
   "name": "C",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Programmation système et embarquée.",
+  "description": "Systems and embedded programming.",
   "extensions": [
     "c",
     "h"
@@ -32,34 +32,39 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter (projet)",
+      "label": "Build and run (project)",
       "command": "if [ -f CMakeLists.txt ]; then { [ -f build/build.ninja ] || [ -f build/Makefile ]; } || cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON || exit $?; ln -sf build/compile_commands.json compile_commands.json 2>/dev/null; cmake --build build -j\"$(nproc)\" || exit $?; exe=$(find build -maxdepth 3 -type f -perm -100 ! -path '*CMakeFiles*' ! -name '*.so*' ! -name '*.a' ! -name '*test*' ! -name '*Test*' ! -name '*.sh' ! -name '*.py'); pick=$(echo \"$exe\" | grep -m1 \"/$(basename \"$PWD\")$\" || echo \"$exe\" | head -n1); [ -n \"$pick\" ] || { echo 'Aucun exécutable produit par CMake (bibliothèque seule ?)'; exit 1; }; printf '\\033[36m▶ %s\\033[0m\\n' \"$pick\"; \"./$pick\"; elif [ -f Makefile ] || [ -f makefile ]; then make -j\"$(nproc)\"; else d=${fileDir}; if [ \"$(grep -lE '(^|[^a-zA-Z_])main[[:space:]]*\\(' \"$d\"/*.c 2>/dev/null | wc -l)\" -gt 1 ]; then set -- ${file}; else set -- \"$d\"/*.c; fi; cc -std=c17 -Wall -g -I\"$d\" -I\"$d/include\" -Iinclude -I\"$d/../include\" \"$@\" -o /tmp/${fileStem} -lm && /tmp/${fileStem}; fi",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter (projet)"
     },
     {
       "id": "run-file",
-      "label": "Compiler et exécuter ce fichier seul",
+      "label": "Build and run this file alone",
       "command": "cc -std=c17 -Wall -I. -Iinclude ${file} -o /tmp/${fileStem} -lm && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter ce fichier seul"
     },
     {
       "id": "strict",
-      "label": "Vérifier (avertissements stricts)",
+      "label": "Check (strict warnings)",
       "command": "cc -std=c17 -Wall -Wextra -Wpedantic -fsyntax-only ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier (avertissements stricts)"
     },
     {
       "id": "debug",
-      "label": "Déboguer (gdb)",
+      "label": "Debug (gdb)",
       "command": "cc -std=c17 -g -O0 ${file} -o /tmp/${fileStem} -lm && gdb -q /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Déboguer (gdb)"
     }
   ],
   "categories": [
     "systems"
-  ]
+  ],
+  "description_fr": "Programmation système et embarquée."
 }

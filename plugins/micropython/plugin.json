@@ -3,7 +3,7 @@
   "name": "MicroPython",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Python pour microcontrôleurs (ESP32, RP2040, STM32).",
+  "description": "Python for microcontrollers (ESP32, RP2040, STM32).",
   "extends": [],
   "detect": [
     "boot.py"
@@ -16,24 +16,27 @@
   "tasks": [
     {
       "id": "cross",
-      "label": "Compiler en .mpy (mpy-cross)",
+      "label": "Compile to .mpy (mpy-cross)",
       "command": "mpy-cross ${file} && echo \"→ ${fileDir}/${fileStem}.mpy\"",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler en .mpy (mpy-cross)"
     },
     {
       "id": "run",
-      "label": "Exécuter sur la carte (distant)",
+      "label": "Run on the board (remote)",
       "command": "mpremote connect ${PORT:-auto} run ${fileRelative}",
       "scope": "file",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Exécuter sur la carte (distant)"
     },
     {
       "id": "sync",
-      "label": "Copier le projet sur la carte (distant)",
+      "label": "Copy the project to the board (remote)",
       "command": "mpremote connect ${PORT:-auto} fs cp -r . :",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Copier le projet sur la carte (distant)"
     }
   ],
   "categories": [
@@ -41,9 +44,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer mpremote + mpy-cross",
+      "label": "Install mpremote + mpy-cross",
       "check": "command -v mpremote && command -v mpy-cross",
-      "run": "pipx install mpremote && pipx install mpy-cross && pipx ensurepath"
+      "run": "pipx install mpremote && pipx install mpy-cross && pipx ensurepath",
+      "label_fr": "Installer mpremote + mpy-cross"
     }
-  ]
+  ],
+  "description_fr": "Python pour microcontrôleurs (ESP32, RP2040, STM32)."
 }

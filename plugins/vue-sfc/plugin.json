@@ -3,7 +3,7 @@
   "name": "Vue SFC",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Composants Vue monofichier.",
+  "description": "Single-file Vue components.",
   "extensions": [
     "vue"
   ],
@@ -30,5 +30,6 @@
   "tasks": [],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Composants Vue monofichier."
 }

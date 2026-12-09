@@ -3,7 +3,7 @@
   "name": "fpm (Fortran)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Projets Fortran modernes : build, tests, dépendances.",
+  "description": "Modern Fortran projects: build, tests, dependencies.",
   "extends": [
     "fortran"
   ],
@@ -44,9 +44,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer fpm (Fortran Package Manager)",
+      "label": "Install fpm (Fortran Package Manager)",
       "check": "command -v fpm",
-      "run": "pipx install fpm && ln -sf $HOME/.local/bin/fpm /usr/local/bin/fpm"
+      "run": "pipx install fpm && ln -sf $HOME/.local/bin/fpm /usr/local/bin/fpm",
+      "label_fr": "Installer fpm (Fortran Package Manager)"
     }
-  ]
+  ],
+  "description_fr": "Projets Fortran modernes : build, tests, dépendances."
 }

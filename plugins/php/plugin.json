@@ -3,7 +3,7 @@
   "name": "PHP",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Applications web côté serveur.",
+  "description": "Server-side web applications.",
   "extensions": [
     "php",
     "phtml"
@@ -65,54 +65,61 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter (CLI)",
+      "label": "Run (CLI)",
       "command": "php ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter (CLI)"
     },
     {
       "id": "page",
-      "label": "Ouvrir la page dans l'aperçu",
+      "label": "Open the page in the preview",
       "command": "( sleep 1; printf \"\\n▶ Aperçu : http://127.0.0.1:${PORT:-8000}/%s\\n\" ${fileBasename} ) & exec php -S 0.0.0.0:${PORT:-8000} -t ${fileDir}",
       "scope": "file",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Ouvrir la page dans l'aperçu"
     },
     {
       "id": "serve",
-      "label": "Serveur PHP (public/ ou racine)",
+      "label": "PHP server (public/ or root)",
       "command": "d=.; [ -d public ] && d=public; php -S 0.0.0.0:${PORT:-8000} -t \"$d\"",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Serveur PHP (public/ ou racine)"
     },
     {
       "id": "lint",
-      "label": "Vérifier la syntaxe (php -l)",
+      "label": "Check syntax (php -l)",
       "command": "php -l ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier la syntaxe (php -l)"
     },
     {
       "id": "lint-all",
-      "label": "Vérifier la syntaxe du projet",
+      "label": "Check project syntax",
       "command": "find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors'; true",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier la syntaxe du projet"
     },
     {
       "id": "debug",
-      "label": "Déboguer avec Xdebug (port 9003)",
+      "label": "Debug with Xdebug (port 9003)",
       "command": "apk info -e php85-pecl-xdebug >/dev/null || apk add --no-cache php85-pecl-xdebug; php -d zend_extension=xdebug -d xdebug.mode=debug -d xdebug.start_with_request=yes ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Déboguer avec Xdebug (port 9003)"
     },
     {
       "id": "info",
-      "label": "Version et extensions",
+      "label": "Version and extensions",
       "command": "php -v && php -m",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Version et extensions"
     }
   ],
   "categories": [
@@ -125,5 +132,6 @@
       "check": "[ ! -f composer.json ] || [ vendor/autoload.php -nt composer.json ]",
       "run": "composer install --no-interaction --prefer-dist && touch vendor/autoload.php"
     }
-  ]
+  ],
+  "description_fr": "Applications web côté serveur."
 }

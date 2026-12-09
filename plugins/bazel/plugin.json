@@ -3,7 +3,7 @@
   "name": "Bazel",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Monorepos multi-langages à grande échelle (exécuté sur l'hôte).",
+  "description": "Large multi-language monorepos (runs on the host).",
   "extends": [
     "cpp",
     "java",
@@ -34,5 +34,6 @@
   ],
   "categories": [
     "tooling"
-  ]
+  ],
+  "description_fr": "Monorepos multi-langages à grande échelle (exécuté sur l'hôte)."
 }

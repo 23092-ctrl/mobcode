@@ -3,7 +3,7 @@
   "name": "Lua",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Script embarqué (jeux, Neovim, Roblox…).",
+  "description": "Embedded scripting (games, Neovim, Roblox…).",
   "extensions": [
     "lua"
   ],
@@ -26,14 +26,16 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "lua5.4 ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     }
   ],
   "categories": [
     "scripting",
     "game"
-  ]
+  ],
+  "description_fr": "Script embarqué (jeux, Neovim, Roblox…)."
 }

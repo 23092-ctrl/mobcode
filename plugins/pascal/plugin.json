@@ -3,7 +3,7 @@
   "name": "Pascal / Delphi",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Pascal / Delphi (Free Pascal sur hôte SSH).",
+  "description": "Pascal / Delphi (Free Pascal on an SSH host).",
   "extensions": [
     "pas",
     "pp",
@@ -22,13 +22,15 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter (Free Pascal, distant)",
+      "label": "Build and run (Free Pascal, remote)",
       "command": "fpc -o/tmp/${fileStem} ${file} && /tmp/${fileStem}",
       "scope": "file",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Compiler et exécuter (Free Pascal, distant)"
     }
   ],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Pascal / Delphi (Free Pascal sur hôte SSH)."
 }

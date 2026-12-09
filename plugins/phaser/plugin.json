@@ -3,7 +3,7 @@
   "name": "Phaser (jeux web 2D)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Jeux 2D HTML5, jouables dans l'aperçu du téléphone.",
+  "description": "HTML5 2D games, playable in the phone preview.",
   "extends": [
     "javascript",
     "typescript"
@@ -18,18 +18,20 @@
   "tasks": [
     {
       "id": "dev",
-      "label": "Lancer le jeu (aperçu)",
+      "label": "Run the game (preview)",
       "command": "npm run dev -- --host",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Lancer le jeu (aperçu)"
     },
     {
       "id": "build",
-      "label": "Build de production",
+      "label": "Production build",
       "command": "npm run build",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Build de production"
     }
   ],
   "detect_contains": "\"phaser\"",
@@ -39,9 +41,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer les dépendances (node_modules)",
+      "label": "Install dependencies (node_modules)",
       "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
-      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules",
+      "label_fr": "Installer les dépendances (node_modules)"
     }
-  ]
+  ],
+  "description_fr": "Jeux 2D HTML5, jouables dans l'aperçu du téléphone."
 }

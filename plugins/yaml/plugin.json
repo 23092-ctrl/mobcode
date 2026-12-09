@@ -23,5 +23,6 @@
   "tasks": [],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Configuration (CI, Kubernetes, Compose…)."
 }

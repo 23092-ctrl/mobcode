@@ -3,7 +3,7 @@
   "name": "GraphQL",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Schémas et requêtes d'API.",
+  "description": "API schemas and queries.",
   "extensions": [
     "graphql",
     "gql"
@@ -26,5 +26,6 @@
   "categories": [
     "web",
     "backend"
-  ]
+  ],
+  "description_fr": "Schémas et requêtes d'API."
 }

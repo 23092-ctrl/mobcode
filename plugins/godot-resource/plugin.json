@@ -3,7 +3,7 @@
   "name": "Godot Scenes & Resources",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Support du langage Godot Scenes & Resources",
+  "description": "Godot Scenes & Resources language support",
   "extensions": [
     "tscn",
     "tres",
@@ -23,5 +23,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Support du langage Godot Scenes & Resources"
 }

@@ -3,7 +3,7 @@
   "name": "R",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Statistiques et analyse de données.",
+  "description": "Statistics and data analysis.",
   "extensions": [
     "r",
     "R",
@@ -36,5 +36,6 @@
   ],
   "categories": [
     "data"
-  ]
+  ],
+  "description_fr": "Statistiques et analyse de données."
 }

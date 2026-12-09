@@ -3,7 +3,7 @@
   "name": "mypy",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Vérification statique des types Python.",
+  "description": "Static type checking for Python.",
   "extends": [
     "python"
   ],
@@ -16,10 +16,11 @@
   "tasks": [
     {
       "id": "check",
-      "label": "Vérifier les types",
+      "label": "Type check",
       "command": "python3 -m mypy .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier les types"
     }
   ],
   "categories": [
@@ -27,9 +28,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer mypy",
+      "label": "Install mypy",
       "check": "python3 -m mypy --version >/dev/null 2>&1",
-      "run": "python3 -m pip install mypy"
+      "run": "python3 -m pip install mypy",
+      "label_fr": "Installer mypy"
     }
-  ]
+  ],
+  "description_fr": "Vérification statique des types Python."
 }

@@ -3,7 +3,7 @@
   "name": "Kotlin Multiplatform",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Code Kotlin partagé Android/iOS/desktop.",
+  "description": "Shared Kotlin code for Android/iOS/desktop.",
   "extends": [
     "kotlin"
   ],
@@ -14,21 +14,24 @@
   "tasks": [
     {
       "id": "android",
-      "label": "Android debug (distant)",
+      "label": "Android debug (remote)",
       "command": "./gradlew :composeApp:assembleDebug",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Android debug (distant)"
     },
     {
       "id": "test",
-      "label": "Tests (distant)",
+      "label": "Tests (remote)",
       "command": "./gradlew allTests",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Tests (distant)"
     }
   ],
   "detect_contains": "multiplatform",
   "categories": [
     "mobile"
-  ]
+  ],
+  "description_fr": "Code Kotlin partagé Android/iOS/desktop."
 }

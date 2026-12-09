@@ -3,7 +3,7 @@
   "name": "Git",
   "kind": "deploy",
   "version": "1.0.0",
-  "description": "Versionnement et push vers GitHub/GitLab/Gitea (déclenche la CI).",
+  "description": "Version control and push to GitHub/GitLab/Gitea (triggers CI).",
   "packages": [
     "git",
     "cmd:ssh"
@@ -36,5 +36,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Versionnement et push vers GitHub/GitLab/Gitea (déclenche la CI)."
 }

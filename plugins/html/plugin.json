@@ -3,7 +3,7 @@
   "name": "HTML",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Structure des pages web.",
+  "description": "Structure of web pages.",
   "extensions": [
     "html",
     "htm",
@@ -33,14 +33,16 @@
   "tasks": [
     {
       "id": "preview",
-      "label": "Aperçu (serveur statique)",
+      "label": "Preview (static server)",
       "command": "npx --yes serve -l 5000 .",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Aperçu (serveur statique)"
     }
   ],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Structure des pages web."
 }

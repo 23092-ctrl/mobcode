@@ -3,7 +3,7 @@
   "name": "TOML",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Configuration lisible (Cargo, pyproject…).",
+  "description": "Readable configuration (Cargo, pyproject…).",
   "extensions": [
     "toml"
   ],
@@ -23,5 +23,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Configuration lisible (Cargo, pyproject…)."
 }

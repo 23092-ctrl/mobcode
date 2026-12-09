@@ -3,7 +3,7 @@
   "name": "Analyse C/C++ (cppcheck, clang-tidy, Valgrind)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Analyse statique, formatage et détection de fuites mémoire.",
+  "description": "Static analysis, formatting and memory leak detection.",
   "extends": [
     "c",
     "cpp"
@@ -29,28 +29,32 @@
     },
     {
       "id": "tidy",
-      "label": "clang-tidy (fichier)",
+      "label": "clang-tidy (file)",
       "command": "clang-tidy -p . ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "clang-tidy (fichier)"
     },
     {
       "id": "format",
-      "label": "clang-format (fichier)",
+      "label": "clang-format (file)",
       "command": "clang-format -i ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "clang-format (fichier)"
     },
     {
       "id": "valgrind",
-      "label": "Valgrind (exécutable)",
+      "label": "Valgrind (executable)",
       "command": "valgrind --leak-check=full ./build/$(basename \"$PWD\")",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Valgrind (exécutable)"
     }
   ],
   "categories": [
     "tooling",
     "systems"
-  ]
+  ],
+  "description_fr": "Analyse statique, formatage et détection de fuites mémoire."
 }

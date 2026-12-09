@@ -3,7 +3,7 @@
   "name": "Assembleur",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Code machine lisible.",
+  "description": "Readable machine code.",
   "extensions": [
     "asm",
     "s",
@@ -24,5 +24,6 @@
   "tasks": [],
   "categories": [
     "systems"
-  ]
+  ],
+  "description_fr": "Code machine lisible."
 }

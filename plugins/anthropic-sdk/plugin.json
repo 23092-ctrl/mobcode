@@ -3,7 +3,7 @@
   "name": "Claude API (SDK Python)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Applications et agents avec l'API Claude (outils, streaming, vision).",
+  "description": "Apps and agents on the Claude API (tools, streaming, vision).",
   "extends": [
     "python"
   ],
@@ -18,10 +18,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter l'agent",
+      "label": "Run the agent",
       "command": ".venv/bin/python ${MAIN:-main.py}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter l'agent"
     },
     {
       "id": "test",
@@ -38,9 +39,11 @@
   ],
   "prepare": [
     {
-      "label": "Environnement Python (.venv + requirements)",
+      "label": "Python environment (.venv + requirements)",
       "check": "[ -x .venv/bin/python ] && .venv/bin/python -c 'import anthropic'",
-      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; }"
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; }",
+      "label_fr": "Environnement Python (.venv + requirements)"
     }
-  ]
+  ],
+  "description_fr": "Applications et agents avec l'API Claude (outils, streaming, vision)."
 }

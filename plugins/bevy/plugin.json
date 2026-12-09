@@ -3,7 +3,7 @@
   "name": "Bevy (Rust)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Moteur de jeu ECS en Rust.",
+  "description": "ECS game engine in Rust.",
   "extends": [
     "rust"
   ],
@@ -21,14 +21,16 @@
     },
     {
       "id": "run",
-      "label": "Lancer (bureau, distant)",
+      "label": "Run (desktop, remote)",
       "command": "cargo run",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Lancer (bureau, distant)"
     }
   ],
   "detect_contains": "bevy",
   "categories": [
     "game"
-  ]
+  ],
+  "description_fr": "Moteur de jeu ECS en Rust."
 }

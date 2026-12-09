@@ -3,7 +3,7 @@
   "name": "ESLint",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Analyse statique JavaScript/TypeScript.",
+  "description": "JavaScript/TypeScript static analysis.",
   "extends": [
     "javascript",
     "typescript"
@@ -30,21 +30,24 @@
     },
     {
       "id": "fix",
-      "label": "Corriger",
+      "label": "Fix",
       "command": "npx eslint . --fix",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Corriger"
     },
     {
       "id": "file",
-      "label": "Lint du fichier",
+      "label": "Lint file",
       "command": "npx eslint ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lint du fichier"
     }
   ],
   "categories": [
     "tooling",
     "web"
-  ]
+  ],
+  "description_fr": "Analyse statique JavaScript/TypeScript."
 }

@@ -3,7 +3,7 @@
   "name": "Yarn",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Gestionnaire de paquets Yarn (v1 et Berry).",
+  "description": "Yarn package manager (v1 and Berry).",
   "extends": [
     "javascript",
     "typescript"
@@ -41,5 +41,6 @@
   "categories": [
     "tooling",
     "web"
-  ]
+  ],
+  "description_fr": "Gestionnaire de paquets Yarn (v1 et Berry)."
 }

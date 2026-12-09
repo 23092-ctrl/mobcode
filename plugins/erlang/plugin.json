@@ -3,7 +3,7 @@
   "name": "Erlang",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Télécoms et systèmes distribués.",
+  "description": "Telecoms and distributed systems.",
   "extensions": [
     "erl",
     "hrl"
@@ -35,5 +35,6 @@
   ],
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "Télécoms et systèmes distribués."
 }

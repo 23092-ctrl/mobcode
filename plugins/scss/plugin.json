@@ -3,7 +3,7 @@
   "name": "SCSS / Sass",
   "kind": "language",
   "version": "1.0.0",
-  "description": "CSS avec variables, imbrication et mixins.",
+  "description": "CSS with variables, nesting and mixins.",
   "extensions": [
     "scss",
     "sass",
@@ -28,5 +28,6 @@
   "tasks": [],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "CSS avec variables, imbrication et mixins."
 }

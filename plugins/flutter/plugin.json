@@ -3,7 +3,7 @@
   "name": "Flutter",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Flutter s'exécute sur un hôte SSH (pas de SDK pour Linux musl) : l'APK revient s'installer sur le téléphone.",
+  "description": "Flutter runs on an SSH host (no SDK for musl Linux): the APK comes back and installs on the phone.",
   "extends": [
     "dart"
   ],
@@ -35,11 +35,12 @@
     },
     {
       "id": "run-web",
-      "label": "Lancer en web (aperçu)",
+      "label": "Run on the web (preview)",
       "command": "flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080",
       "scope": "project",
       "target": "remote",
-      "background": true
+      "background": true,
+      "label_fr": "Lancer en web (aperçu)"
     },
     {
       "id": "build-apk",
@@ -68,5 +69,6 @@
     "mobile",
     "web",
     "desktop"
-  ]
+  ],
+  "description_fr": "Flutter s'exécute sur un hôte SSH (pas de SDK pour Linux musl) : l'APK revient s'installer sur le téléphone."
 }

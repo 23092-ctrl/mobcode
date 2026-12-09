@@ -3,7 +3,7 @@
   "name": "Pygame",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Jeux en Python, jouables dans l'aperçu via pygbag (WebAssembly).",
+  "description": "Python games, playable in the preview via pygbag (WebAssembly).",
   "extends": [
     "python"
   ],
@@ -18,25 +18,28 @@
   "tasks": [
     {
       "id": "web",
-      "label": "Jouer dans l'aperçu (pygbag)",
+      "label": "Play in the preview (pygbag)",
       "command": ".venv/bin/python -m pygbag --bind 0.0.0.0 --port 8000 .",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Jouer dans l'aperçu (pygbag)"
     },
     {
       "id": "build-web",
-      "label": "Exporter en web (pygbag)",
+      "label": "Export to the web (pygbag)",
       "command": ".venv/bin/python -m pygbag --build .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exporter en web (pygbag)"
     },
     {
       "id": "run",
-      "label": "Exécuter (bureau, distant)",
+      "label": "Run (desktop, remote)",
       "command": "python3 main.py",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Exécuter (bureau, distant)"
     }
   ],
   "detect_contains": "pygame",
@@ -45,9 +48,11 @@
   ],
   "prepare": [
     {
-      "label": "Environnement Python (pygame système + pygbag)",
+      "label": "Python environment (system pygame + pygbag)",
       "check": "[ -x .venv/bin/python ] && .venv/bin/python -c 'import pygame, pygbag'",
-      "run": "python3 -m venv --system-site-packages .venv && apk add --no-cache py3-pygame >/dev/null 2>&1; .venv/bin/python -m pip install -q pygbag"
+      "run": "python3 -m venv --system-site-packages .venv && apk add --no-cache py3-pygame >/dev/null 2>&1; .venv/bin/python -m pip install -q pygbag",
+      "label_fr": "Environnement Python (pygame système + pygbag)"
     }
-  ]
+  ],
+  "description_fr": "Jeux en Python, jouables dans l'aperçu via pygbag (WebAssembly)."
 }

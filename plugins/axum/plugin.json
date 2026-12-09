@@ -3,7 +3,7 @@
   "name": "Rust · Axum / Actix",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Serveurs web Rust.",
+  "description": "Rust web servers.",
   "extends": [
     "rust"
   ],
@@ -32,5 +32,6 @@
   "detect_contains": "axum",
   "categories": [
     "backend"
-  ]
+  ],
+  "description_fr": "Serveurs web Rust."
 }

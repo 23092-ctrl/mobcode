@@ -3,7 +3,7 @@
   "name": "llm (CLI multi-modèles)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Interroger n'importe quel modèle (Claude, GPT, Gemini, Ollama) depuis le terminal, pipe compris.",
+  "description": "Ask any model (Claude, GPT, Gemini, Ollama) from the terminal, pipes included.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -13,24 +13,27 @@
   "tasks": [
     {
       "id": "ask",
-      "label": "Poser une question sur le fichier",
+      "label": "Ask a question about the file",
       "command": "llm -s 'Explique ce code et signale les bugs.' < ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Poser une question sur le fichier"
     },
     {
       "id": "chat",
-      "label": "Session de chat",
+      "label": "Chat session",
       "command": "llm chat",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Session de chat"
     },
     {
       "id": "keys",
-      "label": "Configurer une clé API",
+      "label": "Set an API key",
       "command": "llm keys set ${LLM_PROVIDER:-openai}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Configurer une clé API"
     }
   ],
   "categories": [
@@ -38,9 +41,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer llm",
+      "label": "Install llm",
       "check": "command -v llm",
-      "run": "pipx install llm && pipx ensurepath"
+      "run": "pipx install llm && pipx ensurepath",
+      "label_fr": "Installer llm"
     }
-  ]
+  ],
+  "description_fr": "Interroger n'importe quel modèle (Claude, GPT, Gemini, Ollama) depuis le terminal, pipe compris."
 }

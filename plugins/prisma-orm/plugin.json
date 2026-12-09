@@ -3,7 +3,7 @@
   "name": "Prisma ORM",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "ORM TypeScript typé.",
+  "description": "Typed TypeScript ORM.",
   "extends": [
     "prisma",
     "typescript"
@@ -31,5 +31,6 @@
   "categories": [
     "database",
     "backend"
-  ]
+  ],
+  "description_fr": "ORM TypeScript typé."
 }

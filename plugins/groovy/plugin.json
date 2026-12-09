@@ -3,7 +3,7 @@
   "name": "Groovy",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Scripts Gradle et Jenkins.",
+  "description": "Gradle and Jenkins scripts.",
   "extensions": [
     "groovy",
     "gvy",
@@ -27,5 +27,6 @@
   "categories": [
     "devops",
     "scripting"
-  ]
+  ],
+  "description_fr": "Scripts Gradle et Jenkins."
 }

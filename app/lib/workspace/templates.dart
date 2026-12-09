@@ -60,7 +60,7 @@ const projectTemplates = <ProjectTemplate>[
     entry: 'main.py',
     files: {
       'main.py': '''def greet(name: str) -> str:
-    return f"Bonjour, {name} !"
+    return f"Hello, {name}!"
 
 
 def main() -> None:
@@ -74,7 +74,7 @@ if __name__ == "__main__":
 
 
 def test_greet():
-    assert greet("Ada") == "Bonjour, Ada !"
+    assert greet("Ada") == "Hello, Ada!"
 ''',
       'requirements.txt': 'pytest>=8\n',
       'README.md': '# {{name}}\n\n```sh\npython3 main.py\npython3 -m pytest\n```\n',
@@ -95,7 +95,7 @@ app = FastAPI(title="{{name}}")
 
 @app.get("/")
 def root():
-    return {"message": "Bonjour depuis {{name}}"}
+    return {"message": "Hello from {{name}}"}
 
 
 @app.get("/items/{item_id}")
@@ -110,7 +110,7 @@ def read_item(item_id: int, q: str | None = None):
   ProjectTemplate(
     id: 'node',
     name: 'Node.js · Express',
-    description: 'Serveur web minimal',
+    description: 'Minimal web server',
     iconFile: 'index.js',
     entry: 'index.js',
     files: {
@@ -133,11 +133,11 @@ const app = express();
 const port = process.env.PORT ?? 3000;
 
 app.get('/', (req, res) => {
-  res.json({ message: 'Bonjour depuis {{name}}' });
+  res.json({ message: 'Hello from {{name}}' });
 });
 
 app.listen(port, '0.0.0.0', () => {
-  console.log(`Serveur prêt sur http://localhost:\${port}`);
+  console.log(`Server ready on http://localhost:\${port}`);
 });
 ''',
       'README.md': '# {{name}}\n\n```sh\nnpm install\nnpm run dev\n```\n',
@@ -177,7 +177,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({ plugins: [react()] });
 ''',
       'index.html': '''<!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -207,7 +207,7 @@ export default function App() {
   return (
     <main>
       <h1>{{name}}</h1>
-      <button onClick={() => setCount((c) => c + 1)}>Compteur : {count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>Counter: {count}</button>
     </main>
   );
 }
@@ -232,7 +232,7 @@ export default function App() {
     entry: 'index.html',
     files: {
       'index.html': '''<!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -257,7 +257,7 @@ export default function App() {
 let clicks = 0;
 btn.addEventListener('click', () => {
   clicks += 1;
-  btn.textContent = `Cliqué \${clicks} fois`;
+  btn.textContent = `Clicked \${clicks} times`;
 });
 ''',
     },
@@ -270,7 +270,7 @@ btn.addEventListener('click', () => {
     entry: 'lib/main.dart',
     files: {
       'pubspec.yaml': '''name: {{pkg}}
-description: Application Flutter créée avec MobCode.
+description: Flutter app created with MobCode.
 publish_to: none
 version: 1.0.0+1
 
@@ -351,9 +351,9 @@ import (
 
 func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Bonjour depuis {{name}}")
+		fmt.Fprintln(w, "Hello from {{name}}")
 	})
-	log.Println("Serveur sur http://localhost:8080")
+	log.Println("Server on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 ''',
@@ -368,7 +368,7 @@ func main() {
     files: {
       'Cargo.toml': '[package]\nname = "{{pkg}}"\nversion = "0.1.0"\nedition = "2021"\n\n[dependencies]\n',
       'src/main.rs': '''fn main() {
-    println!("Bonjour depuis {{name}} !");
+    println!("Hello from {{name}}!");
 }
 
 #[cfg(test)]
@@ -418,7 +418,7 @@ std::string greet(const std::string& name);
       'src/greeter.cpp': '''#include "greeter.hpp"
 
 namespace app {
-std::string greet(const std::string& name) { return "Bonjour, " + name + " !"; }
+std::string greet(const std::string& name) { return "Hello, " + name + "!"; }
 }  // namespace app
 ''',
       'src/main.cpp': '''#include <iostream>
@@ -436,7 +436,7 @@ int main() {
 #include "greeter.hpp"
 
 int main() {
-  assert(app::greet("Ada") == "Bonjour, Ada !");
+  assert(app::greet("Ada") == "Hello, Ada!");
   std::cout << "ok\\n";
   return 0;
 }
@@ -487,7 +487,7 @@ int main() {
 
 public final class App {
   public static String greet(String name) {
-    return "Bonjour, " + name + " !";
+    return "Hello, " + name + "!";
   }
 
   public static void main(String[] args) {
@@ -504,7 +504,7 @@ import org.junit.jupiter.api.Test;
 class AppTest {
   @Test
   void greets() {
-    assertEquals("Bonjour, Ada !", App.greet("Ada"));
+    assertEquals("Hello, Ada!", App.greet("Ada"));
   }
 }
 ''',
@@ -557,7 +557,7 @@ class AppTest {
 export default tseslint.config(...tseslint.configs.recommended);
 ''',
       'src/index.ts': '''export function greet(name: string): string {
-  return `Bonjour, \${name} !`;
+  return `Hello, \${name}!`;
 }
 
 console.log(greet('{{name}}'));
@@ -566,7 +566,7 @@ console.log(greet('{{name}}'));
 import { greet } from './index.js';
 
 describe('greet', () => {
-  it('salue', () => expect(greet('Ada')).toBe('Bonjour, Ada !'));
+  it('greets', () => expect(greet('Ada')).toBe('Hello, Ada!'));
 });
 ''',
       '.gitignore': 'node_modules/\ndist/\n',
@@ -614,7 +614,7 @@ urlpatterns = [path("", views.home)]
 
 
 def home(request):
-    return HttpResponse("<h1>{{name}}</h1><p>Bonjour depuis Django.</p>")
+    return HttpResponse("<h1>{{name}}</h1><p>Hello from Django.</p>")
 ''',
       '.gitignore': '__pycache__/\n.venv/\ndb.sqlite3\n',
     },
@@ -670,7 +670,7 @@ color = Color(0.21, 0.45, 0.94, 1)
 shape = SubResource("shape")
 ''',
       'scripts/player.gd': '''extends CharacterBody2D
-## Joueur contrôlé au clavier (flèches) ou au doigt (touchez l'écran).
+## Player driven by the keyboard (arrows) or by touch (tap the screen).
 
 @export var speed := 420.0
 
@@ -709,8 +709,8 @@ variant/thread_support=false
 ''',
       '.gitignore': '.godot/\nbuild/\n',
       'README.md':
-          '# {{name}}\n\nJeu Godot 4. Run → Godot : gdlint/gdformat sur le téléphone ; '
-          'import, export Web (jouable dans l\'aperçu) et APK sur l\'hôte où Godot est installé.\n',
+          '# {{name}}\n\nGodot 4 game. Run → Godot: gdlint/gdformat on the phone; '
+          'import, Web export (playable in the preview) and APK on the host where Godot is installed.\n',
     },
   ),
   ProjectTemplate(
@@ -720,9 +720,9 @@ variant/thread_support=false
     iconFile: 'agent.py',
     entry: 'main.py',
     files: {
-      'main.py': r"""'''{{name}} — agent Claude minimal avec appel d'outils.
+      'main.py': r"""'''{{name}} — minimal Claude agent with tool use.
 
-Clé : export ANTHROPIC_API_KEY=... (ou .mobcode/env). Modèle : MODEL (défaut ci-dessous).
+Key: export ANTHROPIC_API_KEY=... (or .mobcode/env). Model: MODEL (default below).
 '''
 
 import json
@@ -738,12 +738,12 @@ ROOT = pathlib.Path(".").resolve()
 TOOLS = [
     {
         "name": "list_files",
-        "description": "Liste les fichiers d'un dossier du projet (chemin relatif).",
+        "description": "Lists the files of a project folder (relative path).",
         "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
     },
     {
         "name": "read_file",
-        "description": "Lit un fichier texte du projet (chemin relatif).",
+        "description": "Reads a text file of the project (relative path).",
         "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
     },
 ]
@@ -752,7 +752,7 @@ TOOLS = [
 def safe(path: str) -> pathlib.Path:
     p = (ROOT / path).resolve()
     if ROOT not in p.parents and p != ROOT:
-        raise ValueError("chemin hors du projet")
+        raise ValueError("path outside the project")
     return p
 
 
@@ -763,13 +763,13 @@ def run_tool(name: str, args: dict) -> str:
         if name == "read_file":
             return safe(args["path"]).read_text(errors="replace")[:20000]
     except Exception as e:  # the model sees the error and can adapt
-        return f"Erreur : {e}"
+        return f"Error: {e}"
     return f"Outil inconnu : {name}"
 
 
 def main() -> None:
     client = anthropic.Anthropic()
-    question = " ".join(sys.argv[1:]) or "Décris ce projet en trois phrases."
+    question = " ".join(sys.argv[1:]) or "Describe this project in three sentences."
     messages = [{"role": "user", "content": question}]
     while True:
         reply = client.messages.create(model=MODEL, max_tokens=2048, tools=TOOLS, messages=messages)
@@ -795,14 +795,14 @@ if __name__ == "__main__":
 
 
 def test_read_file_stays_in_project():
-    assert "Erreur" in main.run_tool("read_file", {"path": "../../etc/passwd"})
+    assert "Error" in main.run_tool("read_file", {"path": "../../etc/passwd"})
 
 
 def test_list_files():
     assert "main.py" in main.run_tool("list_files", {"path": "."})
 """,
-      'CLAUDE.md': '# {{name}}\n\nAgent Python (SDK `anthropic`). Lancer : `python main.py "question"`. Tests : `pytest`.\n'
-          'Les outils ne doivent jamais lire hors du dossier du projet.\n',
+      'CLAUDE.md': '# {{name}}\n\nPython agent (`anthropic` SDK). Run: `python main.py "question"`. Tests: `pytest`.\n'
+          'Tools must never read outside the project folder.\n',
       '.gitignore': _pyGitignore,
     },
   ),
@@ -853,11 +853,11 @@ import { z } from "zod";
 
 const server = new McpServer({ name: "{{pkg}}", version: "0.1.0" });
 
-// Un outil = un nom, un schéma d'entrée, une fonction. L'agent décide quand l'appeler.
+// A tool = a name, an input schema, a function. The agent decides when to call it.
 server.tool(
   "word_count",
-  "Compte les mots et les lignes d'un texte",
-  { text: z.string().describe("Texte à analyser") },
+  "Counts the words and lines of a text",
+  { text: z.string().describe("Text to analyze") },
   async ({ text }) => {
     const words = text.trim().split(/\\s+/).filter(Boolean).length;
     const lines = text.split("\\n").length;
@@ -867,7 +867,7 @@ server.tool(
 
 await server.connect(new StdioServerTransport());
 ''',
-      'README.md': '# {{name}}\n\nServeur MCP. `npm run build` puis ajoutez-le à Claude Code :\n\n'
+      'README.md': '# {{name}}\n\nMCP server. `npm run build`, then add it to Claude Code:\n\n'
           '```sh\nclaude mcp add {{pkg}} -- node build/index.js\n```\n',
       '.gitignore': '$_nodeGitignore' 'build/\n',
     },
@@ -889,7 +889,7 @@ await server.connect(new StdioServerTransport());
 }
 ''',
       'index.html': '''<!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
@@ -903,7 +903,7 @@ await server.connect(new StdioServerTransport());
 ''',
       'src/main.js': '''import Phaser from "phaser";
 
-// Attrapez les étoiles : touchez l'écran (ou flèches) pour déplacer le joueur.
+// Catch the stars: tap the screen (or use the arrows) to move the player.
 class Play extends Phaser.Scene {
   create() {
     const { width, height } = this.scale;
@@ -912,11 +912,11 @@ class Play extends Phaser.Scene {
     this.player.body.setCollideWorldBounds(true);
     this.stars = this.physics.add.group();
     this.score = 0;
-    this.label = this.add.text(16, 16, "Score : 0", { fontSize: "28px", color: "#fff" });
+    this.label = this.add.text(16, 16, "Score: 0", { fontSize: "28px", color: "#fff" });
     this.time.addEvent({ delay: 700, loop: true, callback: () => this.spawn() });
     this.physics.add.overlap(this.player, this.stars, (_, star) => {
       star.destroy();
-      this.label.setText(`Score : \${++this.score}`);
+      this.label.setText(`Score: \${++this.score}`);
     });
     this.keys = this.input.keyboard.createCursorKeys();
   }
@@ -957,12 +957,12 @@ new Phaser.Game({
     iconFile: 'Makefile',
     entry: 'main.c',
     files: {
-      'main.c': '''// {{name}} — LED de la broche 13 (PB5) d'un ATmega328P, sans bibliothèque Arduino.
+      'main.c': '''// {{name}} — LED on pin 13 (PB5) of an ATmega328P, no Arduino library.
 #include <avr/io.h>
 #include <util/delay.h>
 
 int main(void) {
-    DDRB |= _BV(DDB5); // PB5 en sortie
+    DDRB |= _BV(DDB5); // PB5 as output
     for (;;) {
         PORTB ^= _BV(PORTB5);
         _delay_ms(500);
@@ -993,9 +993,9 @@ clean:
 
 .PHONY: all size flash clean
 ''',
-      'README.md': '# {{name}}\n\n`make` produit `firmware.hex` (avr-gcc sur le téléphone).\n'
-          'Le flash USB n\'est pas accessible depuis Android : `make flash` sur un hôte SSH, '
-          'ou copiez le .hex vers un outil de flash.\n',
+      'README.md': '# {{name}}\n\n`make` builds `firmware.hex` (avr-gcc on the phone).\n'
+          'USB flashing isn\'t reachable from Android: `make flash` on an SSH host, '
+          'or copy the .hex to a flashing tool.\n',
       '.gitignore': '*.elf\n*.hex\n',
     },
   ),
@@ -1019,9 +1019,9 @@ nav:
   - Accueil: index.md
   - Guide: guide.md
 ''',
-      'docs/index.md': '# {{name}}\n\nBienvenue ! Lancez **mkdocs serve** puis ouvrez l\'aperçu.\n\n'
-          '!!! tip "Astuce"\n    Chaque fichier de `docs/` devient une page.\n',
-      'docs/guide.md': '# Guide\n\n## Installation\n\n```sh\npip install {{pkg}}\n```\n\n## Tâches\n\n- [x] Écrire l\'accueil\n- [ ] Documenter l\'API\n',
+      'docs/index.md': '# {{name}}\n\nWelcome! Run **mkdocs serve**, then open the preview.\n\n'
+          '!!! tip "Tip"\n    Every file in `docs/` becomes a page.\n',
+      'docs/guide.md': '# Guide\n\n## Installation\n\n```sh\npip install {{pkg}}\n```\n\n## Tasks\n\n- [x] Write the home page\n- [ ] Document the API\n',
       '.gitignore': 'site/\n',
     },
   ),
@@ -1053,7 +1053,7 @@ $name = trim($_GET['name'] ?? '');
 $greeter = new Greeter();
 ?>
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1064,10 +1064,10 @@ $greeter = new Greeter();
   </style>
 </head>
 <body>
-  <h1><?= htmlspecialchars($greeter->greet($name ?: 'monde')) ?></h1>
+  <h1><?= htmlspecialchars($greeter->greet($name ?: 'world')) ?></h1>
   <form>
-    <input name="name" placeholder="Votre nom" value="<?= htmlspecialchars($name) ?>">
-    <button>Saluer</button>
+    <input name="name" placeholder="Your name" value="<?= htmlspecialchars($name) ?>">
+    <button>Greet</button>
   </form>
   <p>PHP <?= PHP_VERSION ?></p>
 </body>
@@ -1082,7 +1082,7 @@ final class Greeter
 {
     public function greet(string $name): string
     {
-        return sprintf('Bonjour, %s !', $name);
+        return sprintf('Hello, %s!', $name);
     }
 }
 ''',
@@ -1098,7 +1098,7 @@ final class GreeterTest extends TestCase
 {
     public function testGreet(): void
     {
-        self::assertSame('Bonjour, Ada !', (new Greeter())->greet('Ada'));
+        self::assertSame('Hello, Ada!', (new Greeter())->greet('Ada'));
     }
 }
 ''',

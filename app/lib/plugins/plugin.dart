@@ -1,6 +1,8 @@
 /// Plugin manifest model — mirrors `core/src/plugin.rs` (same JSON schema).
 library;
 
+import '../l10n.dart';
+
 enum PluginKind { language, framework, tool, deploy }
 
 enum RunTarget { auto, local, remote }
@@ -26,18 +28,26 @@ class LspSpec {
 /// Makes a project ready before its tasks run (install dependencies,
 /// configure a build dir…). `check` exits 0 when ready; otherwise `run` first.
 class PrepareSpec {
-  final String label;
+  final String labelEn;
+  final String? labelFr;
   final String check;
   final String run;
-  const PrepareSpec({required this.label, required this.check, required this.run});
+  const PrepareSpec({required String label, this.labelFr, required this.check, required this.run}) : labelEn = label;
 
-  factory PrepareSpec.fromJson(Map<String, dynamic> j) =>
-      PrepareSpec(label: j['label'] as String, check: j['check'] as String, run: j['run'] as String);
+  String get label => tr(labelEn, labelFr ?? labelEn);
+
+  factory PrepareSpec.fromJson(Map<String, dynamic> j) => PrepareSpec(
+    label: j['label'] as String,
+    labelFr: j['label_fr'] as String?,
+    check: j['check'] as String,
+    run: j['run'] as String,
+  );
 }
 
 class TaskSpec {
   final String id;
-  final String label;
+  final String labelEn;
+  final String? labelFr;
   final String command;
   final String scope; // file | project
   final RunTarget target;
@@ -45,16 +55,20 @@ class TaskSpec {
 
   const TaskSpec({
     required this.id,
-    required this.label,
+    required String label,
+    this.labelFr,
     required this.command,
     this.scope = 'project',
     this.target = RunTarget.auto,
     this.background = false,
-  });
+  }) : labelEn = label;
+
+  String get label => tr(labelEn, labelFr ?? labelEn);
 
   factory TaskSpec.fromJson(Map<String, dynamic> j) => TaskSpec(
     id: j['id'] as String,
     label: j['label'] as String,
+    labelFr: j['label_fr'] as String?,
     command: j['command'] as String,
     scope: (j['scope'] as String?) ?? 'project',
     target: RunTarget.values.byName((j['target'] as String?) ?? 'auto'),
@@ -66,7 +80,9 @@ class PluginManifest {
   final String id;
   final String name;
   final PluginKind kind;
-  final String description;
+  final String descriptionEn;
+  final String? descriptionFr;
+  String get description => tr(descriptionEn, descriptionFr ?? descriptionEn);
   final List<String> extends_;
 
   /// Development domains: general, web, mobile, backend, desktop, data,
@@ -87,7 +103,8 @@ class PluginManifest {
     required this.id,
     required this.name,
     required this.kind,
-    this.description = '',
+    String description = '',
+    this.descriptionFr,
     this.extends_ = const [],
     this.categories = const [],
     this.extensions = const [],
@@ -100,14 +117,15 @@ class PluginManifest {
     this.packages = const [],
     this.tasks = const [],
     this.prepare = const [],
-  });
+  }) : descriptionEn = description;
 
   /// Same plugin with another language server (user override, tests).
   PluginManifest withLsp({required String command, List<String> args = const [], String? install}) => PluginManifest(
     id: id,
     name: name,
     kind: kind,
-    description: description,
+    description: descriptionEn,
+    descriptionFr: descriptionFr,
     extends_: extends_,
     categories: categories,
     extensions: extensions,
@@ -131,6 +149,7 @@ class PluginManifest {
       name: j['name'] as String,
       kind: PluginKind.values.byName(j['kind'] as String),
       description: (j['description'] as String?) ?? '',
+      descriptionFr: j['description_fr'] as String?,
       extends_: _strings(j['extends']),
       categories: _strings(j['categories']),
       extensions: _strings(j['extensions']),

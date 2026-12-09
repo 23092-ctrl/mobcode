@@ -3,7 +3,7 @@
   "name": "COBOL",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Applications de gestion et mainframe (GnuCOBOL).",
+  "description": "Business and mainframe applications (GnuCOBOL).",
   "extensions": [
     "cob",
     "cbl",
@@ -20,21 +20,24 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Compiler et exécuter (format libre)",
+      "label": "Build and run (free format)",
       "command": "cobc -x -free -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter (format libre)"
     },
     {
       "id": "run-fixed",
-      "label": "Compiler et exécuter (format fixe)",
+      "label": "Build and run (fixed format)",
       "command": "cobc -x -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler et exécuter (format fixe)"
     }
   ],
   "categories": [
     "backend",
     "general"
-  ]
+  ],
+  "description_fr": "Applications de gestion et mainframe (GnuCOBOL)."
 }

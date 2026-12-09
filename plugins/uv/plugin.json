@@ -3,7 +3,7 @@
   "name": "uv",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Gestionnaire Python ultra-rapide (Astral).",
+  "description": "Ultra-fast Python manager (Astral).",
   "extends": [
     "python"
   ],
@@ -23,10 +23,11 @@
     },
     {
       "id": "run",
-      "label": "Exécuter le fichier",
+      "label": "Run file",
       "command": "uv run ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le fichier"
     },
     {
       "id": "test",
@@ -45,5 +46,6 @@
       "check": "[ -d .venv ] && [ ! uv.lock -nt .venv ]",
       "run": "uv sync"
     }
-  ]
+  ],
+  "description_fr": "Gestionnaire Python ultra-rapide (Astral)."
 }

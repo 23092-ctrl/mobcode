@@ -3,7 +3,7 @@
   "name": "Claude API (SDK TypeScript)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Applications et agents Claude en TypeScript.",
+  "description": "Claude apps and agents in TypeScript.",
   "extends": [
     "typescript",
     "javascript"
@@ -18,18 +18,20 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "npm start",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "dev",
-      "label": "Mode dev",
+      "label": "Dev mode",
       "command": "npm run dev",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Mode dev"
     }
   ],
   "detect_contains": "@anthropic-ai/sdk",
@@ -39,9 +41,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer les dépendances (node_modules)",
+      "label": "Install dependencies (node_modules)",
       "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
-      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules"
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules",
+      "label_fr": "Installer les dépendances (node_modules)"
     }
-  ]
+  ],
+  "description_fr": "Applications et agents Claude en TypeScript."
 }

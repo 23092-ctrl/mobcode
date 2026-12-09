@@ -3,7 +3,7 @@
   "name": "ESP32 / ESP8266 (esptool)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Outils Espressif. Le port USB n'est pas accessible depuis Android : flash via un hôte SSH.",
+  "description": "Espressif tools. The USB port isn't reachable from Android: flash through an SSH host.",
   "extends": [],
   "detect": [
     "sdkconfig",
@@ -16,31 +16,35 @@
   "tasks": [
     {
       "id": "chip",
-      "label": "Infos de la puce (distant)",
+      "label": "Chip info (remote)",
       "command": "esptool --port ${PORT:-/dev/ttyUSB0} chip-id",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Infos de la puce (distant)"
     },
     {
       "id": "image",
-      "label": "Analyser une image firmware",
+      "label": "Analyze a firmware image",
       "command": "esptool image-info ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Analyser une image firmware"
     },
     {
       "id": "idf-build",
-      "label": "ESP-IDF : idf.py build (distant)",
+      "label": "ESP-IDF: idf.py build (remote)",
       "command": "idf.py build",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "ESP-IDF : idf.py build (distant)"
     },
     {
       "id": "idf-flash",
-      "label": "ESP-IDF : flash + moniteur (distant)",
+      "label": "ESP-IDF: flash + monitor (remote)",
       "command": "idf.py -p ${PORT:-/dev/ttyUSB0} flash monitor",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "ESP-IDF : flash + moniteur (distant)"
     }
   ],
   "categories": [
@@ -48,9 +52,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer esptool",
+      "label": "Install esptool",
       "check": "command -v esptool",
-      "run": "pipx install esptool && pipx ensurepath"
+      "run": "pipx install esptool && pipx ensurepath",
+      "label_fr": "Installer esptool"
     }
-  ]
+  ],
+  "description_fr": "Outils Espressif. Le port USB n'est pas accessible depuis Android : flash via un hôte SSH."
 }

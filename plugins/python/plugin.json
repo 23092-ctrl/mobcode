@@ -3,7 +3,7 @@
   "name": "Python",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Langage polyvalent : scripts, web, data science, IA.",
+  "description": "General-purpose language: scripts, web, data science, AI.",
   "extensions": [
     "py",
     "pyi",
@@ -35,10 +35,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter le fichier",
+      "label": "Run file",
       "command": "python3 ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le fichier"
     },
     {
       "id": "test",
@@ -49,10 +50,11 @@
     },
     {
       "id": "venv",
-      "label": "Créer un venv",
+      "label": "Create a venv",
       "command": "python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Créer un venv"
     }
   ],
   "categories": [
@@ -63,9 +65,11 @@
   ],
   "prepare": [
     {
-      "label": "Créer l'environnement Python (.venv) et installer requirements.txt",
+      "label": "Create the Python environment (.venv) and install requirements.txt",
       "check": "[ ! -f requirements.txt ] || [ .venv/.mobcode-deps -nt requirements.txt ]",
-      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && .venv/bin/python -m pip install -r requirements.txt && touch .venv/.mobcode-deps"
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && .venv/bin/python -m pip install -r requirements.txt && touch .venv/.mobcode-deps",
+      "label_fr": "Créer l'environnement Python (.venv) et installer requirements.txt"
     }
-  ]
+  ],
+  "description_fr": "Langage polyvalent : scripts, web, data science, IA."
 }

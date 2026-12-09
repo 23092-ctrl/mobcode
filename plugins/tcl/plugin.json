@@ -3,7 +3,7 @@
   "name": "Tcl",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Scripts et outils EDA.",
+  "description": "Scripts and EDA tools.",
   "extensions": [
     "tcl",
     "tk"
@@ -18,13 +18,15 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter (tclsh)",
+      "label": "Run (tclsh)",
       "command": "tclsh ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter (tclsh)"
     }
   ],
   "categories": [
     "scripting"
-  ]
+  ],
+  "description_fr": "Scripts et outils EDA."
 }

@@ -3,7 +3,7 @@
   "name": "Hardhat",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Environnement Ethereum JavaScript.",
+  "description": "JavaScript Ethereum environment.",
   "extends": [
     "solidity",
     "javascript"
@@ -30,14 +30,16 @@
     },
     {
       "id": "node",
-      "label": "Nœud local",
+      "label": "Local node",
       "command": "npx hardhat node --hostname 0.0.0.0",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Nœud local"
     }
   ],
   "categories": [
     "blockchain"
-  ]
+  ],
+  "description_fr": "Environnement Ethereum JavaScript."
 }

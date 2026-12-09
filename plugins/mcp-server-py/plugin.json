@@ -3,7 +3,7 @@
   "name": "Serveur MCP (Python)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Serveurs MCP en Python (FastMCP).",
+  "description": "MCP servers in Python (FastMCP).",
   "extends": [
     "python"
   ],
@@ -26,10 +26,11 @@
     },
     {
       "id": "run",
-      "label": "Lancer le serveur (stdio)",
+      "label": "Start the server (stdio)",
       "command": ".venv/bin/python ${MAIN:-server.py}",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lancer le serveur (stdio)"
     }
   ],
   "detect_contains": "mcp[cli]",
@@ -38,9 +39,11 @@
   ],
   "prepare": [
     {
-      "label": "Environnement Python (.venv + mcp)",
+      "label": "Python environment (.venv + mcp)",
       "check": "[ -x .venv/bin/mcp ]",
-      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; } && .venv/bin/pip install -q 'mcp[cli]'"
+      "run": "{ [ -x .venv/bin/python ] || python3 -m venv .venv; } && { [ -f requirements.txt ] && .venv/bin/pip install -q -r requirements.txt || .venv/bin/pip install -q -e .; } && .venv/bin/pip install -q 'mcp[cli]'",
+      "label_fr": "Environnement Python (.venv + mcp)"
     }
-  ]
+  ],
+  "description_fr": "Serveurs MCP en Python (FastMCP)."
 }

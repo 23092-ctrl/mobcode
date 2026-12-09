@@ -3,7 +3,7 @@
   "name": "Ruff (lint & format Python)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Linter et formateur Python très rapide (remplace flake8, isort, black).",
+  "description": "Very fast Python linter and formatter (replaces flake8, isort, black).",
   "extends": [
     "python"
   ],
@@ -25,20 +25,23 @@
     },
     {
       "id": "fix",
-      "label": "Corriger",
+      "label": "Fix",
       "command": "ruff check --fix .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Corriger"
     },
     {
       "id": "format",
-      "label": "Formater",
+      "label": "Format",
       "command": "ruff format .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Formater"
     }
   ],
   "categories": [
     "tooling"
-  ]
+  ],
+  "description_fr": "Linter et formateur Python très rapide (remplace flake8, isort, black)."
 }

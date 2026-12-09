@@ -3,7 +3,7 @@
   "name": "Turborepo",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Orchestrateur de monorepos avec cache incrémental.",
+  "description": "Monorepo orchestrator with incremental caching.",
   "extends": [
     "javascript",
     "typescript"
@@ -42,5 +42,6 @@
   "categories": [
     "tooling",
     "web"
-  ]
+  ],
+  "description_fr": "Orchestrateur de monorepos avec cache incrémental."
 }

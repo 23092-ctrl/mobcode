@@ -3,7 +3,7 @@
   "name": "CMake",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Projets C/C++ CMake : configuration Ninja, build parallèle, CTest, et compile_commands.json pour l'intelligence de code sur tout le projet.",
+  "description": "C/C++ CMake projects: Ninja configure, parallel build, CTest, and compile_commands.json for project-wide code intelligence.",
   "extends": [
     "c",
     "cpp"
@@ -19,24 +19,27 @@
   "tasks": [
     {
       "id": "configure",
-      "label": "Configurer (Debug, compile_commands)",
+      "label": "Configure (Debug, compile_commands)",
       "command": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Configurer (Debug, compile_commands)"
     },
     {
       "id": "build",
-      "label": "Compiler",
+      "label": "Build",
       "command": "cmake --build build -j\"$(nproc)\"",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Compiler"
     },
     {
       "id": "test",
       "label": "Tests (CTest)",
       "command": "ctest --test-dir build --output-on-failure -j\"$(nproc)\"",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Tests (CTest)"
     },
     {
       "id": "release",
@@ -47,10 +50,11 @@
     },
     {
       "id": "clean",
-      "label": "Nettoyer",
+      "label": "Clean",
       "command": "rm -rf build build-release",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Nettoyer"
     }
   ],
   "categories": [
@@ -59,9 +63,11 @@
   ],
   "prepare": [
     {
-      "label": "Configurer CMake (compile_commands.json pour clangd)",
+      "label": "Configure CMake (compile_commands.json for clangd)",
       "check": "[ -f build/compile_commands.json ]",
-      "run": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json"
+      "run": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json compile_commands.json",
+      "label_fr": "Configurer CMake (compile_commands.json pour clangd)"
     }
-  ]
+  ],
+  "description_fr": "Projets C/C++ CMake : configuration Ninja, build parallèle, CTest, et compile_commands.json pour l'intelligence de code sur tout le projet."
 }

@@ -3,7 +3,7 @@
   "name": "Pandoc (conversion de documents)",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Convertit Markdown, reStructuredText, LaTeX, Word, EPUB…",
+  "description": "Converts Markdown, reStructuredText, LaTeX, Word, EPUB…",
   "extends": [],
   "detect": [],
   "packages": [
@@ -13,10 +13,11 @@
   "tasks": [
     {
       "id": "html",
-      "label": "Markdown → HTML autonome",
+      "label": "Markdown → standalone HTML",
       "command": "pandoc -s --toc -o \"${fileDir}/${fileStem}.html\" ${file} && echo \"→ ${fileStem}.html\"",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Markdown → HTML autonome"
     },
     {
       "id": "docx",
@@ -42,5 +43,6 @@
   ],
   "categories": [
     "docs"
-  ]
+  ],
+  "description_fr": "Convertit Markdown, reStructuredText, LaTeX, Word, EPUB…"
 }

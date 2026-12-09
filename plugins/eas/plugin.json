@@ -3,7 +3,7 @@
   "name": "Expo EAS (build cloud)",
   "kind": "deploy",
   "version": "1.0.0",
-  "description": "Compile l'app Android/iOS sur les serveurs d'Expo : idéal depuis un téléphone.",
+  "description": "Builds the Android/iOS app on Expo's servers: ideal from a phone.",
   "packages": [
     "nodejs",
     "npm"
@@ -11,31 +11,35 @@
   "tasks": [
     {
       "id": "android",
-      "label": "Build Android (cloud)",
+      "label": "Android build (cloud)",
       "command": "npx --yes eas-cli build -p android --non-interactive",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Build Android (cloud)"
     },
     {
       "id": "ios",
-      "label": "Build iOS (cloud)",
+      "label": "iOS build (cloud)",
       "command": "npx --yes eas-cli build -p ios --non-interactive",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Build iOS (cloud)"
     },
     {
       "id": "submit",
-      "label": "Publier sur les stores",
+      "label": "Publish to the stores",
       "command": "npx --yes eas-cli submit",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Publier sur les stores"
     },
     {
       "id": "update",
-      "label": "Mise à jour OTA",
+      "label": "OTA update",
       "command": "npx --yes eas-cli update --auto",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Mise à jour OTA"
     }
   ],
   "detect": [
@@ -43,5 +47,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Compile l'app Android/iOS sur les serveurs d'Expo : idéal depuis un téléphone."
 }

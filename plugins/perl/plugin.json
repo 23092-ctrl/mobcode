@@ -3,7 +3,7 @@
   "name": "Perl",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Traitement de texte et scripts système.",
+  "description": "Text processing and system scripts.",
   "extensions": [
     "pl",
     "pm",
@@ -26,13 +26,15 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "perl ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     }
   ],
   "categories": [
     "scripting"
-  ]
+  ],
+  "description_fr": "Traitement de texte et scripts système."
 }

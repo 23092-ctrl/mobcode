@@ -10,10 +10,11 @@
   "tasks": [
     {
       "id": "deploy",
-      "label": "Push de déploiement",
+      "label": "Deploy push",
       "command": "git push origin HEAD",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Push de déploiement"
     }
   ],
   "detect": [

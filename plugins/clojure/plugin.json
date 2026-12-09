@@ -3,7 +3,7 @@
   "name": "Clojure",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Lisp moderne sur la JVM.",
+  "description": "Modern Lisp on the JVM.",
   "extensions": [
     "clj",
     "cljs",
@@ -30,14 +30,16 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "clojure -M ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     }
   ],
   "categories": [
     "general",
     "backend"
-  ]
+  ],
+  "description_fr": "Lisp moderne sur la JVM."
 }

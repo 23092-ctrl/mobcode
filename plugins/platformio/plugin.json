@@ -3,7 +3,7 @@
   "name": "PlatformIO (embarqué)",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Firmware pour microcontrôleurs.",
+  "description": "Firmware for microcontrollers.",
   "extends": [
     "cpp",
     "c",
@@ -25,14 +25,16 @@
     },
     {
       "id": "upload",
-      "label": "Téléverser (distant)",
+      "label": "Upload (remote)",
       "command": "pio run -t upload",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Téléverser (distant)"
     }
   ],
   "categories": [
     "embedded",
     "systems"
-  ]
+  ],
+  "description_fr": "Firmware pour microcontrôleurs."
 }

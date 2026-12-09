@@ -78,6 +78,6 @@ void main() {
     }
     expect(File(p.join(dir.path, 'compile_commands.json')).existsSync(), isTrue, reason: 'clangd sees the whole project');
     final run = await Process.run(p.join(dir.path, 'build', 'demo'), []);
-    expect(run.stdout, contains('Bonjour, demo !'));
+    expect(run.stdout, contains('Hello, demo!'));
   }, skip: Process.runSync('sh', ['-c', 'command -v cmake && command -v ninja']).exitCode == 0 ? false : 'cmake/ninja absent');
 }

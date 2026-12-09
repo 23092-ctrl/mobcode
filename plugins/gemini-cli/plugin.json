@@ -3,7 +3,7 @@
   "name": "Gemini CLI",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Agent de code de Google dans le terminal (compte Google ou GEMINI_API_KEY).",
+  "description": "Google's coding agent in the terminal (Google account or GEMINI_API_KEY).",
   "extends": [],
   "detect": [
     "GEMINI.md"
@@ -19,10 +19,11 @@
   "tasks": [
     {
       "id": "start",
-      "label": "Lancer Gemini CLI (agent)",
+      "label": "Start Gemini CLI (agent)",
       "command": "gemini",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lancer Gemini CLI (agent)"
     }
   ],
   "categories": [
@@ -30,9 +31,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer Gemini CLI",
+      "label": "Install Gemini CLI",
       "check": "command -v gemini",
-      "run": "npm i -g @google/gemini-cli"
+      "run": "npm i -g @google/gemini-cli",
+      "label_fr": "Installer Gemini CLI"
     }
-  ]
+  ],
+  "description_fr": "Agent de code de Google dans le terminal (compte Google ou GEMINI_API_KEY)."
 }

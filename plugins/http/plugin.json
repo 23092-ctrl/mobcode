@@ -3,7 +3,7 @@
   "name": "Requêtes HTTP (.http)",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Tester des API REST depuis l'éditeur : requêtes, variables, réponse formatée (format REST Client / JetBrains).",
+  "description": "Test REST APIs from the editor: requests, variables, formatted response (REST Client / JetBrains format).",
   "extensions": [
     "http",
     "rest"
@@ -17,5 +17,6 @@
   "categories": [
     "web",
     "backend"
-  ]
+  ],
+  "description_fr": "Tester des API REST depuis l'éditeur : requêtes, variables, réponse formatée (format REST Client / JetBrains)."
 }

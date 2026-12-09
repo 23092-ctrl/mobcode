@@ -3,7 +3,7 @@
   "name": "Julia",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Calcul scientifique haute performance.",
+  "description": "High-performance scientific computing.",
   "extensions": [
     "jl"
   ],
@@ -31,13 +31,15 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "julia ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     }
   ],
   "categories": [
     "data"
-  ]
+  ],
+  "description_fr": "Calcul scientifique haute performance."
 }

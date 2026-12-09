@@ -3,7 +3,7 @@
   "name": "JSON",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Données et configuration.",
+  "description": "Data and configuration.",
   "extensions": [
     "json",
     "jsonc",
@@ -22,5 +22,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Données et configuration."
 }

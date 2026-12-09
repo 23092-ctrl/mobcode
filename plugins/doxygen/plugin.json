@@ -3,7 +3,7 @@
   "name": "Doxygen",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Documentation d'API C/C++/Java depuis les commentaires.",
+  "description": "C/C++/Java API docs from comments.",
   "extends": [
     "c",
     "cpp",
@@ -20,29 +20,33 @@
   "tasks": [
     {
       "id": "gen",
-      "label": "Générer la documentation",
+      "label": "Generate documentation",
       "command": "doxygen Doxyfile",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Générer la documentation"
     },
     {
       "id": "init",
-      "label": "Créer un Doxyfile",
+      "label": "Create a Doxyfile",
       "command": "[ -f Doxyfile ] || doxygen -g Doxyfile",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Créer un Doxyfile"
     },
     {
       "id": "serve",
-      "label": "Aperçu (port 8000)",
+      "label": "Preview (port 8000)",
       "command": "python3 -m http.server -d ${DOXY_OUT:-html} 8000",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Aperçu (port 8000)"
     }
   ],
   "categories": [
     "docs",
     "systems"
-  ]
+  ],
+  "description_fr": "Documentation d'API C/C++/Java depuis les commentaires."
 }

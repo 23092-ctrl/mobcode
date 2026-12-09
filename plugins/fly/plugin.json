@@ -3,7 +3,7 @@
   "name": "Fly.io",
   "kind": "deploy",
   "version": "1.0.0",
-  "description": "Build distant chez Fly.io : rien à compiler sur le téléphone.",
+  "description": "Remote build at Fly.io: nothing to compile on the phone.",
   "packages": [],
   "tasks": [
     {
@@ -19,5 +19,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Build distant chez Fly.io : rien à compiler sur le téléphone."
 }

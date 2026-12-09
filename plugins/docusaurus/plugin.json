@@ -3,7 +3,7 @@
   "name": "Docusaurus",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Sites de documentation React.",
+  "description": "React documentation sites.",
   "extends": [
     "javascript",
     "markdown"
@@ -26,5 +26,6 @@
   "categories": [
     "docs",
     "web"
-  ]
+  ],
+  "description_fr": "Sites de documentation React."
 }

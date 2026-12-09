@@ -3,7 +3,7 @@
   "name": "Prettier",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Formateur de code (JS, TS, CSS, HTML, JSON, Markdown).",
+  "description": "Code formatter (JS, TS, CSS, HTML, JSON, Markdown).",
   "extends": [
     "javascript",
     "typescript",
@@ -26,28 +26,32 @@
   "tasks": [
     {
       "id": "check",
-      "label": "Vérifier le format",
+      "label": "Check formatting",
       "command": "npx prettier --check .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier le format"
     },
     {
       "id": "write",
-      "label": "Formater tout",
+      "label": "Format everything",
       "command": "npx prettier --write .",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Formater tout"
     },
     {
       "id": "file",
-      "label": "Formater le fichier",
+      "label": "Format file",
       "command": "npx prettier --write ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Formater le fichier"
     }
   ],
   "categories": [
     "tooling",
     "web"
-  ]
+  ],
+  "description_fr": "Formateur de code (JS, TS, CSS, HTML, JSON, Markdown)."
 }

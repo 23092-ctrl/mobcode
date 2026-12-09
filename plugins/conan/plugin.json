@@ -3,7 +3,7 @@
   "name": "Conan",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Gestionnaire de paquets C/C++.",
+  "description": "C/C++ package manager.",
   "extends": [
     "cpp"
   ],
@@ -29,9 +29,11 @@
   ],
   "prepare": [
     {
-      "label": "Installer Conan",
+      "label": "Install Conan",
       "check": "command -v conan >/dev/null",
-      "run": "python3 -m pip install --user conan"
+      "run": "python3 -m pip install --user conan",
+      "label_fr": "Installer Conan"
     }
-  ]
+  ],
+  "description_fr": "Gestionnaire de paquets C/C++."
 }

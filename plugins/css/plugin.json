@@ -3,7 +3,7 @@
   "name": "CSS",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Mise en forme des pages web.",
+  "description": "Styling for web pages.",
   "extensions": [
     "css"
   ],
@@ -25,5 +25,6 @@
   "tasks": [],
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Mise en forme des pages web."
 }

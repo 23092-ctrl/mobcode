@@ -3,7 +3,7 @@
   "name": "radare2",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Framework de reverse engineering : désassemblage, graphes, pseudo-code, patch, débogage.",
+  "description": "Reverse engineering framework: disassembly, graphs, pseudo-code, patching, debugging.",
   "extends": [],
   "detect": [],
   "packages": [
@@ -12,49 +12,56 @@
   "tasks": [
     {
       "id": "session",
-      "label": "Session interactive (analyse complète)",
+      "label": "Interactive session (full analysis)",
       "command": "r2 -AA ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Session interactive (analyse complète)"
     },
     {
       "id": "main",
-      "label": "Désassembler main",
+      "label": "Disassemble main",
       "command": "r2 -AA -qc 'pdf @ main' ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Désassembler main"
     },
     {
       "id": "functions",
-      "label": "Lister les fonctions",
+      "label": "List functions",
       "command": "r2 -AA -qc 'afl' ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Lister les fonctions"
     },
     {
       "id": "imports",
-      "label": "Imports / exports / infos",
+      "label": "Imports / exports / info",
       "command": "rabin2 -I -i -E ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Imports / exports / infos"
     },
     {
       "id": "strings",
-      "label": "Chaînes (toutes sections)",
+      "label": "Strings (all sections)",
       "command": "rabin2 -zz ${file} | head -n 2000",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Chaînes (toutes sections)"
     },
     {
       "id": "pseudo",
-      "label": "Pseudo-code de main (pdc)",
+      "label": "Pseudo-code of main (pdc)",
       "command": "r2 -AA -qc 'pdc @ main' ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Pseudo-code de main (pdc)"
     }
   ],
   "categories": [
     "security",
     "systems"
-  ]
+  ],
+  "description_fr": "Framework de reverse engineering : désassemblage, graphes, pseudo-code, patch, débogage."
 }

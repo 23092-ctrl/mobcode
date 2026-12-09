@@ -3,7 +3,7 @@
   "name": "Elixir",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Systèmes concurrents et tolérants aux pannes (BEAM).",
+  "description": "Concurrent, fault-tolerant systems (BEAM).",
   "extensions": [
     "ex",
     "exs",
@@ -30,10 +30,11 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter",
+      "label": "Run",
       "command": "elixir ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter"
     },
     {
       "id": "test",
@@ -52,5 +53,6 @@
       "check": "[ ! -f mix.exs ] || [ -d deps ]",
       "run": "mix deps.get"
     }
-  ]
+  ],
+  "description_fr": "Systèmes concurrents et tolérants aux pannes (BEAM)."
 }

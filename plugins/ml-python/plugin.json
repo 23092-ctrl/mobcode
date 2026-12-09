@@ -3,7 +3,7 @@
   "name": "PyTorch / TensorFlow",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Deep learning (entraînement sur GPU distant).",
+  "description": "Deep learning (training on a remote GPU).",
   "extends": [
     "python"
   ],
@@ -15,15 +15,17 @@
   "tasks": [
     {
       "id": "train",
-      "label": "Entraîner (distant)",
+      "label": "Train (remote)",
       "command": "python3 train.py",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "Entraîner (distant)"
     }
   ],
   "detect_contains": "torch",
   "categories": [
     "data",
     "ai"
-  ]
+  ],
+  "description_fr": "Deep learning (entraînement sur GPU distant)."
 }

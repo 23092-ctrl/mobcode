@@ -3,7 +3,7 @@
   "name": "Swift",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Applications Apple (compilation sur un Mac distant).",
+  "description": "Apple apps (built on a remote Mac).",
   "extensions": [
     "swift"
   ],
@@ -27,13 +27,15 @@
   "tasks": [
     {
       "id": "build",
-      "label": "swift build (distant)",
+      "label": "swift build (remote)",
       "command": "swift build",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "swift build (distant)"
     }
   ],
   "categories": [
     "mobile"
-  ]
+  ],
+  "description_fr": "Applications Apple (compilation sur un Mac distant)."
 }

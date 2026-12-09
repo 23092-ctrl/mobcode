@@ -3,7 +3,7 @@
   "name": "Clients de bases distantes",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Se connecter aux bases de staging/production (Supabase, Neon, PlanetScale, Upstash, Atlas…).",
+  "description": "Connect to staging/production databases (Supabase, Neon, PlanetScale, Upstash, Atlas…).",
   "extends": [],
   "detect": [],
   "packages": [
@@ -45,5 +45,6 @@
   ],
   "categories": [
     "database"
-  ]
+  ],
+  "description_fr": "Se connecter aux bases de staging/production (Supabase, Neon, PlanetScale, Upstash, Atlas…)."
 }

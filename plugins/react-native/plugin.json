@@ -3,7 +3,7 @@
   "name": "React Native / Expo",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Apps mobiles React Native / Expo.",
+  "description": "React Native / Expo mobile apps.",
   "extends": [
     "javascript",
     "typescript"
@@ -33,5 +33,6 @@
   "detect_contains": "\"expo\"",
   "categories": [
     "mobile"
-  ]
+  ],
+  "description_fr": "Apps mobiles React Native / Expo."
 }

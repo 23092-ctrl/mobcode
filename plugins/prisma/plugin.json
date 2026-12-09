@@ -3,7 +3,7 @@
   "name": "Prisma",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Schémas Prisma ORM.",
+  "description": "Prisma ORM schemas.",
   "extensions": [
     "prisma"
   ],
@@ -25,5 +25,6 @@
   "tasks": [],
   "categories": [
     "database"
-  ]
+  ],
+  "description_fr": "Schémas Prisma ORM."
 }

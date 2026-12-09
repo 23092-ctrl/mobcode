@@ -3,7 +3,7 @@
   "name": "Foundry",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Toolkit Ethereum en Solidity.",
+  "description": "Ethereum toolkit in Solidity.",
   "extends": [
     "solidity"
   ],
@@ -29,5 +29,6 @@
   ],
   "categories": [
     "blockchain"
-  ]
+  ],
+  "description_fr": "Toolkit Ethereum en Solidity."
 }

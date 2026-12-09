@@ -3,7 +3,7 @@
   "name": "Poetry",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Dépendances et packaging Python avec Poetry.",
+  "description": "Python dependencies and packaging with Poetry.",
   "extends": [
     "python"
   ],
@@ -31,10 +31,11 @@
     },
     {
       "id": "run",
-      "label": "Exécuter le fichier",
+      "label": "Run file",
       "command": "poetry run python ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le fichier"
     },
     {
       "id": "build",
@@ -54,5 +55,6 @@
       "check": "[ -d .venv ] && [ ! poetry.lock -nt .venv ]",
       "run": "poetry config virtualenvs.in-project true && poetry install && touch .venv"
     }
-  ]
+  ],
+  "description_fr": "Dépendances et packaging Python avec Poetry."
 }

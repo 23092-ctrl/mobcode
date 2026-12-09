@@ -3,7 +3,7 @@
   "name": "PHPUnit",
   "kind": "tool",
   "version": "1.0.0",
-  "description": "Tests PHP.",
+  "description": "PHP tests.",
   "extends": [
     "php"
   ],
@@ -22,14 +22,16 @@
     },
     {
       "id": "file",
-      "label": "Tests du fichier",
+      "label": "Test this file",
       "command": "vendor/bin/phpunit --colors=always ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Tests du fichier"
     }
   ],
   "categories": [
     "tooling",
     "backend"
-  ]
+  ],
+  "description_fr": "Tests PHP."
 }

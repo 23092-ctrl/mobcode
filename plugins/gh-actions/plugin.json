@@ -3,7 +3,7 @@
   "name": "GitHub Actions",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Workflows CI/CD GitHub.",
+  "description": "GitHub CI/CD workflows.",
   "extends": [
     "yaml"
   ],
@@ -24,5 +24,6 @@
   ],
   "categories": [
     "devops"
-  ]
+  ],
+  "description_fr": "Workflows CI/CD GitHub."
 }

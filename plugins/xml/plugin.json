@@ -3,7 +3,7 @@
   "name": "XML",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Documents et configuration XML.",
+  "description": "XML documents and configuration.",
   "extensions": [
     "xml",
     "xsd",
@@ -26,5 +26,6 @@
   "tasks": [],
   "categories": [
     "general"
-  ]
+  ],
+  "description_fr": "Documents et configuration XML."
 }

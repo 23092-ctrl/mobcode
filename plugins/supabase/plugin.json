@@ -11,17 +11,19 @@
   "tasks": [
     {
       "id": "functions",
-      "label": "Déployer les Edge Functions",
+      "label": "Deploy Edge Functions",
       "command": "npx --yes supabase functions deploy",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Déployer les Edge Functions"
     },
     {
       "id": "db",
-      "label": "Pousser les migrations",
+      "label": "Push migrations",
       "command": "npx --yes supabase db push",
       "scope": "project",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Pousser les migrations"
     }
   ],
   "detect": [

@@ -3,7 +3,7 @@
   "name": "SQL",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Requêtes et schémas de bases de données.",
+  "description": "Database queries and schemas.",
   "extensions": [
     "sql"
   ],
@@ -26,13 +26,15 @@
   "tasks": [
     {
       "id": "sqlite",
-      "label": "Exécuter dans SQLite",
+      "label": "Run in SQLite",
       "command": "sqlite3 dev.db < ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter dans SQLite"
     }
   ],
   "categories": [
     "database"
-  ]
+  ],
+  "description_fr": "Requêtes et schémas de bases de données."
 }

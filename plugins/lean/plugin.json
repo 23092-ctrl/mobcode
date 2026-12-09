@@ -3,7 +3,7 @@
   "name": "Lean 4",
   "kind": "language",
   "version": "1.0.0",
-  "description": "Preuves mathématiques et programmation fonctionnelle (Lean 4, lake). Sur le téléphone : intelligence, vérification des preuves et lean --run ; les exécutables natifs passent par un hôte SSH.",
+  "description": "Mathematical proofs and functional programming (Lean 4, lake). On the phone: intelligence, proof checking and lean --run; native executables go through an SSH host.",
   "extensions": [
     "lean"
   ],
@@ -31,17 +31,19 @@
   "tasks": [
     {
       "id": "run",
-      "label": "Exécuter le fichier (lean --run)",
+      "label": "Run file (lean --run)",
       "command": "lean --run ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Exécuter le fichier (lean --run)"
     },
     {
       "id": "check",
-      "label": "Vérifier le fichier",
+      "label": "Check file",
       "command": "lean ${file}",
       "scope": "file",
-      "target": "auto"
+      "target": "auto",
+      "label_fr": "Vérifier le fichier"
     },
     {
       "id": "build",
@@ -52,14 +54,16 @@
     },
     {
       "id": "exe",
-      "label": "lake exe (exécutable natif, distant)",
+      "label": "lake exe (native executable, remote)",
       "command": "lake exe ${LEAN_EXE:-$(basename \"$PWD\" | tr A-Z a-z)}",
       "scope": "project",
-      "target": "remote"
+      "target": "remote",
+      "label_fr": "lake exe (exécutable natif, distant)"
     }
   ],
   "categories": [
     "general",
     "data"
-  ]
+  ],
+  "description_fr": "Preuves mathématiques et programmation fonctionnelle (Lean 4, lake). Sur le téléphone : intelligence, vérification des preuves et lean --run ; les exécutables natifs passent par un hôte SSH."
 }

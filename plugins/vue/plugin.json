@@ -3,7 +3,7 @@
   "name": "Vue.js",
   "kind": "framework",
   "version": "1.0.0",
-  "description": "Framework web progressif.",
+  "description": "Progressive web framework.",
   "extends": [
     "javascript",
     "typescript",
@@ -16,11 +16,12 @@
   "tasks": [
     {
       "id": "dev",
-      "label": "Serveur de dev",
+      "label": "Dev server",
       "command": "npm run dev -- --host 0.0.0.0 --port 5173",
       "scope": "project",
       "target": "auto",
-      "background": true
+      "background": true,
+      "label_fr": "Serveur de dev"
     },
     {
       "id": "build",
@@ -33,5 +34,6 @@
   "detect_contains": "\"vue\"",
   "categories": [
     "web"
-  ]
+  ],
+  "description_fr": "Framework web progressif."
 }
