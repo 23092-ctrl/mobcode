@@ -7,27 +7,28 @@ import 'package:flutter/material.dart';
 import '../linuxenv/linux_env.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/file_icon.dart';
+import '../l10n.dart';
 
 /// Self-check shown in the Linux screen: network, disk, tools, Node fixes.
 const _diagnosticScript = r'''
 ok() { echo "  ✓ $1"; }; ko() { echo "  ✗ $1"; }
-echo "Réseau"
-wget -q -T 10 -O /dev/null https://dl-cdn.alpinelinux.org/alpine/ && ok "dépôt Alpine joignable" || ko "dépôt Alpine injoignable (Wi-Fi, VPN, DNS ?)"
-wget -q -T 10 -O /dev/null https://registry.npmjs.org/ && ok "registre npm joignable" || ko "registre npm injoignable"
-wget -q -T 10 -O /dev/null https://pypi.org/simple/ && ok "PyPI joignable" || ko "PyPI injoignable"
-echo "Disque"
-echo test > /tmp/.mobcode-w && rm /tmp/.mobcode-w && ok "écriture" || ko "écriture impossible"
-df -h / | awk 'NR==2 {print "  · libre : " $4}'
-echo "Outils"
+echo "Network"
+wget -q -T 10 -O /dev/null https://dl-cdn.alpinelinux.org/alpine/ && ok "Alpine repository reachable" || ko "Alpine repository unreachable (Wi-Fi, VPN, DNS?)"
+wget -q -T 10 -O /dev/null https://registry.npmjs.org/ && ok "npm registry reachable" || ko "npm registry unreachable"
+wget -q -T 10 -O /dev/null https://pypi.org/simple/ && ok "PyPI reachable" || ko "PyPI unreachable"
+echo "Disk"
+echo test > /tmp/.mobcode-w && rm /tmp/.mobcode-w && ok "writable" || ko "not writable"
+df -h / | awk 'NR==2 {print "  · free: " $4}'
+echo "Tools"
 for c in node npm python3 pip3 git gcc clang cmake java go cargo; do
   if command -v $c >/dev/null 2>&1; then
     if [ $c = go ]; then v=$(go version); else v=$($c --version 2>&1 | head -1); fi; ok "$c — $v"
-  else echo "  · $c non installé"; fi
+  else echo "  · $c not installed"; fi
 done
-echo "Correctifs Android"
-[ -f /etc/mobcode/node-android.cjs ] && ok "Node : interfaces réseau & CPU (config v$(cat /etc/mobcode/version))" || ko "absents : redémarrez MobCode"
-command -v node >/dev/null && node -e "console.log('  · CPU vus par Node :', require('os').cpus().length)"
-echo "Terminé."
+echo "Android fixes"
+[ -f /etc/mobcode/node-android.cjs ] && ok "Node: network interfaces & CPU (config v$(cat /etc/mobcode/version))" || ko "missing: restart MobCode"
+command -v node >/dev/null && node -e "console.log('  · CPUs seen by Node:', require('os').cpus().length)"
+echo "Done."
 ''';
 
 /// Toolchain bundles offered in one tap (Alpine package names).
@@ -92,7 +93,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
   }
 
   Future<void> _installBundle(ToolBundle b) async {
-    final ok = await showPackageInstall(context, b.packages, title: 'Installer ${b.name}');
+    final ok = await showPackageInstall(context, b.packages, title: tr('Install ${b.name}', 'Installer ${b.name}'));
     if (ok) _refreshFacts();
   }
 
@@ -100,17 +101,17 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Supprimer l\'environnement Linux ?'),
-        content: const Text(
-          'Tous les outils installés (Python, Node, paquets…) et les fichiers de /root seront supprimés. '
-          'Vos projets ne sont pas touchés.',
+        title: Text(tr('Delete the Linux environment?', 'Supprimer l\'environnement Linux ?')),
+        content: Text(
+          tr('All installed tools (Python, Node, packages…) and files in /root will be deleted. Your projects are not touched.', 'Tous les outils installés (Python, Node, paquets…) et les fichiers de /root seront supprimés. '
+          'Vos projets ne sont pas touchés.'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Ide.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Supprimer'),
+            child: Text(tr('Delete', 'Supprimer')),
           ),
         ],
       ),
@@ -136,10 +137,10 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               onPressed: env.install,
               icon: const Icon(Icons.download_rounded),
-              label: Text(env.state == LinuxEnvState.failed ? 'Réessayer l\'installation' : 'Installer Linux (3,8 Mo)'),
+              label: Text(env.state == LinuxEnvState.failed ? tr('Retry installation', 'Réessayer l\'installation') : tr('Install Linux (3.8 MB)', 'Installer Linux (3,8 Mo)')),
             ),
           if (env.isReady) ...[
-            const Text('OUTILS', style: Ide.label),
+            Text(tr('TOOLS', 'OUTILS'), style: Ide.label),
             const SizedBox(height: 8),
             for (final b in toolBundles)
               Card(
@@ -155,15 +156,15 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
                   subtitle: Text(b.packages.join(' · '), style: Ide.code(size: 11, color: Ide.textFaint)),
                   trailing: switch (_installed[b.name]) {
                     true => const Icon(Icons.check_circle_rounded, color: Ide.success),
-                    false => FilledButton.tonal(onPressed: () => _installBundle(b), child: const Text('Installer')),
+                    false => FilledButton.tonal(onPressed: () => _installBundle(b), child: Text(tr('Install', 'Installer'))),
                     null => const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
                   },
                 ),
               ),
             const SizedBox(height: 16),
-            const Text(
-              'Tout autre paquet Alpine s\'installe depuis le terminal :  apk add <paquet>\n'
-              'Les tâches « Run » proposent d\'installer automatiquement ce qui leur manque.',
+            Text(
+              tr('Any other Alpine package installs from the terminal:  apk add <package>\nRun tasks offer to install whatever they are missing.', 'Tout autre paquet Alpine s\'installe depuis le terminal :  apk add <paquet>\n'
+              'Les tâches « Run » proposent d\'installer automatiquement ce qui leur manque.'),
               style: TextStyle(fontSize: 12.5, color: Ide.textFaint),
             ),
             const SizedBox(height: 24),
@@ -172,7 +173,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
                 minimumSize: const Size.fromHeight(44),
                 side: const BorderSide(color: Ide.divider),
               ),
-              onPressed: () => showLinuxCommand(context, _diagnosticScript, title: 'Diagnostic de l\'environnement'),
+              onPressed: () => showLinuxCommand(context, _diagnosticScript, title: tr('Environment check', 'Diagnostic de l\'environnement')),
               icon: const Icon(Icons.health_and_safety_outlined),
               label: const Text('Diagnostiquer'),
             ),
@@ -184,7 +185,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
               ),
               onPressed: _uninstall,
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Supprimer l\'environnement'),
+              label: Text(tr('Delete environment', 'Supprimer l\'environnement')),
             ),
           ],
         ],
@@ -204,18 +205,18 @@ class _StatusCard extends StatelessWidget {
       LinuxEnvState.ready => (
         Icons.check_circle_rounded,
         Ide.success,
-        'Alpine Linux ${LinuxEnv.alpineVersion} installé',
-        diskBytes == null ? 'Prêt' : 'Prêt · ${(diskBytes! / 1024 / 1024).toStringAsFixed(0)} Mo utilisés',
+        tr('Alpine Linux ${LinuxEnv.alpineVersion} installed', 'Alpine Linux ${LinuxEnv.alpineVersion} installé'),
+        diskBytes == null ? tr('Ready', 'Prêt') : tr('Ready · ${(diskBytes! / 1024 / 1024).toStringAsFixed(0)} MB used', 'Prêt · ${(diskBytes! / 1024 / 1024).toStringAsFixed(0)} Mo utilisés'),
       ),
-      LinuxEnvState.installing => (Icons.downloading_rounded, Ide.accent, 'Installation en cours', env.step),
-      LinuxEnvState.failed => (Icons.error_outline_rounded, Ide.error, 'Échec de l\'installation', env.error ?? ''),
-      LinuxEnvState.unsupported => (Icons.block_rounded, Ide.textFaint, 'Non disponible', env.error ?? ''),
+      LinuxEnvState.installing => (Icons.downloading_rounded, Ide.accent, tr('Installing', 'Installation en cours'), env.step),
+      LinuxEnvState.failed => (Icons.error_outline_rounded, Ide.error, tr('Installation failed', 'Échec de l\'installation'), env.error ?? ''),
+      LinuxEnvState.unsupported => (Icons.block_rounded, Ide.textFaint, tr('Not available', 'Non disponible'), env.error ?? ''),
       LinuxEnvState.notInstalled => (
         Icons.terminal_rounded,
         Ide.accent,
-        'Linux n\'est pas encore installé',
-        'Exécutez Python, Node.js, git, gcc, Go, Rust… directement sur le téléphone, sans root. '
-            'Alpine Linux (3,8 Mo) est téléchargé une fois puis vérifié (SHA-256).',
+        tr('Linux is not installed yet', 'Linux n\'est pas encore installé'),
+        tr('Run Python, Node.js, git, gcc, Go, Rust… right on the phone, no root needed. Alpine Linux (3.8 MB) is downloaded once and verified (SHA-256).', 'Exécutez Python, Node.js, git, gcc, Go, Rust… directement sur le téléphone, sans root. '
+            'Alpine Linux (3,8 Mo) est téléchargé une fois puis vérifié (SHA-256).'),
       ),
     };
     return Container(
@@ -372,7 +373,7 @@ class _PackageInstallSheetState extends State<_PackageInstallSheet> {
               child: FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
                 onPressed: done ? () => Navigator.pop(context, ok) : null,
-                child: Text(done ? (ok ? 'Terminé' : 'Fermer') : 'Installation…'),
+                child: Text(done ? (ok ? tr('Done', 'Terminé') : tr('Close', 'Fermer')) : 'Installation…'),
               ),
             ),
           ],

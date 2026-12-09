@@ -6,6 +6,7 @@ import '../theme/ide_theme.dart';
 import '../widgets/file_icon.dart';
 import '../widgets/safe_listenable_builder.dart';
 import 'open_doc.dart';
+import '../../l10n.dart';
 
 /// Top bar: navigation, breadcrumbs of the active file, primary actions.
 class WorkbenchTopBar extends StatelessWidget {
@@ -80,13 +81,13 @@ class WorkbenchTopBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      tooltip: 'Annuler (Ctrl+Z)',
+                      tooltip: tr('Undo (Ctrl+Z)', 'Annuler (Ctrl+Z)'),
                       visualDensity: VisualDensity.compact,
                       onPressed: e.canUndo ? e.undo : null,
                       icon: const Icon(Icons.undo_rounded, size: 20),
                     ),
                     IconButton(
-                      tooltip: 'Rétablir (Ctrl+Y)',
+                      tooltip: tr('Redo (Ctrl+Y)', 'Rétablir (Ctrl+Y)'),
                       visualDensity: VisualDensity.compact,
                       onPressed: e.canRedo ? e.redo : null,
                       icon: const Icon(Icons.redo_rounded, size: 20),
@@ -97,7 +98,7 @@ class WorkbenchTopBar extends StatelessWidget {
             ),
           _RunButton(onTap: onRun, compact: MediaQuery.sizeOf(context).width < 420),
           IconButton(
-            tooltip: 'Palette de commandes',
+            tooltip: tr('Command palette', 'Palette de commandes'),
             onPressed: onPalette,
             icon: const Icon(Icons.keyboard_command_key_rounded, size: 20),
           ),
@@ -114,7 +115,7 @@ class _RunButton extends StatelessWidget {
   const _RunButton({required this.onTap, this.compact = false});
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: 'Exécuter / déployer (F5)',
+    message: tr('Run / deploy (F5)', 'Exécuter / déployer (F5)'),
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -206,7 +207,7 @@ class EditorTabStrip extends StatelessWidget {
                         height: Ide.tabBar,
                         child: IconButton(
                           padding: EdgeInsets.zero,
-                          tooltip: d.dirty ? 'Non enregistré — fermer' : 'Fermer',
+                          tooltip: d.dirty ? tr('Unsaved — close', 'Non enregistré — fermer') : tr('Close', 'Fermer'),
                           onPressed: () => onClose(i),
                           icon: d.dirty
                               ? const Icon(Icons.circle, size: 9, color: Ide.text)

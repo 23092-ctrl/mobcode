@@ -12,6 +12,7 @@ import 'package:mobcode/plugins/registry.dart';
 import 'package:mobcode/workspace/project_fs.dart';
 import 'package:mobcode/workspace/projects.dart';
 import 'package:path/path.dart' as p;
+import 'package:mobcode/l10n.dart';
 
 /// End-to-end against real language servers, through the same LspManager the
 /// editor uses (local transport). Skipped when the server is not installed.
@@ -53,6 +54,8 @@ Future<(LspManager, LspClient, String, String)> start(String langId, String file
 }
 
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   test(
     'clangd: diagnostics, fix → clean, completion, definition',
     () async {

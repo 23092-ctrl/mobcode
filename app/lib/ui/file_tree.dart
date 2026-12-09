@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../workspace/project_fs.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/file_icon.dart';
+import '../l10n.dart';
 
 /// Lazily-loaded file tree: a directory is listed only when expanded, so a
 /// project with 100k files opens instantly.
@@ -93,7 +94,7 @@ class FileTreeState extends State<FileTree> {
         title: Text(title),
         content: TextField(controller: c, autofocus: true, onSubmitted: (v) => Navigator.pop(ctx, v)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Cancel', 'Annuler'))),
           FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('OK')),
         ],
       ),
@@ -112,7 +113,7 @@ class FileTreeState extends State<FileTree> {
   }
 
   Future<void> createIn(String dir, {required bool folder}) async {
-    final name = await _ask(folder ? 'Nouveau dossier' : 'Nouveau fichier');
+    final name = await _ask(folder ? tr('New folder', 'Nouveau dossier') : tr('New file', 'Nouveau fichier'));
     if (name == null || !_validName(name.trim())) return;
     final path = widget.fs.ctx.join(dir, name.trim());
     await _guard(() async {
@@ -136,7 +137,7 @@ class FileTreeState extends State<FileTree> {
     final stem = ext.isEmpty ? e.name : e.name.substring(0, e.name.length - ext.length);
     final siblings = {for (final x in await widget.fs.list(dir)) x.name};
     var n = 1;
-    String name() => '$stem copie${n == 1 ? '' : ' $n'}$ext';
+    String name() => tr('$stem copy${n == 1 ? '' : ' $n'}$ext', '$stem copie${n == 1 ? '' : ' $n'}$ext');
     while (siblings.contains(name())) {
       n++;
     }
@@ -147,7 +148,7 @@ class FileTreeState extends State<FileTree> {
   Future<void> importInto(String dir) async {
     final List<PlatformFile> picked;
     try {
-      picked = await FilePicker.pickFiles(dialogTitle: 'Importer dans le projet');
+      picked = await FilePicker.pickFiles(dialogTitle: tr('Import into project', 'Importer dans le projet'));
     } catch (e) {
       return _snack('$e');
     }
@@ -158,7 +159,7 @@ class FileTreeState extends State<FileTree> {
       }
       _expanded.add(dir);
     });
-    _snack('${picked.length} fichier${picked.length > 1 ? 's' : ''} importé${picked.length > 1 ? 's' : ''}');
+    _snack(tr('${picked.length} file${picked.length > 1 ? 's' : ''} imported', '${picked.length} fichier${picked.length > 1 ? 's' : ''} importé${picked.length > 1 ? 's' : ''}'));
   }
 
   /// Hands a file to another app (mail, Drive, messaging, another editor).
@@ -189,30 +190,30 @@ class FileTreeState extends State<FileTree> {
             if (e.isDir) ...[
               ListTile(
                 leading: const Icon(Icons.note_add),
-                title: const Text('Nouveau fichier'),
+                title: Text(tr('New file', 'Nouveau fichier')),
                 onTap: () => Navigator.pop(ctx, 'file'),
               ),
               ListTile(
                 leading: const Icon(Icons.create_new_folder),
-                title: const Text('Nouveau dossier'),
+                title: Text(tr('New folder', 'Nouveau dossier')),
                 onTap: () => Navigator.pop(ctx, 'dir'),
               ),
             ],
             if (!e.isDir && e.name.toLowerCase().endsWith('.apk') && widget.onInstallApk != null)
               ListTile(
                 leading: const Icon(Icons.install_mobile_rounded),
-                title: const Text('Installer sur ce téléphone'),
+                title: Text(tr('Install on this phone', 'Installer sur ce téléphone')),
                 onTap: () => Navigator.pop(ctx, 'apk'),
               ),
             if (e.isDir)
               ListTile(
                 leading: const Icon(Icons.file_download_outlined),
-                title: const Text('Importer des fichiers du téléphone'),
+                title: Text(tr('Import files from the phone', 'Importer des fichiers du téléphone')),
                 onTap: () => Navigator.pop(ctx, 'import'),
               ),
             ListTile(
               leading: const Icon(Icons.drive_file_rename_outline),
-              title: const Text('Renommer'),
+              title: Text(tr('Rename', 'Renommer')),
               onTap: () => Navigator.pop(ctx, 'rename'),
             ),
             ListTile(
@@ -222,12 +223,12 @@ class FileTreeState extends State<FileTree> {
             ),
             ListTile(
               leading: const Icon(Icons.drive_file_move_outline),
-              title: const Text('Déplacer vers…'),
+              title: Text(tr('Move to…', 'Déplacer vers…')),
               onTap: () => Navigator.pop(ctx, 'move'),
             ),
             ListTile(
               leading: const Icon(Icons.link_rounded),
-              title: const Text('Copier le chemin relatif'),
+              title: Text(tr('Copy relative path', 'Copier le chemin relatif')),
               onTap: () => Navigator.pop(ctx, 'path'),
             ),
             if (!e.isDir) ...[
@@ -245,7 +246,7 @@ class FileTreeState extends State<FileTree> {
             ],
             ListTile(
               leading: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              title: const Text('Supprimer'),
+              title: Text(tr('Delete', 'Supprimer')),
               onTap: () => Navigator.pop(ctx, 'delete'),
             ),
           ],
@@ -270,39 +271,39 @@ class FileTreeState extends State<FileTree> {
         });
       case 'move':
         final rel = widget.fs.relative(widget.fs.ctx.dirname(e.path));
-        final dest = await _ask('Déplacer « ${e.name} » vers le dossier', initial: rel == '.' ? '' : rel);
+        final dest = await _ask(tr('Move “${e.name}” to folder', 'Déplacer « ${e.name} » vers le dossier'), initial: rel == '.' ? '' : rel);
         if (dest == null) return;
         final target = widget.fs.ctx.normalize(widget.fs.ctx.join(widget.fs.root, dest.trim(), e.name));
-        if (!target.startsWith(widget.fs.root)) return _snack('Destination hors du projet');
+        if (!target.startsWith(widget.fs.root)) return _snack(tr('Destination is outside the project', 'Destination hors du projet'));
         await _guard(() async {
           await widget.fs.createDir(widget.fs.ctx.dirname(target));
           await widget.fs.rename(e.path, target);
         });
       case 'path':
         await Clipboard.setData(ClipboardData(text: widget.fs.relative(e.path)));
-        _snack('Chemin copié');
+        _snack(tr('Path copied', 'Chemin copié'));
       case 'share':
         await _share(e);
       case 'history':
         widget.onHistory?.call(e);
       case 'rename':
-        final name = await _ask('Renommer', initial: e.name);
+        final name = await _ask(tr('Rename', 'Renommer'), initial: e.name);
         if (name == null || !_validName(name.trim()) || name.trim() == e.name) return;
         await _guard(() => widget.fs.rename(e.path, widget.fs.ctx.join(widget.fs.ctx.dirname(e.path), name.trim())));
       case 'delete':
         final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text('Supprimer « ${e.name} » ?'),
+            title: Text(tr('Delete “${e.name}”?', 'Supprimer « ${e.name} » ?')),
             content: Text(
-              e.isDir ? 'Le dossier et tout son contenu seront supprimés.' : 'Cette action est définitive.',
+              e.isDir ? tr('The folder and everything in it will be deleted.', 'Le dossier et tout son contenu seront supprimés.') : tr('This cannot be undone.', 'Cette action est définitive.'),
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Supprimer'),
+                child: Text(tr('Delete', 'Supprimer')),
               ),
             ],
           ),
@@ -322,8 +323,8 @@ class FileTreeState extends State<FileTree> {
     if (!_children.containsKey(widget.fs.root)) return const Center(child: CircularProgressIndicator());
     final items = _visible();
     if (items.isEmpty) {
-      return const Center(
-        child: Text('Dossier vide', style: TextStyle(color: Ide.textFaint)),
+      return Center(
+        child: Text(tr('Empty folder', 'Dossier vide'), style: TextStyle(color: Ide.textFaint)),
       );
     }
     return RefreshIndicator(

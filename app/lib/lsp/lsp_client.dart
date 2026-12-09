@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'jsonrpc.dart';
+import '../l10n.dart';
 
 /// LSP positions are 0-based line + UTF-16 code unit offset, which is exactly
 /// what Dart strings and re_editor offsets use — no conversion needed.
@@ -692,7 +693,7 @@ class LspClient {
       // Server already gone or slow: kill below.
     }
     state.value = LspState.stopped;
-    _peer.close('arrêt');
+    _peer.close(tr('stop', 'arrêt'));
     killProcess();
   }
 }
@@ -747,13 +748,13 @@ WorkspaceEdit parseWorkspaceEdit(Object? r) {
 
 /// Short label for an LSP SymbolKind.
 String symbolKindLabel(int kind) =>
-    const {
+    {
       2: 'module',
       3: 'namespace',
       4: 'package',
       5: 'class',
-      6: 'méthode',
-      7: 'propriété',
+      6: tr('method', 'méthode'),
+      7: tr('property', 'propriété'),
       8: 'champ',
       9: 'constructeur',
       10: 'enum',

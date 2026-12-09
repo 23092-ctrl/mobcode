@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/native_core.dart' show fuzzyScore;
 import '../theme/ide_theme.dart';
 import '../widgets/file_icon.dart';
+import '../../l10n.dart';
 
 class IdeCommand {
   final String id;
@@ -44,7 +45,7 @@ Future<PaletteResult?> showCommandPalette(
 }) => showGeneralDialog<PaletteResult>(
   context: context,
   barrierDismissible: true,
-  barrierLabel: 'Fermer',
+  barrierLabel: tr('Close', 'Fermer'),
   barrierColor: Colors.black54,
   transitionDuration: const Duration(milliseconds: 140),
   pageBuilder: (_, _, _) => _Palette(commands: commands, files: files, initial: initial, goToLine: goToLine),
@@ -171,14 +172,14 @@ class _PaletteState extends State<_Palette> {
                       onSubmitted: (_) => _submit(items),
                       decoration: InputDecoration(
                         prefixIcon: Icon(_lineMode ? Icons.format_list_numbered : Icons.search, size: 20),
-                        hintText: 'Fichier, commande (>) ou ligne (:)',
+                        hintText: tr('File, command (>) or line (:)', 'Fichier, commande (>) ou ligne (:)'),
                       ),
                     ),
                   ),
                   if (_lineMode)
                     ListTile(
                       leading: const Icon(Icons.keyboard_return),
-                      title: Text('Aller à la ligne ${_query.substring(1).trim()}'),
+                      title: Text(tr('Go to line ${_query.substring(1).trim()}', 'Aller à la ligne ${_query.substring(1).trim()}')),
                       onTap: () => _submit(items),
                     ),
                   Flexible(
@@ -194,13 +195,13 @@ class _PaletteState extends State<_Palette> {
                     ),
                   ),
                   const Divider(),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     child: Row(
                       children: [
-                        _Hint('>', 'commandes'),
+                        _Hint('>', tr('commands', 'commandes')),
                         SizedBox(width: 14),
-                        _Hint(':', 'ligne'),
+                        _Hint(':', tr('line', 'ligne')),
                         Spacer(),
                         Text('Ctrl+Maj+P', style: TextStyle(fontSize: 11, color: Ide.textFaint)),
                       ],

@@ -6,6 +6,7 @@ import '../workspace/projects.dart';
 import 'ssh_profiles_screen.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/ide_widgets.dart';
+import '../l10n.dart';
 
 /// Links a project to an SSH host so heavy tasks (Gradle, release builds,
 /// Docker, deploys) run there, in the given remote directory.
@@ -54,7 +55,7 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
             onPressed: _save,
             icon: const Icon(Icons.check_rounded),
-            label: const Text('Enregistrer'),
+            label: Text(tr('Save', 'Enregistrer')),
           ),
         ),
       ),
@@ -72,12 +73,12 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        p.isRemote ? 'Projet distant' : 'Projet local',
+                        p.isRemote ? tr('Remote project', 'Projet distant') : tr('Local project', 'Projet local'),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        p.isRemote ? 'Fichiers édités sur l\'hôte via SFTP' : p.localPath!,
+                        p.isRemote ? tr('Files edited on the host over SFTP', 'Fichiers édités sur l\'hôte via SFTP') : p.localPath!,
                         style: Ide.code(size: 11.5, color: Ide.textFaint),
                       ),
                     ],
@@ -86,10 +87,10 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
               ],
             ),
           ),
-          const IdeSection('Hôte d\'exécution', padding: EdgeInsets.fromLTRB(0, 24, 0, 8)),
-          const Text(
-            'Les tâches marquées ☁ (builds Android/iOS, Docker, entraînements, déploiements) s\'exécutent '
-            'sur cet hôte. Synchronisez le code avec git : push depuis le téléphone, pull sur le serveur.',
+          IdeSection(tr('Run host', 'Hôte d\'exécution'), padding: EdgeInsets.fromLTRB(0, 24, 0, 8)),
+          Text(
+            tr('Tasks marked ☁ (Android/iOS builds, Docker, training, deployments) run on this host. Sync code with git: push from the phone, pull on the server.', 'Les tâches marquées ☁ (builds Android/iOS, Docker, entraînements, déploiements) s\'exécutent '
+            'sur cet hôte. Synchronisez le code avec git : push depuis le téléphone, pull sur le serveur.'),
             style: muted,
           ),
           const SizedBox(height: 12),
@@ -97,7 +98,7 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
             initialValue: profileId,
             decoration: const InputDecoration(labelText: 'Profil SSH'),
             items: [
-              if (!p.isRemote) const DropdownMenuItem(value: null, child: Text('Aucun (tout sur le téléphone)')),
+              if (!p.isRemote) DropdownMenuItem(value: null, child: Text(tr('None (everything on the phone)', 'Aucun (tout sur le téléphone)'))),
               for (final s in profiles) DropdownMenuItem(value: s.id, child: Text('${s.name} · ${s.label}')),
             ],
             onChanged: p.isRemote ? null : (v) => setState(() => profileId = v),
@@ -106,7 +107,7 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
           TextField(
             controller: _path,
             enabled: profileId != null && !p.isRemote,
-            decoration: const InputDecoration(labelText: 'Dossier du projet sur l\'hôte'),
+            decoration: InputDecoration(labelText: tr('Project folder on the host', 'Dossier du projet sur l\'hôte')),
           ),
           Align(
             alignment: Alignment.centerLeft,
@@ -116,13 +117,13 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
                 _load();
               },
               icon: const Icon(Icons.dns_outlined, size: 18),
-              label: const Text('Gérer les hôtes SSH'),
+              label: Text(tr('Manage SSH hosts', 'Gérer les hôtes SSH')),
             ),
           ),
-          const IdeSection('Variables de déploiement', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
-          const Text(
-            'Créez .mobcode/env à la racine du projet, une ligne CLE=valeur. Ces variables sont exportées '
-            'pour toutes les tâches.',
+          IdeSection(tr('Deployment variables', 'Variables de déploiement'), padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
+          Text(
+            tr('Create .mobcode/env at the project root, one KEY=value per line. These variables are exported to every task.', 'Créez .mobcode/env à la racine du projet, une ligne CLE=valeur. Ces variables sont exportées '
+            'pour toutes les tâches.'),
             style: muted,
           ),
           const SizedBox(height: 10),
@@ -140,13 +141,13 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          const Row(
+          Row(
             children: [
               Icon(Icons.shield_outlined, size: 16, color: Ide.warning),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'N\'y mettez jamais de mot de passe : utilisez une clé SSH ou les secrets de votre CI.',
+                  tr('Never put a password there: use an SSH key or your CI secrets.', 'N\'y mettez jamais de mot de passe : utilisez une clé SSH ou les secrets de votre CI.'),
                   style: TextStyle(fontSize: 12.5, color: Ide.textMuted),
                 ),
               ),

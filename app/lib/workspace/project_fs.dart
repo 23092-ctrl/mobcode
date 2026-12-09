@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../core/native_core.dart';
 import '../linuxenv/linux_env.dart';
+import '../l10n.dart';
 
 class ExecResult {
   final int code;
@@ -32,7 +33,7 @@ class FileTooLarge implements Exception {
   final int size;
   FileTooLarge(this.path, this.size);
   @override
-  String toString() => 'Fichier trop volumineux (${(size / 1024 / 1024).toStringAsFixed(1)} Mo) : $path';
+  String toString() => tr('File too large (${(size / 1024 / 1024).toStringAsFixed(1)} MB): $path', 'Fichier trop volumineux (${(size / 1024 / 1024).toStringAsFixed(1)} Mo) : $path');
 }
 
 /// Project files, either on the phone or on a remote host (SFTP), so the same

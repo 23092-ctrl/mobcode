@@ -5,6 +5,7 @@ import 'package:re_editor/re_editor.dart';
 import '../../debug/debug_session.dart';
 import '../theme/ide_theme.dart';
 import '../widgets/safe_listenable_builder.dart';
+import '../../l10n.dart';
 
 /// Margin column: breakpoints (tap a line to toggle) and the line where the
 /// debugger is stopped.
@@ -108,14 +109,14 @@ class DebugToolbar extends StatelessWidget {
                     child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
                   )
                 else if (stopped)
-                  b(Icons.play_arrow_rounded, 'Continuer (F5)', session.continue_, color: Ide.success)
+                  b(Icons.play_arrow_rounded, tr('Continue (F5)', 'Continuer (F5)'), session.continue_, color: Ide.success)
                 else
                   b(Icons.pause_rounded, 'Pause', session.pause, color: Ide.warning),
-                b(Icons.redo_rounded, 'Pas à pas principal (F10)', stopped ? session.stepOver : null),
-                b(Icons.south_rounded, 'Pas à pas détaillé (F11)', stopped ? session.stepIn : null),
-                b(Icons.north_rounded, 'Pas à pas sortant (Maj+F11)', stopped ? session.stepOut : null),
-                b(Icons.restart_alt_rounded, 'Redémarrer', onRestart),
-                b(Icons.stop_rounded, 'Arrêter (Maj+F5)', session.stop, color: Ide.error),
+                b(Icons.redo_rounded, tr('Step over (F10)', 'Pas à pas principal (F10)'), stopped ? session.stepOver : null),
+                b(Icons.south_rounded, tr('Step into (F11)', 'Pas à pas détaillé (F11)'), stopped ? session.stepIn : null),
+                b(Icons.north_rounded, tr('Step out (Shift+F11)', 'Pas à pas sortant (Maj+F11)'), stopped ? session.stepOut : null),
+                b(Icons.restart_alt_rounded, tr('Restart', 'Redémarrer'), onRestart),
+                b(Icons.stop_rounded, tr('Stop (Shift+F5)', 'Arrêter (Maj+F5)'), session.stop, color: Ide.error),
               ],
             ),
           ),
@@ -154,9 +155,9 @@ class DebugSideView extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 _status(s),
-                _header('VARIABLES'),
+                _header(tr('VARIABLES', 'VARIABLES')),
                 if (s.state != DebugState.stopped)
-                  _hint(s.state == DebugState.running ? 'En cours d\'exécution…' : 'Disponible à l\'arrêt sur un point d\'arrêt')
+                  _hint(s.state == DebugState.running ? tr('Running…', 'En cours d\'exécution…') : tr('Available when stopped at a breakpoint', 'Disponible à l\'arrêt sur un point d\'arrêt'))
                 else
                   for (final (name, ref) in s.scopes) _VariableNode(session: s, name: name, value: '', reference: ref, depth: 0, initiallyOpen: ref == s.scopes.first.$2),
                 _header('PILE D\'APPELS'),
@@ -198,20 +199,20 @@ class DebugSideView extends StatelessWidget {
         child: FilledButton.icon(
           onPressed: onStart,
           icon: const Icon(Icons.bug_report_rounded),
-          label: const Text('Déboguer le fichier ouvert'),
+          label: Text(tr('Debug the open file', 'Déboguer le fichier ouvert')),
         ),
       ),
-      _hint('Touchez la marge à gauche d\'une ligne pour poser un point d\'arrêt.\nC, C++, Rust (GDB) · Python (debugpy) · JavaScript, TypeScript (js-debug)'),
+      _hint(tr('Tap the left margin of a line to set a breakpoint.\nC, C++, Rust (GDB) · Python (debugpy) · JavaScript, TypeScript (js-debug)', 'Touchez la marge à gauche d\'une ligne pour poser un point d\'arrêt.\nC, C++, Rust (GDB) · Python (debugpy) · JavaScript, TypeScript (js-debug)')),
       _breakpointList(),
     ],
   );
 
   Widget _status(DebugSession s) {
     final (text, color) = switch (s.state) {
-      DebugState.starting => ('Démarrage…', Ide.textMuted),
-      DebugState.running => ('En cours d\'exécution', Ide.success),
-      DebugState.stopped => ('En pause${s.stopReason == null ? '' : ' (${_reason(s.stopReason!)})'}', Ide.warning),
-      DebugState.terminated => ('Session terminée', Ide.textFaint),
+      DebugState.starting => (tr('Starting…', 'Démarrage…'), Ide.textMuted),
+      DebugState.running => (tr('Running', 'En cours d\'exécution'), Ide.success),
+      DebugState.stopped => (tr('Paused${s.stopReason == null ? '' : ' (${_reason(s.stopReason!)})'}', 'En pause${s.stopReason == null ? '' : ' (${_reason(s.stopReason!)})'}'), Ide.warning),
+      DebugState.terminated => (tr('Session ended', 'Session terminée'), Ide.textFaint),
     };
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
@@ -226,11 +227,11 @@ class DebugSideView extends StatelessWidget {
   }
 
   static String _reason(String r) => switch (r) {
-    'breakpoint' => 'point d\'arrêt',
-    'step' => 'pas à pas',
+    'breakpoint' => tr('breakpoint', 'point d\'arrêt'),
+    'step' => tr('step', 'pas à pas'),
     'pause' => 'pause',
     'exception' => 'exception',
-    'entry' => 'entrée',
+    'entry' => tr('entry', 'entrée'),
     _ => r,
   };
 
@@ -242,8 +243,8 @@ class DebugSideView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _header('POINTS D\'ARRÊT'),
-        if (all.isEmpty) _hint('Aucun'),
+        _header(tr('BREAKPOINTS', 'POINTS D\'ARRÊT')),
+        if (all.isEmpty) _hint(tr('None', 'Aucun')),
         for (final (path, line) in all)
           InkWell(
             onTap: () => onOpen(path, line),
@@ -258,7 +259,7 @@ class DebugSideView extends StatelessWidget {
                   ),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: 'Retirer',
+                    tooltip: tr('Remove', 'Retirer'),
                     onPressed: () => onRemoveBreakpoint(path, line),
                     icon: const Icon(Icons.close_rounded, size: 16),
                   ),
@@ -371,8 +372,8 @@ class _DebugConsoleViewState extends State<DebugConsoleView> {
   Widget build(BuildContext context) {
     final s = widget.session;
     if (s == null) {
-      return const Center(
-        child: Text('Aucune session de débogage', style: TextStyle(color: Ide.textFaint, fontSize: 13)),
+      return Center(
+        child: Text(tr('No debug session', 'Aucune session de débogage'), style: TextStyle(color: Ide.textFaint, fontSize: 13)),
       );
     }
     return SafeListenableBuilder(
@@ -408,9 +409,9 @@ class _DebugConsoleViewState extends State<DebugConsoleView> {
                 controller: _input,
                 style: Ide.code(size: 13),
                 enabled: s.state != DebugState.terminated,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   border: InputBorder.none,
-                  hintText: 'Évaluer une expression (gdb : -exec <commande>)',
+                  hintText: tr('Evaluate an expression (gdb: -exec <command>)', 'Évaluer une expression (gdb : -exec <commande>)'),
                   prefixIcon: Icon(Icons.chevron_right_rounded, size: 18),
                 ),
                 onSubmitted: (v) {

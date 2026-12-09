@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dartssh2/dartssh2.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n.dart';
 
 /// A remote workspace host. Non-secret fields live in SharedPreferences;
 /// the password / private key lives only in the Android Keystore.
@@ -43,8 +44,8 @@ class HostKeyMismatch implements Exception {
   HostKeyMismatch(this.host);
   @override
   String toString() =>
-      "La clé d'hôte de $host a changé depuis la première connexion. Connexion refusée "
-      '(possible interception). Supprimez la clé mémorisée dans le profil si le serveur a été réinstallé.';
+      tr('The host key of $host changed since the first connection. Connection refused (possible interception). Delete the remembered key in the profile if the server was reinstalled.', "La clé d'hôte de $host a changé depuis la première connexion. Connexion refusée "
+      '(possible interception). Supprimez la clé mémorisée dans le profil si le serveur a été réinstallé.');
 }
 
 class SshProfileStore {

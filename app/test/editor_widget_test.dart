@@ -13,10 +13,13 @@ import 'package:mobcode/workspace/projects.dart';
 import 'package:path/path.dart' as p;
 import 'package:re_editor/re_editor.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mobcode/l10n.dart';
 
 /// Mounts the real EditorScreen on a local project, with a deterministic fake
 /// language server (test/fixtures/fake_lsp.py), and drives it like a user.
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   // Real-time binding: the app starts a real language server process, whose
   // I/O never completes under the default fake-async test clock.
   final binding = LiveTestWidgetsFlutterBinding.ensureInitialized();

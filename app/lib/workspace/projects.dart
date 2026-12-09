@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'project_fs.dart';
 import 'templates.dart';
+import '../l10n.dart';
 
 /// A project is either local (files in the app's storage) or remote (files on
 /// an SSH host, edited over SFTP). Local projects may also be linked to a
@@ -108,7 +109,7 @@ class ProjectStore {
 
   static String? validateName(String name) {
     if (!_validName.hasMatch(name) || name == '.' || name == '..') {
-      return 'Nom invalide (lettres, chiffres, . _ - ; 64 max)';
+      return tr('Invalid name (letters, digits, . _ - ; 64 max)', 'Nom invalide (lettres, chiffres, . _ - ; 64 max)');
     }
     return null;
   }
@@ -122,7 +123,7 @@ class ProjectStore {
     var writeTemplate = template != null;
     if (await dir.exists()) {
       if ((await list()).any((x) => x.localPath == dir.path)) {
-        throw ArgumentError('Le projet « $name » existe déjà');
+        throw ArgumentError(tr('Project “$name” already exists', 'Le projet « $name » existe déjà'));
       }
       // Folder left behind (interrupted creation, app reinstall): adopt it
       // instead of refusing; never overwrite files that are already there.
@@ -162,7 +163,7 @@ class ProjectStore {
     if (err != null) throw ArgumentError(err);
     final root = home.ctx.join(home.root, remoteDir);
     final exists = await home.exec('test -e ${_q(root)}');
-    if (exists.ok) throw ArgumentError('« $remoteDir » existe déjà sur l\'hôte');
+    if (exists.ok) throw ArgumentError(tr('“$remoteDir” already exists on the host', '« $remoteDir » existe déjà sur l\'hôte'));
     for (final MapEntry(key: rel, value: content) in template.render(name).entries) {
       final path = home.ctx.join(root, rel);
       final mk = await home.exec('mkdir -p ${_q(home.ctx.dirname(path))}');

@@ -22,13 +22,13 @@ const _c = <Snippet>[
 const _cpp = <Snippet>[
   Snippet('main', 'int main() {\n\t\$0\n\treturn 0;\n}', 'fonction main'),
   Snippet('for', 'for (int \${1:i} = 0; \$1 < \${2:n}; ++\$1) {\n\t\$0\n}', 'boucle for'),
-  Snippet('forr', 'for (const auto& \${1:item} : \${2:items}) {\n\t\$0\n}', 'for sur une plage'),
+  Snippet('forr', 'for (const auto& \${1:item} : \${2:items}) {\n\t\$0\n}', 'for over a range'),
   Snippet('if', 'if (\${1:condition}) {\n\t\$0\n}', 'condition if'),
   Snippet('while', 'while (\${1:condition}) {\n\t\$0\n}', 'boucle while'),
   Snippet('class', 'class \${1:Name} {\npublic:\n\t\$1();\n\t~\$1();\n\nprivate:\n\t\$0\n};', 'classe'),
   Snippet('struct', 'struct \${1:Name} {\n\t\$0\n};', 'structure'),
   Snippet('cout', 'std::cout << \${1:value} << std::endl;', 'afficher'),
-  Snippet('cin', 'std::cin >> \${1:value};', 'lire'),
+  Snippet('cin', 'std::cin >> \${1:value};', 'read'),
   Snippet('vector', 'std::vector<\${1:int}> \${2:v};', 'std::vector'),
   Snippet('try', 'try {\n\t\$1\n} catch (const std::exception& e) {\n\t\$0\n}', 'try / catch'),
   Snippet('include', '#include <\${1:iostream}>', '#include'),
@@ -43,14 +43,14 @@ const _python = <Snippet>[
   Snippet('while', 'while \${1:condition}:\n\t\$0', 'boucle while'),
   Snippet('try', 'try:\n\t\$1\nexcept \${2:Exception} as e:\n\t\$0', 'try / except'),
   Snippet('with', 'with \${1:open(path)} as \${2:f}:\n\t\$0', 'with'),
-  Snippet('main', 'def main() -> None:\n\t\$0\n\n\nif __name__ == "__main__":\n\tmain()', 'point d\'entrée'),
-  Snippet('lc', '[\${1:x} for \${2:x} in \${3:items}]', 'liste en compréhension'),
+  Snippet('main', 'def main() -> None:\n\t\$0\n\n\nif __name__ == "__main__":\n\tmain()', 'entry point'),
+  Snippet('lc', '[\${1:x} for \${2:x} in \${3:items}]', 'list comprehension'),
   Snippet('print', 'print(\${1})', 'print'),
 ];
 
 const _js = <Snippet>[
   Snippet('function', 'function \${1:name}(\${2}) {\n\t\$0\n}', 'fonction'),
-  Snippet('af', '(\${1}) => {\n\t\$0\n}', 'fonction fléchée'),
+  Snippet('af', '(\${1}) => {\n\t\$0\n}', 'arrow function'),
   Snippet('const', 'const \${1:name} = \${0};', 'constante'),
   Snippet('if', 'if (\${1:condition}) {\n\t\$0\n}', 'condition'),
   Snippet('for', 'for (let \${1:i} = 0; \$1 < \${2:n}; \$1++) {\n\t\$0\n}', 'boucle for'),
@@ -64,14 +64,14 @@ const _js = <Snippet>[
 ];
 
 const _java = <Snippet>[
-  Snippet('main', 'public static void main(String[] args) {\n\t\$0\n}', 'méthode main'),
+  Snippet('main', 'public static void main(String[] args) {\n\t\$0\n}', 'main method'),
   Snippet('sout', 'System.out.println(\${1});', 'println'),
   Snippet('class', 'public class \${1:Name} {\n\t\$0\n}', 'classe'),
   Snippet('for', 'for (int \${1:i} = 0; \$1 < \${2:n}; \$1++) {\n\t\$0\n}', 'boucle for'),
   Snippet('foreach', 'for (\${1:var} \${2:item} : \${3:items}) {\n\t\$0\n}', 'for-each'),
   Snippet('if', 'if (\${1:condition}) {\n\t\$0\n}', 'condition'),
   Snippet('try', 'try {\n\t\$1\n} catch (\${2:Exception} e) {\n\t\$0\n}', 'try / catch'),
-  Snippet('method', 'public \${1:void} \${2:name}(\${3}) {\n\t\$0\n}', 'méthode'),
+  Snippet('method', 'public \${1:void} \${2:name}(\${3}) {\n\t\$0\n}', 'method'),
 ];
 
 const _kotlin = <Snippet>[
@@ -86,7 +86,7 @@ const _kotlin = <Snippet>[
 const _go = <Snippet>[
   Snippet('main', 'package main\n\nimport "fmt"\n\nfunc main() {\n\t\$0\n}', 'programme'),
   Snippet('func', 'func \${1:name}(\${2}) \${3:error} {\n\t\$0\n}', 'fonction'),
-  Snippet('iferr', 'if err != nil {\n\treturn \${1:err}\n}', 'gestion d\'erreur'),
+  Snippet('iferr', 'if err != nil {\n\treturn \${1:err}\n}', 'error handling'),
   Snippet('for', 'for \${1:i} := 0; \$1 < \${2:n}; \$1++ {\n\t\$0\n}', 'boucle for'),
   Snippet('forr', 'for \${1:_}, \${2:v} := range \${3:items} {\n\t\$0\n}', 'for range'),
   Snippet('struct', 'type \${1:Name} struct {\n\t\$0\n}', 'struct'),
@@ -107,11 +107,11 @@ const _rust = <Snippet>[
 
 const _csharp = <Snippet>[
   Snippet('class', 'public class \${1:Name}\n{\n\t\$0\n}', 'classe'),
-  Snippet('method', 'public \${1:void} \${2:Name}(\${3})\n{\n\t\$0\n}', 'méthode'),
+  Snippet('method', 'public \${1:void} \${2:Name}(\${3})\n{\n\t\$0\n}', 'method'),
   Snippet('for', 'for (int \${1:i} = 0; \$1 < \${2:n}; \$1++)\n{\n\t\$0\n}', 'boucle for'),
   Snippet('foreach', 'foreach (var \${1:item} in \${2:items})\n{\n\t\$0\n}', 'foreach'),
   Snippet('cw', 'Console.WriteLine(\${1});', 'WriteLine'),
-  Snippet('prop', 'public \${1:int} \${2:Name} { get; set; }', 'propriété'),
+  Snippet('prop', 'public \${1:int} \${2:Name} { get; set; }', 'property'),
 ];
 
 const _php = <Snippet>[
@@ -123,7 +123,7 @@ const _php = <Snippet>[
 ];
 
 const _ruby = <Snippet>[
-  Snippet('def', 'def \${1:name}(\${2})\n\t\$0\nend', 'méthode'),
+  Snippet('def', 'def \${1:name}(\${2})\n\t\$0\nend', 'method'),
   Snippet('class', 'class \${1:Name}\n\tdef initialize(\${2})\n\t\t\$0\n\tend\nend', 'classe'),
   Snippet('each', '\${1:items}.each do |\${2:item}|\n\t\$0\nend', 'each'),
   Snippet('if', 'if \${1:condition}\n\t\$0\nend', 'condition'),
@@ -142,7 +142,7 @@ const _shell = <Snippet>[
   Snippet('if', 'if [ \${1:condition} ]; then\n\t\$0\nfi', 'condition'),
   Snippet('for', 'for \${1:f} in \${2:*}; do\n\t\$0\ndone', 'boucle for'),
   Snippet('func', '\${1:name}() {\n\t\$0\n}', 'fonction'),
-  Snippet('shebang', '#!/usr/bin/env bash\nset -euo pipefail\n\n\$0', 'en-tête de script'),
+  Snippet('shebang', '#!/usr/bin/env bash\nset -euo pipefail\n\n\$0', 'script header'),
 ];
 
 const _html = <Snippet>[
@@ -204,11 +204,11 @@ const _byLanguage = <String, List<Snippet>>{
 };
 
 const _http = [
-  Snippet('get', 'GET \${1:{{host}}}/\${2:path}\nAccept: application/json\n\$0', 'requête GET'),
-  Snippet('post', 'POST \${1:{{host}}}/\${2:path}\nContent-Type: application/json\n\n{\n\t"\${3:key}": "\${4:value}"\n}\$0', 'requête POST JSON'),
-  Snippet('auth', 'Authorization: Bearer \${1:{{token}}}', 'en-tête Bearer'),
-  Snippet('var', '@\${1:host} = \${2:http://127.0.0.1:8000}', 'variable de fichier'),
-  Snippet('sep', '### \${1:Nom de la requête}\n\$0', 'nouvelle requête'),
+  Snippet('get', 'GET \${1:{{host}}}/\${2:path}\nAccept: application/json\n\$0', 'GET request'),
+  Snippet('post', 'POST \${1:{{host}}}/\${2:path}\nContent-Type: application/json\n\n{\n\t"\${3:key}": "\${4:value}"\n}\$0', 'JSON POST request'),
+  Snippet('auth', 'Authorization: Bearer \${1:{{token}}}', 'Bearer header'),
+  Snippet('var', '@\${1:host} = \${2:http://127.0.0.1:8000}', 'file variable'),
+  Snippet('sep', '### \${1:Nom de la requête}\n\$0', 'new request'),
 ];
 
 List<Snippet> snippetsFor(String? languageId) => _byLanguage[languageId] ?? const [];

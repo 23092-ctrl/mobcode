@@ -14,6 +14,7 @@ import 'settings_screen.dart';
 import 'ssh_profiles_screen.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/file_icon.dart';
+import '../l10n.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -71,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final result = await showDialog<(SshProfile, String)>(
       context: context,
       builder: (_) =>
-          _RemoteDialog(profiles: profiles, title: 'Ouvrir un dossier distant', fieldLabel: 'Dossier (ex. ~/api)'),
+          _RemoteDialog(profiles: profiles, title: tr('Open a remote folder', 'Ouvrir un dossier distant'), fieldLabel: tr('Folder (e.g. ~/api)', 'Dossier (ex. ~/api)')),
     );
     if (result == null) return;
     final (profile, raw) = result;
@@ -96,16 +97,16 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (_) => _RemoteDialog(
         profiles: profiles,
-        title: 'Cloner un dépôt git',
-        fieldLabel: 'URL (https://… ou git@…)',
-        hint: 'Le dépôt est cloné sur l\'hôte, dans votre dossier personnel.',
+        title: tr('Clone a git repository', 'Cloner un dépôt git'),
+        fieldLabel: tr('URL (https://… or git@…)', 'URL (https://… ou git@…)'),
+        hint: tr('The repository is cloned on the host, in your home folder.', 'Le dépôt est cloné sur l\'hôte, dans votre dossier personnel.'),
       ),
     );
     if (result == null || !mounted) return;
     final (profile, url) = result;
     final repo = url.trim().split('/').last.replaceAll(RegExp(r'\.git$'), '');
-    if (repo.isEmpty || ProjectStore.validateName(repo) != null) return _snack('URL de dépôt invalide');
-    final progress = _progress('Clonage de $repo…');
+    if (repo.isEmpty || ProjectStore.validateName(repo) != null) return _snack(tr('Invalid repository URL', 'URL de dépôt invalide'));
+    final progress = _progress(tr('Cloning $repo…', 'Clonage de $repo…'));
     try {
       final client = await AppServices.instance.ssh.connect(profile);
       final home = await SftpFs.open(client, '.');
@@ -113,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final r = await home.exec('GIT_TERMINAL_PROMPT=0 git clone --depth 50 $q $repo 2>&1');
       await home.close();
       progress.close();
-      if (!r.ok) return _snack(r.code == 127 ? 'git n\'est pas installé sur l\'hôte' : r.out.trim().split('\n').last);
+      if (!r.ok) return _snack(r.code == 127 ? tr('git is not installed on the host', 'git n\'est pas installé sur l\'hôte') : r.out.trim().split('\n').last);
       final p = await AppServices.instance.projects.addRemote(repo, profile.id, repo);
       await _open(p);
     } catch (e) {
@@ -147,18 +148,18 @@ class _HomeScreenState extends State<HomeScreen> {
             const Divider(),
             ListTile(
               leading: const Icon(Icons.open_in_new),
-              title: const Text('Ouvrir'),
+              title: Text(tr('Open', 'Ouvrir')),
               onTap: () => Navigator.pop(ctx, 'open'),
             ),
             ListTile(
               leading: const Icon(Icons.playlist_remove),
-              title: const Text('Retirer de la liste'),
+              title: Text(tr('Remove from list', 'Retirer de la liste')),
               onTap: () => Navigator.pop(ctx, 'remove'),
             ),
             if (!p.isRemote)
               ListTile(
                 leading: const Icon(Icons.delete_outline, color: Ide.error),
-                title: const Text('Supprimer le projet et ses fichiers', style: TextStyle(color: Ide.error)),
+                title: Text(tr('Delete project and its files', 'Supprimer le projet et ses fichiers'), style: TextStyle(color: Ide.error)),
                 onTap: () => Navigator.pop(ctx, 'delete'),
               ),
           ],
@@ -176,14 +177,14 @@ class _HomeScreenState extends State<HomeScreen> {
         final ok = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text('Supprimer « ${p.name} » ?'),
-            content: const Text('Tous les fichiers du projet seront supprimés du téléphone. Action définitive.'),
+            title: Text(tr('Delete “${p.name}”?', 'Supprimer « ${p.name} » ?')),
+            content: Text(tr('All project files will be deleted from the phone. This cannot be undone.', 'Tous les fichiers du projet seront supprimés du téléphone. Action définitive.')),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: Ide.error),
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Supprimer'),
+                child: Text(tr('Delete', 'Supprimer')),
               ),
             ],
           ),
@@ -195,11 +196,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  static String _location(Project p) => p.isRemote ? 'SSH · ${p.remotePath}' : 'Téléphone';
+  static String _location(Project p) => p.isRemote ? 'SSH · ${p.remotePath}' : tr('Phone', 'Téléphone');
 
   static String _ago(DateTime t) {
     final d = DateTime.now().difference(t);
-    if (d.inMinutes < 1) return 'à l\'instant';
+    if (d.inMinutes < 1) return tr('just now', 'à l\'instant');
     if (d.inHours < 1) return 'il y a ${d.inMinutes} min';
     if (d.inDays < 1) return 'il y a ${d.inHours} h';
     if (d.inDays < 30) return 'il y a ${d.inDays} j';
@@ -222,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       const _Logo(),
                       const SizedBox(width: 12),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -231,14 +232,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -0.3),
                             ),
                             Text(
-                              'Développer et déployer depuis votre téléphone · v$appVersion',
+                              tr('Code and deploy from your phone · v$appVersion', 'Développer et déployer depuis votre téléphone · v$appVersion'),
                               style: TextStyle(fontSize: 12.5, color: Ide.textFaint),
                             ),
                           ],
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Hôtes SSH',
+                        tooltip: tr('SSH hosts', 'Hôtes SSH'),
                         onPressed: () =>
                             Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SshProfilesScreen())),
                         icon: const Icon(Icons.dns_outlined),
@@ -254,10 +255,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             },
                           ),
                         ),
-                        itemBuilder: (_) => const [
+                        itemBuilder: (_) => [
                           PopupMenuItem(value: 'linux', child: Text('Environnement Linux')),
                           PopupMenuItem(value: 'ext', child: Text('Extensions')),
-                          PopupMenuItem(value: 'settings', child: Text('Paramètres')),
+                          PopupMenuItem(value: 'settings', child: Text(tr('Settings', 'Paramètres'))),
                         ],
                       ),
                     ],
@@ -277,10 +278,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             ? Icons.downloading_rounded
                             : Icons.terminal_rounded,
                         color: Ide.success,
-                        title: env.state == LinuxEnvState.installing ? 'Installation de Linux…' : 'Installer Linux',
+                        title: env.state == LinuxEnvState.installing ? tr('Installing Linux…', 'Installation de Linux…') : tr('Install Linux', 'Installer Linux'),
                         subtitle: env.state == LinuxEnvState.installing
                             ? env.step
-                            : 'Python, Node, git, gcc… sur le téléphone (Alpine, 3,8 Mo)',
+                            : tr('Python, Node, git, gcc… on the phone (Alpine, 3.8 MB)', 'Python, Node, git, gcc… sur le téléphone (Alpine, 3,8 Mo)'),
                         onTap: () =>
                             Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LinuxEnvScreen())),
                       ),
@@ -288,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
-              const SliverToBoxAdapter(child: _SectionTitle('Démarrer')),
+              SliverToBoxAdapter(child: _SectionTitle(tr('Get started', 'Démarrer'))),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -299,22 +300,22 @@ class _HomeScreenState extends State<HomeScreen> {
                         _ActionCard(
                           icon: Icons.add_rounded,
                           color: Ide.accent,
-                          title: 'Nouveau projet',
+                          title: tr('New project', 'Nouveau projet'),
                           subtitle: 'Python, Node, React, Flutter, Go, Rust…',
                           onTap: _newProject,
                         ),
                         _ActionCard(
                           icon: Icons.cloud_outlined,
                           color: const Color(0xFF2AACB8),
-                          title: 'Ouvrir un dossier distant',
-                          subtitle: 'Éditer un dépôt sur un serveur via SSH',
+                          title: tr('Open a remote folder', 'Ouvrir un dossier distant'),
+                          subtitle: tr('Edit a repository on a server over SSH', 'Éditer un dépôt sur un serveur via SSH'),
                           onTap: _openRemote,
                         ),
                         _ActionCard(
                           icon: Icons.call_split_rounded,
                           color: const Color(0xFFF05032),
-                          title: 'Cloner un dépôt git',
-                          subtitle: 'GitHub, GitLab… sur votre hôte SSH',
+                          title: tr('Clone a git repository', 'Cloner un dépôt git'),
+                          subtitle: tr('GitHub, GitLab… on your SSH host', 'GitHub, GitLab… sur votre hôte SSH'),
                           onTap: _clone,
                         ),
                       ];
@@ -337,7 +338,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-              SliverToBoxAdapter(child: _SectionTitle('Récents', trailing: list == null ? null : '${list.length}')),
+              SliverToBoxAdapter(child: _SectionTitle(tr('Recent', 'Récents'), trailing: list == null ? null : '${list.length}')),
               if (list == null)
                 const SliverToBoxAdapter(
                   child: Padding(
@@ -346,11 +347,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 )
               else if (list.isEmpty)
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(20, 8, 20, 24),
                     child: Text(
-                      'Aucun projet pour l\'instant. Créez-en un à partir d\'un modèle pour commencer.',
+                      tr('No projects yet. Create one from a template to get started.', 'Aucun projet pour l\'instant. Créez-en un à partir d\'un modèle pour commencer.'),
                       style: TextStyle(color: Ide.textFaint, fontSize: 13),
                     ),
                   ),
@@ -556,7 +557,7 @@ class _RemoteDialogState extends State<_RemoteDialog> {
       children: [
         DropdownButtonFormField<SshProfile>(
           initialValue: profile,
-          decoration: const InputDecoration(labelText: 'Hôte'),
+          decoration: InputDecoration(labelText: tr('Host', 'Hôte')),
           items: [for (final p in widget.profiles) DropdownMenuItem(value: p, child: Text('${p.name} · ${p.label}'))],
           onChanged: (v) => setState(() => profile = v!),
         ),
@@ -575,10 +576,10 @@ class _RemoteDialogState extends State<_RemoteDialog> {
       ],
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Annuler')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel', 'Annuler'))),
       FilledButton(
         onPressed: () => field.text.trim().isEmpty ? null : Navigator.pop(context, (profile, field.text.trim())),
-        child: const Text('Continuer'),
+        child: Text(tr('Continue', 'Continuer')),
       ),
     ],
   );

@@ -50,6 +50,7 @@ import 'workbench/open_doc.dart';
 import 'workbench/side_panel.dart';
 import 'workbench/symbols.dart';
 import 'workbench/tests_view.dart';
+import '../l10n.dart';
 
 export 'workbench/open_doc.dart' show OpenDoc;
 
@@ -128,7 +129,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       });
       return;
     }
-    if (docs.length < 2) return _snack('Ouvrez un second fichier pour diviser l\'éditeur');
+    if (docs.length < 2) return _snack(tr('Open a second file to split the editor', 'Ouvrez un second fichier pour diviser l\'éditeur'));
     setState(() {
       _split = (current + 1) % docs.length;
       _rightActive = true;
@@ -160,7 +161,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                               child: Text(d.name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
                             ),
                             IconButton(
-                              tooltip: 'Fermer la division',
+                              tooltip: tr('Close split', 'Fermer la division'),
                               iconSize: 16,
                               visualDensity: VisualDensity.compact,
                               onPressed: _toggleSplit,
@@ -239,7 +240,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               await fs!.write(path, text);
               await _tree.currentState?.refresh();
             }
-            _snack('Version restaurée');
+            _snack(tr('Version restored', 'Version restaurée'));
           },
         ),
       ),
@@ -261,7 +262,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       final ProjectFs opened;
       if (project.isRemote) {
         final profile = await AppServices.instance.ssh.get(project.sshProfileId!);
-        if (profile == null) throw StateError('Profil SSH supprimé');
+        if (profile == null) throw StateError(tr('SSH profile deleted', 'Profil SSH supprimé'));
         final client = await AppServices.instance.ssh.connect(profile);
         opened = await SftpFs.open(client, project.remotePath!);
       } else {
@@ -416,10 +417,10 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         SnackBar(
           duration: const Duration(seconds: 10),
           content: Text(
-            'Intelligence de code ${lang.name} indisponible : ${lang.lsp!.command} n\'est pas installé. '
-            'La complétion de base reste active.',
+            tr('${lang.name} code intelligence unavailable: ${lang.lsp!.command} is not installed. Basic completion still works.', 'Intelligence de code ${lang.name} indisponible : ${lang.lsp!.command} n\'est pas installé. '
+            'La complétion de base reste active.'),
           ),
-          action: SnackBarAction(label: 'Installer', onPressed: () => _installLsp(lang)),
+          action: SnackBarAction(label: tr('Install', 'Installer'), onPressed: () => _installLsp(lang)),
         ),
       );
   }
@@ -448,20 +449,20 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   /// project lives, and stops on the breakpoints set in the margin.
   Future<void> _startDebug() async {
     final d = doc;
-    if (d == null) return _snack('Ouvrez le fichier à déboguer');
+    if (d == null) return _snack(tr('Open the file to debug', 'Ouvrez le fichier à déboguer'));
     final target = debugTargetFor(d.language?.id, d.path);
     if (target == null) {
-      return _snack('Débogage visuel : C, C++, Rust, Python, JavaScript, TypeScript. Pour ${d.language?.name ?? 'ce fichier'}, utilisez les tâches du terminal.');
+      return _snack(tr('Visual debugging: C, C++, Rust, Python, JavaScript, TypeScript. For ${d.language?.name ?? 'this file'}, use terminal tasks.', 'Débogage visuel : C, C++, Rust, Python, JavaScript, TypeScript. Pour ${d.language?.name ?? 'ce fichier'}, utilisez les tâches du terminal.'));
     }
-    if (!project.isRemote && !LinuxEnv.instance.isReady) return _offerLinux('Déboguer');
+    if (!project.isRemote && !LinuxEnv.instance.isReady) return _offerLinux(tr('Debug', 'Déboguer'));
     await _debug?.stop();
     await saveAll(quiet: true);
     if (!mounted) return;
     final f = fs!;
-    _snack('Préparation de ${target.label}…');
+    _snack(tr('Preparing ${target.label}…', 'Préparation de ${target.label}…'));
     final setup = await f.exec(target.setup);
     if (!setup.ok) {
-      _snack('Installation du débogueur impossible : ${setup.out.trim().split('\n').last}');
+      _snack(tr('Could not install the debugger: ${setup.out.trim().split('\n').last}', 'Installation du débogueur impossible : ${setup.out.trim().split('\n').last}'));
       return;
     }
     var program = d.path;
@@ -472,7 +473,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       final p = programFromBuildOutput(r.out);
       if (!r.ok || p == null) {
         // Show the compiler errors (clickable, in Problems) instead of guessing.
-        await _runInTerminal(b, 'Compilation (débogage)');
+        await _runInTerminal(b, tr('Compiling (debug)', 'Compilation (débogage)'));
         return;
       }
       program = p;
@@ -498,7 +499,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       });
       await s.start(target.launch(program, f.root), adapterId: target.adapterId);
     } catch (e) {
-      _snack('Débogage : $e');
+      _snack(tr('Debugging: $e', 'Débogage : $e'));
     }
   }
 
@@ -533,7 +534,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     if (d == null || !isHttpFile(d.path)) return;
     final reqs = parseHttpFile(d.controller.text);
     final r = requestAtLine(reqs, d.controller.selection.extentIndex);
-    if (r == null) return _snack('Aucune requête (ex. GET https://api.example.com/users)');
+    if (r == null) return _snack(tr('No request (e.g. GET https://api.example.com/users)', 'Aucune requête (ex. GET https://api.example.com/users)'));
     _snack('${r.method} ${r.url}…');
     try {
       final res = await sendHttp(r);
@@ -552,7 +553,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         ),
       );
     } catch (e) {
-      _snack('Échec : $e');
+      _snack(tr('Failed: $e', 'Échec : $e'));
     }
   }
 
@@ -588,7 +589,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final name = t.name.split(RegExp(r'[\s\[(]')).first.split('.').last;
     final hits = await f.search(name, caseSensitive: true);
     final best = hits.hits.where((h) => t.file == null || h.path.endsWith(t.file!)).firstOrNull ?? hits.hits.firstOrNull;
-    if (best == null) return _snack('« ${t.name} » introuvable dans le projet');
+    if (best == null) return _snack(tr('“${t.name}” not found in the project', '« ${t.name} » introuvable dans le projet'));
     await openPath(f.ctx.join(f.root, best.path), line: best.line, col: best.col);
   }
 
@@ -614,7 +615,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       '[ -f CMakeLists.txt ] && [ ! -f compile_commands.json ] && command -v cmake >/dev/null && echo NEED',
     );
     if (!r.out.contains('NEED')) return;
-    _snack('Configuration CMake pour l\'intelligence de code…');
+    _snack(tr('Configuring CMake for code intelligence…', 'Configuration CMake pour l\'intelligence de code…'));
     final gen = (await f.exec('command -v ninja >/dev/null && echo yes')).out.contains('yes') ? '-G Ninja' : '';
     await f.exec(
       'cmake -S . -B build $gen -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >/dev/null 2>&1 '
@@ -684,7 +685,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       if (sideView == SideView.git) unawaited(_git.currentState?.refresh());
       return true;
     } catch (e) {
-      _snack('Échec de l\'enregistrement de ${d.name} : $e');
+      _snack(tr('Could not save ${d.name}: $e', 'Échec de l\'enregistrement de ${d.name} : $e'));
       return false;
     }
   }
@@ -701,12 +702,12 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       final choice = await showDialog<String>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text('Enregistrer « ${d.name} » ?'),
-          content: const Text('Vos modifications seront perdues si vous ne les enregistrez pas.'),
+          title: Text(tr('Save “${d.name}”?', 'Enregistrer « ${d.name} » ?')),
+          content: Text(tr('Your changes will be lost if you don\'t save them.', 'Vos modifications seront perdues si vous ne les enregistrez pas.')),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, 'discard'), child: const Text('Ne pas enregistrer')),
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: const Text('Enregistrer')),
+            TextButton(onPressed: () => Navigator.pop(ctx, 'discard'), child: Text(tr('Don\'t save', 'Ne pas enregistrer'))),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Cancel', 'Annuler'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: Text(tr('Save', 'Enregistrer'))),
           ],
         ),
       );
@@ -745,22 +746,22 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
             const Divider(),
             ListTile(
               leading: const Icon(Icons.close),
-              title: const Text('Fermer'),
+              title: Text(tr('Close', 'Fermer')),
               onTap: () => Navigator.pop(ctx, 'close'),
             ),
             ListTile(
               leading: const Icon(Icons.tab_unselected),
-              title: const Text('Fermer les autres'),
+              title: Text(tr('Close others', 'Fermer les autres')),
               onTap: () => Navigator.pop(ctx, 'others'),
             ),
             ListTile(
               leading: const Icon(Icons.clear_all),
-              title: const Text('Tout fermer'),
+              title: Text(tr('Close all', 'Tout fermer')),
               onTap: () => Navigator.pop(ctx, 'all'),
             ),
             ListTile(
               leading: const Icon(Icons.content_copy),
-              title: const Text('Copier le chemin relatif'),
+              title: Text(tr('Copy relative path', 'Copier le chemin relatif')),
               onTap: () => Navigator.pop(ctx, 'copy'),
             ),
           ],
@@ -781,7 +782,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         }
       case 'copy':
         await Clipboard.setData(ClipboardData(text: fs!.relative(docs[i].path)));
-        _snack('Chemin copié');
+        _snack(tr('Path copied', 'Chemin copié'));
     }
   }
 
@@ -865,7 +866,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    place.remote ? 'Hôte distant · ${resolved.cwd}' : 'Téléphone · ${resolved.cwd}',
+                    place.remote ? tr('Remote host · ${resolved.cwd}', 'Hôte distant · ${resolved.cwd}') : tr('Phone · ${resolved.cwd}', 'Téléphone · ${resolved.cwd}'),
                     style: const TextStyle(fontSize: 12.5, color: Ide.textMuted),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -881,7 +882,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
             ),
             if (steps.isNotEmpty) ...[
               const SizedBox(height: 10),
-              const Text('Si nécessaire, d\'abord :', style: TextStyle(fontSize: 12.5, color: Ide.textMuted)),
+              Text(tr('If needed, first:', 'Si nécessaire, d\'abord :'), style: TextStyle(fontSize: 12.5, color: Ide.textMuted)),
               for (final st in steps)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -899,18 +900,18 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 dense: true,
-                title: const Text('Commande complète', style: TextStyle(fontSize: 12, color: Ide.textFaint)),
+                title: Text(tr('Full command', 'Commande complète'), style: TextStyle(fontSize: 12, color: Ide.textFaint)),
                 children: [SelectableText(full, style: Ide.code(size: 11, color: Ide.textMuted))],
               ),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
           FilledButton.icon(
             onPressed: () => Navigator.pop(ctx, true),
             icon: const Icon(Icons.play_arrow_rounded, size: 18),
-            label: const Text('Exécuter'),
+            label: Text(tr('Run', 'Exécuter')),
           ),
         ],
       ),
@@ -926,13 +927,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         icon: const Icon(Icons.terminal_rounded, color: Ide.accent),
         title: const Text('Linux requis'),
         content: Text(
-          '« $what » a besoin d\'outils (Python, Node, compilateurs…) qu\'Android ne fournit pas.\n\n'
+          tr('“$what” needs tools (Python, Node, compilers…) that Android doesn\'t provide.\n\nInstall the built-in Linux environment (Alpine, 3.8 MB): tools then install automatically on first run.', '« $what » a besoin d\'outils (Python, Node, compilateurs…) qu\'Android ne fournit pas.\n\n'
           'Installez l\'environnement Linux intégré (Alpine, 3,8 Mo) : les outils s\'installent ensuite '
-          'automatiquement au premier lancement.',
+          'automatiquement au premier lancement.'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Plus tard')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Installer Linux')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Later', 'Plus tard'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Install Linux', 'Installer Linux'))),
         ],
       ),
     );
@@ -975,9 +976,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
-                content: Text('${s.title} : $errors erreur${errors > 1 ? 's' : ''}'),
+                content: Text(tr('${s.title}: $errors error${errors > 1 ? 's' : ''}', '${s.title} : $errors erreur${errors > 1 ? 's' : ''}')),
                 action: SnackBarAction(
-                  label: errors == 1 ? 'Aller à l\'erreur' : 'Voir',
+                  label: errors == 1 ? tr('Go to error', 'Aller à l\'erreur') : tr('View', 'Voir'),
                   onPressed: () => errors == 1
                       ? _openBuildProblem(s, s.problems.firstWhere((p) => p.severity == DiagnosticSeverity.error))
                       : setState(() {
@@ -1005,8 +1006,8 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ..showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 10),
-          content: Text('APK prêt : ${apk.split('/').last}'),
-          action: SnackBarAction(label: 'INSTALLER', onPressed: () => _installBuiltApk(s, apk)),
+          content: Text(tr('APK ready: ${apk.split('/').last}', 'APK prêt : ${apk.split('/').last}')),
+          action: SnackBarAction(label: tr('INSTALL', 'INSTALLER'), onPressed: () => _installBuiltApk(s, apk)),
         ),
       );
   }
@@ -1028,11 +1029,11 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         final base = remote ? target.root : (s.cwd ?? target.root);
         path = target.ctx.join(base, path);
       }
-      _snack('Préparation de ${path.split('/').last}…');
+      _snack(tr('Preparing ${path.split('/').last}…', 'Préparation de ${path.split('/').last}…'));
       final r = await installApk(target, path);
       await temp?.close();
       if (r == ApkInstallResult.needsPermission) {
-        _snack('Autorisez MobCode à installer des applications, puis relancez l\'installation');
+        _snack(tr('Allow MobCode to install apps, then start the install again', 'Autorisez MobCode à installer des applications, puis relancez l\'installation'));
       }
     } catch (e) {
       _snack('Installation impossible : $e');
@@ -1043,7 +1044,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     try {
       final r = await installApk(fs!, path);
       if (r == ApkInstallResult.needsPermission) {
-        _snack('Autorisez MobCode à installer des applications, puis réessayez');
+        _snack(tr('Allow MobCode to install apps, then try again', 'Autorisez MobCode à installer des applications, puis réessayez'));
       }
     } catch (e) {
       _snack('Installation impossible : $e');
@@ -1063,7 +1064,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         _forward = await PortForward.start(client, url.port);
         reachable = url.replace(port: _forward!.localPort);
       } catch (e) {
-        return _snack('Aperçu indisponible : $e');
+        return _snack(tr('Preview unavailable: $e', 'Aperçu indisponible : $e'));
       }
     }
     if (!mounted) return;
@@ -1076,8 +1077,8 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ..showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 6),
-          content: Text('Serveur démarré sur localhost:${url.port}'),
-          action: SnackBarAction(label: 'APERÇU', onPressed: () => _togglePanel(BottomView.preview)),
+          content: Text(tr('Server started on localhost:${url.port}', 'Serveur démarré sur localhost:${url.port}')),
+          action: SnackBarAction(label: tr('PREVIEW', 'APERÇU'), onPressed: () => _togglePanel(BottomView.preview)),
         ),
       );
   }
@@ -1126,15 +1127,15 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   Future<void> _goToDefinition() async {
     final d = doc;
     final c = d?.lsp;
-    if (d == null || c == null) return _snack('Aucun serveur de langage actif pour ce fichier');
+    if (d == null || c == null) return _snack(tr('No language server running for this file', 'Aucun serveur de langage actif pour ce fichier'));
     d.flushLsp();
     try {
       final locs = await c.definition(d.uri, d.cursor);
       if (!mounted) return;
-      if (locs.isEmpty) return _snack('Définition introuvable');
+      if (locs.isEmpty) return _snack(tr('Definition not found', 'Définition introuvable'));
       final loc = locs.first;
       final path = pathFromUri(fs!, loc.uri);
-      if (path == null) return _snack('Emplacement non pris en charge : ${loc.uri}');
+      if (path == null) return _snack(tr('Unsupported location: ${loc.uri}', 'Emplacement non pris en charge : ${loc.uri}'));
       await openPath(path, line: loc.range.start.line, col: loc.range.start.character);
     } catch (e) {
       _snack('$e');
@@ -1144,12 +1145,12 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   Future<void> _hover() async {
     final d = doc;
     final c = d?.lsp;
-    if (d == null || c == null) return _snack('Aucun serveur de langage actif pour ce fichier');
+    if (d == null || c == null) return _snack(tr('No language server running for this file', 'Aucun serveur de langage actif pour ce fichier'));
     d.flushLsp();
     try {
       final text = await c.hover(d.uri, d.cursor);
       if (!mounted) return;
-      if (text == null) return _snack('Aucune information à cet endroit');
+      if (text == null) return _snack(tr('No information here', 'Aucune information à cet endroit'));
       await showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
@@ -1200,13 +1201,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   Future<void> _findReferences() async {
     final d = doc;
     final c = d?.lsp;
-    if (d == null || c == null || !c.supportsReferences) return _snack('Références indisponibles pour ce fichier');
+    if (d == null || c == null || !c.supportsReferences) return _snack(tr('References unavailable for this file', 'Références indisponibles pour ce fichier'));
     d.flushLsp();
     final word = _wordAtCursor(d);
     try {
       final locs = await c.references(d.uri, d.cursor);
       if (!mounted) return;
-      if (locs.isEmpty) return _snack('Aucune référence à « $word »');
+      if (locs.isEmpty) return _snack(tr('No references to “$word”', 'Aucune référence à « $word »'));
       final hits = <RefHit>[];
       for (final l in locs.take(500)) {
         final path = pathFromUri(fs!, l.uri);
@@ -1224,25 +1225,25 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   Future<void> _renameSymbol() async {
     final d = doc;
     final c = d?.lsp;
-    if (d == null || c == null || !c.supportsRename) return _snack('Renommage indisponible pour ce fichier');
+    if (d == null || c == null || !c.supportsRename) return _snack(tr('Rename unavailable for this file', 'Renommage indisponible pour ce fichier'));
     d.flushLsp();
     final old = _wordAtCursor(d);
-    if (old.isEmpty) return _snack('Placez le curseur sur un symbole');
+    if (old.isEmpty) return _snack(tr('Place the cursor on a symbol', 'Placez le curseur sur un symbole'));
     final field = TextEditingController(text: old)..selection = TextSelection(baseOffset: 0, extentOffset: old.length);
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Renommer « $old »'),
+        title: Text(tr('Rename “$old”', 'Renommer « $old »')),
         content: TextField(
           controller: field,
           autofocus: true,
           style: Ide.code(size: 15),
           onSubmitted: (v) => Navigator.pop(ctx, v),
-          decoration: const InputDecoration(helperText: 'Dans tout le projet (serveur de langage)'),
+          decoration: InputDecoration(helperText: tr('Across the whole project (language server)', 'Dans tout le projet (serveur de langage)')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, field.text), child: const Text('Renommer')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Cancel', 'Annuler'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, field.text), child: Text(tr('Rename', 'Renommer'))),
         ],
       ),
     );
@@ -1250,10 +1251,10 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     if (newName.isEmpty || newName == old) return;
     try {
       final edit = await c.rename(d.uri, d.cursor, newName);
-      if (edit.isEmpty) return _snack('Rien à renommer ici');
+      if (edit.isEmpty) return _snack(tr('Nothing to rename here', 'Rien à renommer ici'));
       final (files, count) = await _applyWorkspaceEdit(edit);
       _snack(
-        '« $old » → « $newName » : $count modification${count > 1 ? 's' : ''} dans $files fichier${files > 1 ? 's' : ''}',
+        tr('“$old” → “$newName”: $count change${count > 1 ? 's' : ''} in $files file${files > 1 ? 's' : ''}', '« $old » → « $newName » : $count modification${count > 1 ? 's' : ''} dans $files fichier${files > 1 ? 's' : ''}'),
       );
     } catch (e) {
       _snack('$e');
@@ -1290,7 +1291,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final d = doc;
     final c = d?.lsp;
     if (d == null || c == null || !c.supportsCodeActions) {
-      return _snack('Aucune action rapide pour ${d?.language?.name ?? 'ce fichier'}');
+      return _snack(tr('No quick actions for ${d?.language?.name ?? 'this file'}', 'Aucune action rapide pour ${d?.language?.name ?? 'ce fichier'}'));
     }
     d.flushLsp();
     final sel = d.controller.selection;
@@ -1310,7 +1311,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       return _snack('$e');
     }
     if (!mounted) return;
-    if (actions.isEmpty) return _snack('Aucune correction proposée ici');
+    if (actions.isEmpty) return _snack(tr('No fixes suggested here', 'Aucune correction proposée ici'));
     final pick = await showModalBottomSheet<CodeAction>(
       context: context,
       showDragHandle: true,
@@ -1357,18 +1358,18 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   void _toggleComment() {
     final d = doc, t = _commentToken;
     if (d == null) return;
-    if (t == null) return _snack('Pas de commentaire de ligne pour ${d.language?.name ?? 'ce fichier'}');
+    if (t == null) return _snack(tr('No line comment for ${d.language?.name ?? 'this file'}', 'Pas de commentaire de ligne pour ${d.language?.name ?? 'ce fichier'}'));
     toggleCommentAtSelection(d.controller, t);
   }
 
   Future<void> _goToFileSymbol() async {
     final d = doc;
     final c = d?.lsp;
-    if (d == null || c == null || !c.supportsDocumentSymbols) return _snack('Structure indisponible pour ce fichier');
+    if (d == null || c == null || !c.supportsDocumentSymbols) return _snack(tr('Outline unavailable for this file', 'Structure indisponible pour ce fichier'));
     d.flushLsp();
     final pick = await showSymbolPicker(
       context,
-      title: 'Aller au symbole dans ${d.name}',
+      title: tr('Go to symbol in ${d.name}', 'Aller au symbole dans ${d.name}'),
       load: (_) => c.documentSymbols(d.uri),
     );
     if (pick != null) _goTo(pick.range.start.line, pick.range.start.character);
@@ -1377,11 +1378,11 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   Future<void> _goToWorkspaceSymbol() async {
     final c = doc?.lsp ?? lsp?.anyLiveClient;
     if (c == null || !c.supportsWorkspaceSymbols) {
-      return _snack('Ouvrez un fichier d\'un langage avec serveur LSP actif');
+      return _snack(tr('Open a file in a language with a running LSP server', 'Ouvrez un fichier d\'un langage avec serveur LSP actif'));
     }
     final pick = await showSymbolPicker(
       context,
-      title: 'Symbole dans le projet',
+      title: tr('Symbol in project', 'Symbole dans le projet'),
       serverFiltered: true,
       load: (q) => q.isEmpty ? Future.value(const []) : c.workspaceSymbols(q),
       subtitle: (s) => fs!.relative(pathFromUri(fs!, s.uri) ?? s.uri),
@@ -1396,13 +1397,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final c = d?.lsp;
     if (d == null) return;
     if (c == null || !c.supportsFormatting) {
-      return _snack('Pas de formateur pour ${d.language?.name ?? 'ce fichier'}');
+      return _snack(tr('No formatter for ${d.language?.name ?? 'this file'}', 'Pas de formateur pour ${d.language?.name ?? 'ce fichier'}'));
     }
     d.flushLsp();
     try {
       final text = d.controller.text;
       final formatted = await c.format(d.uri, text, tabSize: d.indentSize);
-      if (formatted == null) return _snack('Déjà formaté');
+      if (formatted == null) return _snack(tr('Already formatted', 'Déjà formaté'));
       setTextMinimal(d.controller, formatted);
     } catch (e) {
       _snack('$e');
@@ -1417,19 +1418,19 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Serveur de langage — ${lang.name}'),
+        title: Text(tr('Language server — ${lang.name}', 'Serveur de langage — ${lang.name}')),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               if (lang.lsp == null)
-                const Text('Ce langage n\'a pas encore de serveur LSP : coloration et exécution seulement.')
+                Text(tr('This language has no LSP server yet: highlighting and running only.', 'Ce langage n\'a pas encore de serveur LSP : coloration et exécution seulement.'))
               else ...[
                 Text('${lang.lsp!.command} ${lang.lsp!.args.join(' ')}', style: Ide.code(size: 12.5)),
                 const SizedBox(height: 4),
                 Text(
-                  project.isRemote ? 'Exécuté sur l\'hôte SSH.' : 'Exécuté sur le téléphone.',
+                  project.isRemote ? tr('Runs on the SSH host.', 'Exécuté sur l\'hôte SSH.') : tr('Runs on the phone.', 'Exécuté sur le téléphone.'),
                   style: const TextStyle(color: Ide.textMuted, fontSize: 12.5),
                 ),
               ],
@@ -1462,7 +1463,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                 Navigator.pop(ctx);
                 _installLsp(lang);
               },
-              child: Text(project.isRemote ? 'Installer sur l\'hôte' : 'Installer'),
+              child: Text(project.isRemote ? tr('Install on host', 'Installer sur l\'hôte') : tr('Install', 'Installer')),
             ),
           if (lang.lsp != null)
             TextButton(
@@ -1474,7 +1475,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                   unawaited(_attachLsp(d));
                 }
               },
-              child: const Text('Redémarrer'),
+              child: Text(tr('Restart', 'Redémarrer')),
             ),
           FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
         ],
@@ -1491,48 +1492,48 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     return [
       IdeCommand(
         'save',
-        'Enregistrer',
+        tr('Save', 'Enregistrer'),
         Icons.save_outlined,
         () => d == null ? null : save(d),
         shortcut: 'Ctrl+S',
-        category: 'Fichier',
+        category: tr('File', 'Fichier'),
         enabled: hasDoc,
       ),
-      IdeCommand('saveAll', 'Tout enregistrer', Icons.save_as_outlined, saveAll, category: 'Fichier'),
+      IdeCommand('saveAll', tr('Save all', 'Tout enregistrer'), Icons.save_as_outlined, saveAll, category: tr('File', 'Fichier')),
       IdeCommand(
         'newFile',
-        'Nouveau fichier',
+        tr('New file', 'Nouveau fichier'),
         Icons.note_add_outlined,
         () => _newFile(folder: false),
-        category: 'Fichier',
+        category: tr('File', 'Fichier'),
       ),
       IdeCommand(
         'newFolder',
-        'Nouveau dossier',
+        tr('New folder', 'Nouveau dossier'),
         Icons.create_new_folder_outlined,
         () => _newFile(folder: true),
-        category: 'Fichier',
+        category: tr('File', 'Fichier'),
       ),
       IdeCommand(
         'close',
-        'Fermer l\'éditeur',
+        tr('Close editor', 'Fermer l\'éditeur'),
         Icons.close,
         () => closeDoc(current),
-        category: 'Fichier',
+        category: tr('File', 'Fichier'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'run',
-        'Exécuter une tâche…',
+        tr('Run task…', 'Exécuter une tâche…'),
         Icons.play_arrow_rounded,
         _runPicker,
         shortcut: 'F5',
-        category: 'Exécuter',
+        category: tr('Run', 'Exécuter'),
       ),
-      IdeCommand('terminal', 'Nouveau terminal', Icons.terminal_rounded, _newShell, category: 'Terminal'),
+      IdeCommand('terminal', tr('New terminal', 'Nouveau terminal'), Icons.terminal_rounded, _newShell, category: 'Terminal'),
       IdeCommand(
         'togglePanel',
-        'Afficher/masquer le panneau',
+        tr('Toggle panel', 'Afficher/masquer le panneau'),
         Icons.vertical_split_outlined,
         () => setState(() => panelOpen = !panelOpen),
         shortcut: 'Ctrl+J',
@@ -1540,7 +1541,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'preview',
-        'Aperçu web',
+        tr('Web preview', 'Aperçu web'),
         Icons.preview_outlined,
         () => _togglePanel(BottomView.preview),
         category: 'Affichage',
@@ -1548,7 +1549,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'docPreview',
-        'Aperçu du document (Markdown / HTML)',
+        tr('Document preview (Markdown / HTML)', 'Aperçu du document (Markdown / HTML)'),
         Icons.chrome_reader_mode_outlined,
         () {
           if (d == null) return;
@@ -1569,41 +1570,41 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'problems',
-        'Problèmes',
+        tr('Problems', 'Problèmes'),
         Icons.report_problem_outlined,
         () => _togglePanel(BottomView.problems),
         category: 'Affichage',
       ),
       IdeCommand(
         'undo',
-        'Annuler',
+        tr('Cancel', 'Annuler'),
         Icons.undo_rounded,
         () => d?.controller.undo(),
         shortcut: 'Ctrl+Z',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: () => d?.controller.canUndo ?? false,
       ),
       IdeCommand(
         'redo',
-        'Rétablir',
+        tr('Redo', 'Rétablir'),
         Icons.redo_rounded,
         () => d?.controller.redo(),
         shortcut: 'Ctrl+Y',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: () => d?.controller.canRedo ?? false,
       ),
       IdeCommand(
         'httpSend',
-        'Envoyer la requête HTTP',
+        tr('Send HTTP request', 'Envoyer la requête HTTP'),
         Icons.send_rounded,
         _sendHttp,
         shortcut: 'Ctrl+Alt+R',
-        category: 'Exécution',
+        category: tr('Run', 'Exécution'),
         enabled: () => d != null && isHttpFile(d.path),
       ),
       IdeCommand(
         'splitEditor',
-        'Diviser l\'éditeur (deux fichiers côte à côte)',
+        tr('Split editor (two files side by side)', 'Diviser l\'éditeur (deux fichiers côte à côte)'),
         Icons.vertical_split_outlined,
         _toggleSplit,
         shortcut: 'Ctrl+\\',
@@ -1612,46 +1613,46 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'debugStart',
-        'Déboguer le fichier',
+        tr('Debug file', 'Déboguer le fichier'),
         Icons.bug_report_outlined,
         _startDebug,
-        category: 'Exécution',
+        category: tr('Run', 'Exécution'),
         enabled: () => d != null && debugTargetFor(d.language?.id, d.path) != null,
       ),
       IdeCommand(
         'toggleBreakpoint',
-        'Point d\'arrêt sur la ligne',
+        tr('Toggle breakpoint', 'Point d\'arrêt sur la ligne'),
         Icons.circle_outlined,
         () => d == null ? null : _toggleBreakpoint(d, d.controller.selection.extentIndex),
         shortcut: 'F9',
-        category: 'Exécution',
+        category: tr('Run', 'Exécution'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'emmet',
-        'Développer l\'abréviation Emmet',
+        tr('Expand Emmet abbreviation', 'Développer l\'abréviation Emmet'),
         Icons.bolt_rounded,
         () {
           if (d == null) return;
           if (!expandEmmetAtCursor(d.controller, unit: ' ' * d.indentSize)) {
-            _snack('Tapez une abréviation (ex. ul>li.item*3) puis Emmet');
+            _snack(tr('Type an abbreviation (e.g. ul>li.item*3), then Emmet', 'Tapez une abréviation (ex. ul>li.item*3) puis Emmet'));
           }
         },
         shortcut: 'Ctrl+E',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: () => d != null && emmetApplies(d.language?.id, d.path),
       ),
       IdeCommand(
         'localHistory',
-        'Historique local du fichier',
+        tr('Local file history', 'Historique local du fichier'),
         Icons.history_rounded,
         () => d == null ? null : _showHistory(d.path),
-        category: 'Fichier',
+        category: tr('File', 'Fichier'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'quickFix',
-        'Corrections et refactorisations rapides',
+        tr('Quick fixes and refactorings', 'Corrections et refactorisations rapides'),
         Icons.lightbulb_outline_rounded,
         () => _quickFix(),
         shortcut: 'Ctrl+.',
@@ -1660,99 +1661,99 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'toggleComment',
-        'Commenter / décommenter',
+        tr('Toggle comment', 'Commenter / décommenter'),
         Icons.comment_outlined,
         _toggleComment,
         shortcut: 'Ctrl+/',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: () => d != null && _commentToken != null,
       ),
       IdeCommand(
         'duplicateLine',
-        'Dupliquer la ligne / la sélection',
+        tr('Duplicate line / selection', 'Dupliquer la ligne / la sélection'),
         Icons.control_point_duplicate_rounded,
         () => d == null ? null : duplicateSelectedLines(d.controller),
         shortcut: 'Ctrl+Shift+D',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'moveLineUp',
-        'Monter la ligne',
+        tr('Move line up', 'Monter la ligne'),
         Icons.arrow_upward_rounded,
         () => d?.controller.moveSelectionLinesUp(),
         shortcut: 'Alt+↑',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'moveLineDown',
-        'Descendre la ligne',
+        tr('Move line down', 'Descendre la ligne'),
         Icons.arrow_downward_rounded,
         () => d?.controller.moveSelectionLinesDown(),
         shortcut: 'Alt+↓',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'deleteLine',
-        'Supprimer la ligne',
+        tr('Delete line', 'Supprimer la ligne'),
         Icons.backspace_outlined,
         () => d?.controller.deleteSelectionLines(),
         shortcut: 'Ctrl+Shift+K',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'selectAll',
-        'Tout sélectionner',
+        tr('Select all', 'Tout sélectionner'),
         Icons.select_all_rounded,
         () => d?.controller.selectAll(),
         shortcut: 'Ctrl+A',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'copyAll',
-        'Copier tout le fichier',
+        tr('Copy whole file', 'Copier tout le fichier'),
         Icons.copy_all_rounded,
         () async {
           if (d == null) return;
           await Clipboard.setData(ClipboardData(text: d.controller.text));
-          _snack('${d.name} copié (${d.controller.lineCount} lignes)');
+          _snack(tr('${d.name} copied (${d.controller.lineCount} lines)', '${d.name} copié (${d.controller.lineCount} lignes)'));
         },
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'find',
-        'Rechercher dans le fichier',
+        tr('Find in file', 'Rechercher dans le fichier'),
         Icons.find_in_page_outlined,
         () => d?.find.findMode(),
         shortcut: 'Ctrl+F',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'replace',
-        'Remplacer dans le fichier',
+        tr('Replace in file', 'Remplacer dans le fichier'),
         Icons.find_replace_rounded,
         () => d?.find.replaceMode(),
         shortcut: 'Ctrl+H',
-        category: 'Édition',
+        category: tr('Edit', 'Édition'),
         enabled: hasDoc,
       ),
       IdeCommand(
         'searchProject',
-        'Rechercher dans le projet',
+        tr('Search in project', 'Rechercher dans le projet'),
         Icons.manage_search_rounded,
         () => _showSide(SideView.search),
         shortcut: 'Ctrl+Maj+F',
-        category: 'Rechercher',
+        category: tr('Search', 'Rechercher'),
       ),
       IdeCommand(
         'gotoLine',
-        'Aller à la ligne…',
+        tr('Go to line…', 'Aller à la ligne…'),
         Icons.format_list_numbered,
         () => _palette(initial: ':'),
         shortcut: 'Ctrl+G',
@@ -1761,7 +1762,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'definition',
-        'Aller à la définition',
+        tr('Go to definition', 'Aller à la définition'),
         Icons.subdirectory_arrow_right_rounded,
         _goToDefinition,
         shortcut: 'F12',
@@ -1770,7 +1771,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'references',
-        'Trouver les références',
+        tr('Find references', 'Trouver les références'),
         Icons.manage_search_rounded,
         _findReferences,
         shortcut: 'Maj+F12',
@@ -1779,7 +1780,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'rename',
-        'Renommer le symbole',
+        tr('Rename symbol', 'Renommer le symbole'),
         Icons.drive_file_rename_outline_rounded,
         _renameSymbol,
         shortcut: 'F2',
@@ -1788,7 +1789,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'fileSymbol',
-        'Aller au symbole du fichier…',
+        tr('Go to symbol in file…', 'Aller au symbole du fichier…'),
         Icons.account_tree_outlined,
         _goToFileSymbol,
         shortcut: 'Ctrl+Maj+O',
@@ -1797,7 +1798,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'workspaceSymbol',
-        'Rechercher un symbole dans le projet…',
+        tr('Search symbol in project…', 'Rechercher un symbole dans le projet…'),
         Icons.travel_explore_rounded,
         _goToWorkspaceSymbol,
         shortcut: 'Ctrl+T',
@@ -1805,7 +1806,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'hover',
-        'Documentation du symbole',
+        tr('Symbol documentation', 'Documentation du symbole'),
         Icons.info_outline_rounded,
         _hover,
         category: 'Code',
@@ -1813,17 +1814,17 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'format',
-        'Formater le document',
+        tr('Format document', 'Formater le document'),
         Icons.auto_fix_high_outlined,
         _format,
         shortcut: 'Maj+Alt+F',
         category: 'Code',
         enabled: hasLsp,
       ),
-      IdeCommand('lsp', 'État du serveur de langage', Icons.bolt_outlined, _lspInfo, category: 'Code', enabled: hasDoc),
+      IdeCommand('lsp', tr('Language server status', 'État du serveur de langage'), Icons.bolt_outlined, _lspInfo, category: 'Code', enabled: hasDoc),
       IdeCommand(
         'wrap',
-        settings.value.wordWrap ? 'Désactiver le retour à la ligne' : 'Activer le retour à la ligne',
+        settings.value.wordWrap ? tr('Disable word wrap', 'Désactiver le retour à la ligne') : tr('Enable word wrap', 'Activer le retour à la ligne'),
         Icons.wrap_text_rounded,
         () => settings.update((s) => s.copyWith(wordWrap: !s.wordWrap)),
         shortcut: 'Alt+Z',
@@ -1831,7 +1832,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'zoomIn',
-        'Agrandir le texte',
+        tr('Bigger text', 'Agrandir le texte'),
         Icons.zoom_in_rounded,
         () => settings.update((s) => s.copyWith(fontSize: s.fontSize + 1)),
         shortcut: 'Ctrl++',
@@ -1839,13 +1840,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       ),
       IdeCommand(
         'zoomOut',
-        'Réduire le texte',
+        tr('Smaller text', 'Réduire le texte'),
         Icons.zoom_out_rounded,
         () => settings.update((s) => s.copyWith(fontSize: s.fontSize - 1)),
         shortcut: 'Ctrl+-',
         category: 'Affichage',
       ),
-      IdeCommand('git', 'Contrôle de source', Icons.call_split_rounded, () => _showSide(SideView.git), category: 'Git'),
+      IdeCommand('git', tr('Source control', 'Contrôle de source'), Icons.call_split_rounded, () => _showSide(SideView.git), category: 'Git'),
       IdeCommand(
         'gitPull',
         'Pull',
@@ -1867,14 +1868,14 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         () => _showSide(SideView.extensions),
         category: 'Affichage',
       ),
-      IdeCommand('project', 'Projet & hôte distant', Icons.dns_outlined, _projectSettings, category: 'Préférences'),
+      IdeCommand('project', tr('Project & remote host', 'Projet & hôte distant'), Icons.dns_outlined, _projectSettings, category: tr('Preferences', 'Préférences')),
       IdeCommand(
         'settings',
-        'Paramètres de l\'éditeur',
+        tr('Editor settings', 'Paramètres de l\'éditeur'),
         Icons.settings_outlined,
         _openSettings,
         shortcut: 'Ctrl+,',
-        category: 'Préférences',
+        category: tr('Preferences', 'Préférences'),
       ),
     ];
   }
@@ -1928,10 +1929,10 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final r = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Modifications non enregistrées'),
+        title: Text(tr('Unsaved changes', 'Modifications non enregistrées')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, 'discard'), child: const Text('Quitter sans enregistrer')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: const Text('Tout enregistrer')),
+          TextButton(onPressed: () => Navigator.pop(ctx, 'discard'), child: Text(tr('Quit without saving', 'Quitter sans enregistrer'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, 'save'), child: Text(tr('Save all', 'Tout enregistrer'))),
         ],
       ),
     );
@@ -2054,7 +2055,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                 heroTag: 'http-${d.path}',
                 onPressed: _sendHttp,
                 icon: const Icon(Icons.send_rounded, size: 18),
-                label: const Text('Envoyer'),
+                label: Text(tr('Send', 'Envoyer')),
               ),
             ),
           ),
@@ -2083,7 +2084,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     final cmd = !project.isRemote && pkgs.isNotEmpty
         ? 'apk add --no-cache ${pkgs.join(' ')} && ${lang.lsp!.install!}'
         : lang.lsp!.install!;
-    await _runInTerminal(cmd, 'Installer ${lang.lsp!.command}');
+    await _runInTerminal(cmd, tr('Install ${lang.lsp!.command}', 'Installer ${lang.lsp!.command}'));
     final session = sessions.last;
     void onDone() {
       if (session.state != SessionState.exited) return;
@@ -2094,7 +2095,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           d.detachLsp();
           unawaited(_attachLsp(d));
         }
-        _snack('${lang.lsp!.command} installé — intelligence de code active');
+        _snack(tr('${lang.lsp!.command} installed — code intelligence on', '${lang.lsp!.command} installé — intelligence de code active'));
       }
     }
 
@@ -2229,20 +2230,20 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               Text(project.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text(
-                project.isRemote ? 'Projet distant · ${project.remotePath}' : 'Projet local',
+                project.isRemote ? tr('Remote project · ${project.remotePath}', 'Projet distant · ${project.remotePath}') : tr('Local project', 'Projet local'),
                 style: const TextStyle(color: Ide.textFaint, fontSize: 13),
               ),
               const SizedBox(height: 22),
-              const Text('DÉMARRER', style: Ide.label),
+              Text(tr('START', 'DÉMARRER'), style: Ide.label),
               const SizedBox(height: 6),
-              action(Icons.search_rounded, 'Ouvrir un fichier…', 'Ctrl+P', () => _palette()),
-              action(Icons.note_add_outlined, 'Nouveau fichier', '', () => _newFile(folder: false)),
+              action(Icons.search_rounded, tr('Open file…', 'Ouvrir un fichier…'), 'Ctrl+P', () => _palette()),
+              action(Icons.note_add_outlined, tr('New file', 'Nouveau fichier'), '', () => _newFile(folder: false)),
               action(Icons.folder_copy_outlined, 'Explorateur', '', () => _showSide(SideView.explorer)),
-              action(Icons.play_circle_outline_rounded, 'Exécuter / déployer', 'F5', _runPicker),
+              action(Icons.play_circle_outline_rounded, tr('Run / deploy', 'Exécuter / déployer'), 'F5', _runPicker),
               action(Icons.terminal_rounded, 'Terminal', 'Ctrl+J', () => _togglePanel(BottomView.terminal)),
               action(
                 Icons.keyboard_command_key_rounded,
-                'Toutes les commandes',
+                tr('All commands', 'Toutes les commandes'),
                 'Ctrl+Maj+P',
                 () => _palette(initial: '>'),
               ),
@@ -2254,7 +2255,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   }
 
   Widget _overflowMenu() => PopupMenuButton<String>(
-    tooltip: 'Plus',
+    tooltip: tr('More', 'Plus'),
     icon: const Icon(Icons.more_vert_rounded, size: 21),
     onSelected: (v) => _commands.firstWhere((c) => c.id == v).run(),
     itemBuilder: (_) => [
@@ -2304,8 +2305,8 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               children: [
                 const Icon(Icons.cloud_off_rounded, size: 44, color: Ide.error),
                 const SizedBox(height: 14),
-                const Text(
-                  'Impossible d\'ouvrir le projet',
+                Text(
+                  tr('Could not open the project', 'Impossible d\'ouvrir le projet'),
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
@@ -2321,7 +2322,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                     _openFs();
                   },
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Réessayer'),
+                  label: Text(tr('Retry', 'Réessayer')),
                 ),
               ],
             ),

@@ -5,9 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobcode/ui/editor_widgets.dart';
 import 'package:mobcode/ui/widgets/safe_listenable_builder.dart';
 import 'package:re_editor/re_editor.dart';
+import 'package:mobcode/l10n.dart';
 
 /// Regression: selecting PART of the code with the finger, then copy / cut.
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   testWidgets('long-press + drag selects a part; Copier copies exactly it; Couper removes only it', (tester) async {
     String? clipboard;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {

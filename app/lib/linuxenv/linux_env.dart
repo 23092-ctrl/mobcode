@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import '../l10n.dart';
 
 enum LinuxEnvState { unsupported, notInstalled, installing, ready, failed }
 
@@ -58,7 +59,7 @@ class LinuxEnv extends ChangeNotifier {
     _projectsRoot = projectsRoot;
     if (!Platform.isAndroid) {
       state = LinuxEnvState.unsupported;
-      error = 'Disponible sur Android uniquement';
+      error = tr('Available on Android only', 'Disponible sur Android uniquement');
       return;
     }
     try {
@@ -67,12 +68,12 @@ class LinuxEnv extends ChangeNotifier {
       final abi = env['abi'] as String;
       if (abi != 'arm64-v8a') {
         state = LinuxEnvState.unsupported;
-        error = 'Architecture $abi non prise en charge (arm64 requis)';
+        error = tr('Architecture $abi not supported (arm64 required)', 'Architecture $abi non prise en charge (arm64 requis)');
         return;
       }
       if (!File(p.join(_nativeLibDir, 'libproot.so')).existsSync()) {
         state = LinuxEnvState.unsupported;
-        error = 'Runtime proot absent de cette version de l\'app';
+        error = tr('proot runtime missing from this app build', 'Runtime proot absent de cette version de l\'app');
         return;
       }
       _base = p.join((await getApplicationSupportDirectory()).path, 'linux');
@@ -100,13 +101,13 @@ class LinuxEnv extends ChangeNotifier {
     final archive = File(p.join(_base, 'rootfs.tar.gz'));
     try {
       await Directory(_tmp).create(recursive: true);
-      _set(LinuxEnvState.installing, stepText: 'Téléchargement d\'Alpine Linux $alpineVersion…', prog: 0);
+      _set(LinuxEnvState.installing, stepText: tr('Downloading Alpine Linux $alpineVersion…', 'Téléchargement d\'Alpine Linux $alpineVersion…'), prog: 0);
       await _download(Uri.parse(_rootfsUrl), archive);
 
-      _set(LinuxEnvState.installing, stepText: 'Vérification de l\'intégrité…');
+      _set(LinuxEnvState.installing, stepText: tr('Checking integrity…', 'Vérification de l\'intégrité…'));
       final digest = await sha256.bind(archive.openRead()).first;
       if (digest.toString() != _rootfsSha256) {
-        throw StateError('Archive corrompue ou altérée (SHA-256 inattendu) — réessayez');
+        throw StateError(tr('Archive corrupt or tampered with (unexpected SHA-256) — try again', 'Archive corrompue ou altérée (SHA-256 inattendu) — réessayez'));
       }
 
       _set(LinuxEnvState.installing, stepText: 'Extraction…');
@@ -114,18 +115,18 @@ class LinuxEnv extends ChangeNotifier {
       if (await dir.exists()) await dir.delete(recursive: true);
       await dir.create(recursive: true);
       final tar = await Process.run('/system/bin/tar', ['-xzf', archive.path, '-C', rootfs]);
-      if (tar.exitCode != 0) throw StateError('Extraction échouée : ${tar.stderr}');
+      if (tar.exitCode != 0) throw StateError(tr('Extraction failed: ${tar.stderr}', 'Extraction échouée : ${tar.stderr}'));
 
       _set(LinuxEnvState.installing, stepText: 'Configuration…');
       await _configure();
 
-      _set(LinuxEnvState.installing, stepText: 'Vérification de l\'environnement…');
+      _set(LinuxEnvState.installing, stepText: tr('Checking the environment…', 'Vérification de l\'environnement…'));
       final probe = await run('cat /etc/alpine-release && apk --version');
       if (probe.exitCode != 0) {
-        throw StateError('Le lancement de Linux a échoué : ${probe.stderr}${probe.stdout}'.trim());
+        throw StateError(tr('Linux failed to start: ${probe.stderr}${probe.stdout}', 'Le lancement de Linux a échoué : ${probe.stderr}${probe.stdout}').trim());
       }
       await File(_marker).writeAsString(alpineVersion);
-      _set(LinuxEnvState.ready, stepText: 'Alpine ${(probe.stdout as String).split('\n').first.trim()} prêt');
+      _set(LinuxEnvState.ready, stepText: tr('Alpine ${(probe.stdout as String).split('\n').first.trim()} ready', 'Alpine ${(probe.stdout as String).split('\n').first.trim()} prêt'));
     } catch (e) {
       _set(LinuxEnvState.failed, err: '$e');
     } finally {
@@ -152,7 +153,7 @@ class LinuxEnv extends ChangeNotifier {
       }
       await sink.close();
     } on SocketException catch (e) {
-      throw StateError('Pas de connexion Internet (${e.message})');
+      throw StateError(tr('No Internet connection (${e.message})', 'Pas de connexion Internet (${e.message})'));
     } finally {
       client.close();
     }

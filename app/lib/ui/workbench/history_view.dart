@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../workspace/local_history.dart';
 import '../theme/ide_theme.dart';
+import '../../l10n.dart';
 
 String relativeTime(DateTime t, {DateTime? now}) {
   final d = (now ?? DateTime.now()).difference(t);
-  if (d.inSeconds < 60) return 'à l\'instant';
+  if (d.inSeconds < 60) return tr('just now', 'à l\'instant');
   if (d.inMinutes < 60) return 'il y a ${d.inMinutes} min';
   if (d.inHours < 24) return 'il y a ${d.inHours} h';
   if (d.inDays < 7) return 'il y a ${d.inDays} j';
@@ -50,11 +51,11 @@ class _LocalHistoryScreenState extends State<LocalHistoryScreen> {
       body: v == null
           ? const Center(child: CircularProgressIndicator(strokeWidth: 2))
           : v.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Aucune version enregistrée.\nMobCode garde une version à chaque enregistrement.',
+                  tr('No saved versions.\nMobCode keeps a version every time you save.', 'Aucune version enregistrée.\nMobCode garde une version à chaque enregistrement.'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Ide.textMuted),
                 ),
@@ -67,7 +68,7 @@ class _LocalHistoryScreenState extends State<LocalHistoryScreen> {
                 leading: const Icon(Icons.history_rounded, color: Ide.textMuted),
                 title: Text(relativeTime(v[i].time)),
                 subtitle: Text(
-                  i == 0 ? 'Version la plus récente' : '${v.length - i}ᵉ version',
+                  i == 0 ? tr('Most recent version', 'Version la plus récente') : '${v.length - i}ᵉ version',
                   style: const TextStyle(fontSize: 12, color: Ide.textFaint),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
@@ -160,10 +161,10 @@ class _VersionScreen extends StatelessWidget {
           if (context.mounted) Navigator.pop(context, true);
         },
         icon: const Icon(Icons.restore_rounded),
-        label: const Text('Restaurer cette version'),
+        label: Text(tr('Restore this version', 'Restaurer cette version')),
       ),
       body: added + removed == 0
-          ? const Center(child: Text('Identique au fichier actuel', style: TextStyle(color: Ide.textMuted)))
+          ? Center(child: Text(tr('Same as the current file', 'Identique au fichier actuel'), style: TextStyle(color: Ide.textMuted)))
           : SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: ConstrainedBox(

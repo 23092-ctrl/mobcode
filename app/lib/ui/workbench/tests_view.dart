@@ -4,6 +4,7 @@ import '../../run/test_results.dart';
 import '../../run/test_runners.dart';
 import '../../workspace/project_fs.dart';
 import '../theme/ide_theme.dart';
+import '../../l10n.dart';
 
 /// Testing panel: runs the project's tests, lists every case with its
 /// status, jumps to failures, re-runs one test or only the failed ones.
@@ -55,10 +56,10 @@ class _TestsViewState extends State<TestsView> {
       if (!mounted) return;
       setState(() {
         results = parsed;
-        note = parsed.isEmpty ? 'Aucun test trouvé dans le rapport' : null;
+        note = parsed.isEmpty ? tr('No tests found in the report', 'Aucun test trouvé dans le rapport') : null;
       });
     } catch (_) {
-      if (!quiet && mounted) setState(() => note = 'Pas de rapport : la commande a échoué avant les tests (voir le terminal)');
+      if (!quiet && mounted) setState(() => note = tr('No report: the command failed before the tests (see the terminal)', 'Pas de rapport : la commande a échoué avant les tests (voir le terminal)'));
     }
   }
 
@@ -108,7 +109,7 @@ class _TestsViewState extends State<TestsView> {
                     widget.onOpen(t);
                   },
                   icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                  label: const Text('Aller au test'),
+                  label: Text(tr('Go to test', 'Aller au test')),
                 ),
                 const SizedBox(width: 8),
                 OutlinedButton.icon(
@@ -142,11 +143,11 @@ class _TestsViewState extends State<TestsView> {
     final rs = runners;
     if (rs == null) return const Center(child: CircularProgressIndicator(strokeWidth: 2));
     if (rs.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'Aucun framework de test détecté.\npytest, Vitest, Jest, go test, cargo test, PHPUnit, Maven, Gradle.',
+            tr('No test framework detected.\npytest, Vitest, Jest, go test, cargo test, PHPUnit, Maven, Gradle.', 'Aucun framework de test détecté.\npytest, Vitest, Jest, go test, cargo test, PHPUnit, Maven, Gradle.'),
             textAlign: TextAlign.center,
             style: TextStyle(color: Ide.textMuted, fontSize: 13),
           ),
@@ -207,7 +208,7 @@ class _TestsViewState extends State<TestsView> {
                   icon: running
                       ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.play_arrow_rounded),
-                  label: Text(running ? 'En cours…' : 'Lancer les tests'),
+                  label: Text(running ? tr('Running…', 'En cours…') : tr('Run tests', 'Lancer les tests')),
                 ),
               ),
               if (failed.isNotEmpty && !running) ...[
@@ -220,7 +221,7 @@ class _TestsViewState extends State<TestsView> {
                     }
                   },
                   icon: const Icon(Icons.replay_rounded, size: 18),
-                  label: Text('Échecs (${failed.length})'),
+                  label: Text(tr('Failures (${failed.length})', 'Échecs (${failed.length})')),
                 ),
               ],
             ],

@@ -6,6 +6,7 @@ import '../../core/native_core.dart' show fuzzyScore;
 import '../../lsp/lsp_client.dart';
 import '../theme/ide_theme.dart';
 import '../widgets/file_icon.dart';
+import '../../l10n.dart';
 
 IconData symbolIcon(int kind) => switch (kind) {
   5 || 23 => Icons.category_outlined, // class, struct
@@ -140,9 +141,9 @@ class _SymbolPickerState extends State<_SymbolPicker> {
               child: Text(_error!, style: const TextStyle(color: Ide.error)),
             ),
           if (!_loading && _error == null && _shown.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(20),
-              child: Text('Aucun symbole', style: TextStyle(color: Ide.textFaint)),
+              child: Text(tr('No symbols', 'Aucun symbole'), style: TextStyle(color: Ide.textFaint)),
             ),
           Flexible(
             child: ListView.builder(
@@ -218,12 +219,12 @@ Future<RefHit?> showReferences(BuildContext context, String symbol, List<RefHit>
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: '${hits.length} référence${hits.length > 1 ? 's' : ''} à '),
+                  TextSpan(text: tr('${hits.length} reference${hits.length > 1 ? 's' : ''} to ', '${hits.length} référence${hits.length > 1 ? 's' : ''} à ')),
                   TextSpan(
                     text: symbol,
                     style: Ide.code(size: 15, weight: FontWeight.w700),
                   ),
-                  TextSpan(text: ' dans ${byFile.length} fichier${byFile.length > 1 ? 's' : ''}'),
+                  TextSpan(text: tr(' in ${byFile.length} file${byFile.length > 1 ? 's' : ''}', ' dans ${byFile.length} fichier${byFile.length > 1 ? 's' : ''}')),
                 ],
               ),
               style: const TextStyle(fontSize: 15),

@@ -12,6 +12,7 @@ import '../workspace/project_fs.dart';
 import '../workspace/projects.dart';
 import 'jsonrpc.dart';
 import 'lsp_client.dart';
+import '../l10n.dart';
 
 /// LSP `languageId` for a file: plugin ids mostly match, a few differ, and
 /// JSX/TSX have their own ids.
@@ -87,7 +88,7 @@ class LspManager {
   }
 
   Future<LspClient?> _start(PluginManifest lang, LspSpec spec, String samplePath) async {
-    _setStatus(lang.id, LspState.starting, '${spec.command} démarre…');
+    _setStatus(lang.id, LspState.starting, tr('${spec.command} starting…', '${spec.command} démarre…'));
     final rootUri = fileUri(fs, fs.root);
     try {
       final (peer, stderr, kill, exited) = fs is SftpFs
@@ -104,7 +105,7 @@ class LspManager {
       unawaited(
         exited.then((code) {
           if (client.state.value == LspState.starting || client.state.value == LspState.ready) {
-            final hint = code == 127 ? _notInstalled(spec) : 'le serveur s\'est arrêté (code $code)';
+            final hint = code == 127 ? _notInstalled(spec) : tr('the server stopped (code $code)', 'le serveur s\'est arrêté (code $code)');
             client.error = hint;
             client.state.value = LspState.failed;
             _setStatus(lang.id, LspState.failed, hint, notInstalled: code == 127);
@@ -132,7 +133,7 @@ class LspManager {
           _live.remove(lang.id);
           _clients.remove(lang.id);
           if (client.state.value == LspState.failed) {
-            _setStatus(lang.id, LspState.failed, client.error ?? 'arrêté');
+            _setStatus(lang.id, LspState.failed, client.error ?? tr('stopped', 'arrêté'));
           }
         }
       });
@@ -160,8 +161,8 @@ class LspManager {
   }
 
   String _notInstalled(LspSpec spec) =>
-      '${spec.command} introuvable${fs.isRemote ? ' sur l\'hôte' : ''}'
-      '${spec.install == null ? '' : ' — installez-le : ${spec.install}'}';
+      tr('${spec.command} not found${fs.isRemote ? ' on the host' : ''}${spec.install == null ? '' : ' — install it: ${spec.install}'}', '${spec.command} introuvable${fs.isRemote ? ' sur l\'hôte' : ''}'
+      '${spec.install == null ? '' : ' — installez-le : ${spec.install}'}');
 
   Future<(JsonRpcPeer, Stream<List<int>>, void Function(), Future<int>)> _startLocal(LspSpec spec) async {
     final linux = LinuxEnv.instance;

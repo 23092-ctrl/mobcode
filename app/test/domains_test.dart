@@ -14,10 +14,13 @@ import 'package:mobcode/ui/workbench/doc_preview.dart';
 import 'package:mobcode/workspace/project_fs.dart';
 import 'package:mobcode/workspace/projects.dart';
 import 'package:path/path.dart' as p;
+import 'package:mobcode/l10n.dart';
 
 /// New domains: AI agents, reverse engineering, embedded, docs; on-demand
 /// activation of tools and deploy targets; binary / image / doc viewers.
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   final reg = PluginRegistry()..addAllFromJson(jsonDecode(File('assets/plugins_bundle.json').readAsStringSync()) as List);
   AppServices.forTesting(reg, Directory.systemTemp);
 

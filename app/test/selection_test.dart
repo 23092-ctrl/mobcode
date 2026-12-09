@@ -4,9 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobcode/ui/editor_widgets.dart';
 import 'package:mobcode/ui/widgets/safe_listenable_builder.dart';
 import 'package:re_editor/re_editor.dart';
+import 'package:mobcode/l10n.dart';
 
 /// Regression: "select all, then impossible to copy or cut".
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   testWidgets('select all → Copier puts the whole text in the clipboard, Couper empties', (tester) async {
     String? clipboard;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {

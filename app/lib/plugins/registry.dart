@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import 'plugin.dart';
+import '../l10n.dart';
 
 /// Plugin registry. Same semantics as `core/src/plugin.rs` and
 /// `core/src/task.rs` so behaviour is identical with or without the native core.
@@ -134,9 +135,9 @@ bool _isShellVariable(String name) =>
 /// [ArgumentError] on unknown variables or a missing file for file tasks.
 ResolvedTask resolveTask(String pluginId, TaskSpec t, String workspace, String? file) {
   if (t.scope == 'file' && file == null) {
-    throw ArgumentError('La tâche « ${t.label} » nécessite un fichier ouvert');
+    throw ArgumentError(tr('Task “${t.label}” needs an open file', 'La tâche « ${t.label} » nécessite un fichier ouvert'));
   }
-  String needFile(String name) => file ?? (throw ArgumentError('\${$name} utilisé sans fichier ouvert'));
+  String needFile(String name) => file ?? (throw ArgumentError(tr('\${$name} used with no open file', '\${$name} utilisé sans fichier ouvert')));
   String lookup(String name) => switch (name) {
     'workspace' => workspace,
     'file' => needFile(name),

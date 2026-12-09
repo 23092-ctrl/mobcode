@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_services.dart';
+import 'l10n.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme/ide_theme.dart';
 
@@ -15,6 +16,7 @@ Future<void> main() async {
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
+  await loadLanguage();
   await AppServices.init();
   runApp(const MobCodeApp());
 }

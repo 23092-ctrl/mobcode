@@ -7,6 +7,7 @@ import '../workspace/project_fs.dart';
 import '../workspace/projects.dart';
 import 'runner.dart';
 import 'terminal_session.dart';
+import '../l10n.dart';
 
 class TaskGroup {
   final PluginManifest plugin;
@@ -139,11 +140,11 @@ class TaskLauncher {
       case RunTarget.local:
         return canLocal
             ? (remote: false, error: null)
-            : (remote: false, error: 'Tâche locale impossible : projet uniquement distant');
+            : (remote: false, error: tr('Local task impossible: remote-only project', 'Tâche locale impossible : projet uniquement distant'));
       case RunTarget.remote:
         return canRemote
             ? (remote: true, error: null)
-            : (remote: true, error: 'Tâche lourde : associez un hôte SSH au projet (menu ⋮ → Hôte distant)');
+            : (remote: true, error: tr('Heavy task: link an SSH host to the project (⋮ menu → Remote host)', 'Tâche lourde : associez un hôte SSH au projet (menu ⋮ → Hôte distant)'));
       case RunTarget.auto:
         return (remote: !canLocal, error: null);
     }
@@ -180,7 +181,7 @@ class TaskLauncher {
     try {
       if (remote) {
         final profile = await AppServices.instance.ssh.get(project.sshProfileId!);
-        if (profile == null) throw StateError('Profil SSH introuvable');
+        if (profile == null) throw StateError(tr('SSH profile not found', 'Profil SSH introuvable'));
         final exports = env.entries.map((e) => 'export ${e.key}=${shellQuote(e.value)};').join(' ');
         final proc = await RemoteProcess.start(
           store: AppServices.instance.ssh,
@@ -206,7 +207,7 @@ class TaskLauncher {
     try {
       if (useRemote) {
         final profile = await AppServices.instance.ssh.get(project.sshProfileId!);
-        if (profile == null) throw StateError('Profil SSH introuvable');
+        if (profile == null) throw StateError(tr('SSH profile not found', 'Profil SSH introuvable'));
         session.attach(
           await RemoteProcess.start(store: AppServices.instance.ssh, profile: profile, remotePath: project.remotePath!),
         );

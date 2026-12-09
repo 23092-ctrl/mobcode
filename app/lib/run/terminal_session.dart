@@ -8,6 +8,7 @@ import 'apk_install.dart';
 import 'preview.dart';
 import 'problem_matcher.dart';
 import 'runner.dart';
+import '../l10n.dart';
 
 enum SessionState { starting, running, exited, failed }
 
@@ -91,7 +92,7 @@ class TerminalSession extends ChangeNotifier {
       exitCode = code;
       state = SessionState.exited;
       final color = code == 0 ? '32' : '31';
-      terminal.write('\r\n\x1b[${color}m[terminé — code $code]\x1b[0m\r\n');
+      terminal.write(tr('\r\n\x1b[${color}m[finished — code $code]\x1b[0m\r\n', '\r\n\x1b[${color}m[terminé — code $code]\x1b[0m\r\n'));
       notifyListeners();
     });
     notifyListeners();

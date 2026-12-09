@@ -4,6 +4,7 @@ import '../app_services.dart';
 import '../run/ssh_profiles.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/ide_widgets.dart';
+import '../l10n.dart';
 
 class SshProfilesScreen extends StatefulWidget {
   const SshProfilesScreen({super.key});
@@ -35,19 +36,19 @@ class _SshProfilesScreenState extends State<SshProfilesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Hôtes SSH')),
+      appBar: AppBar(title: Text(tr('SSH hosts', 'Hôtes SSH'))),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _edit,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Ajouter un hôte'),
+        label: Text(tr('Add a host', 'Ajouter un hôte')),
       ),
       body: profiles.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.dns_outlined,
-              title: 'Aucun hôte SSH',
+              title: tr('No SSH hosts', 'Aucun hôte SSH'),
               message:
-                  'Ajoutez un serveur, un VPS ou votre PC pour éditer des dépôts distants, '
-                  'compiler les gros projets et déployer, sans rien copier sur le téléphone.',
+                  tr('Add a server, a VPS or your PC to edit remote repositories, build big projects and deploy, without copying anything to the phone.', 'Ajoutez un serveur, un VPS ou votre PC pour éditer des dépôts distants, '
+                  'compiler les gros projets et déployer, sans rien copier sur le téléphone.'),
             )
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
@@ -79,7 +80,7 @@ class _SshProfilesScreenState extends State<SshProfilesScreen> {
                           ),
                         ),
                         Pill(
-                          p.useKey ? 'Clé' : 'Mot de passe',
+                          p.useKey ? tr('Key', 'Clé') : tr('Password', 'Mot de passe'),
                           icon: p.useKey ? Icons.key_rounded : Icons.password_rounded,
                         ),
                         const SizedBox(width: 4),
@@ -116,7 +117,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
     final port = int.tryParse(_port.text.trim());
     if (_host.text.trim().isEmpty || _user.text.trim().isEmpty || port == null || port < 1 || port > 65535) {
       setState(() {
-        status = 'Hôte, utilisateur et port (1-65535) sont requis';
+        status = tr('Host, user and port (1-65535) are required', 'Hôte, utilisateur et port (1-65535) sont requis');
         statusOk = false;
       });
       return null;
@@ -136,7 +137,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
     if (p == null) return;
     if (e == null && _secret.text.isEmpty) {
       setState(() {
-        status = useKey ? 'Collez la clé privée (PEM / OpenSSH)' : 'Mot de passe requis';
+        status = useKey ? tr('Paste the private key (PEM / OpenSSH)', 'Collez la clé privée (PEM / OpenSSH)') : tr('Password required', 'Mot de passe requis');
         statusOk = false;
       });
       return;
@@ -152,7 +153,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
         final out = String.fromCharCodes(await client.run('uname -srm && whoami'));
         client.close();
         setState(() {
-          status = 'Connecté : ${out.trim()}';
+          status = tr('Connected: ${out.trim()}', 'Connecté : ${out.trim()}');
           statusOk = true;
         });
       } catch (err) {
@@ -171,16 +172,16 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Supprimer « ${e!.name} » ?'),
-        content: const Text(
-          'Le profil et son secret sont effacés du téléphone. Les projets liés devront être reconfigurés.',
+        title: Text(tr('Delete “${e!.name}”?', 'Supprimer « ${e!.name} » ?')),
+        content: Text(
+          tr('The profile and its secret are erased from the phone. Linked projects will need to be set up again.', 'Le profil et son secret sont effacés du téléphone. Les projets liés devront être reconfigurés.'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Ide.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Supprimer'),
+            child: Text(tr('Delete', 'Supprimer')),
           ),
         ],
       ),
@@ -195,10 +196,10 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
     const gap = SizedBox(height: 12);
     return Scaffold(
       appBar: AppBar(
-        title: Text(e == null ? 'Nouvel hôte' : e!.name),
+        title: Text(e == null ? tr('New host', 'Nouvel hôte') : e!.name),
         actions: [
           if (e != null)
-            IconButton(tooltip: 'Supprimer', onPressed: _delete, icon: const Icon(Icons.delete_outline_rounded)),
+            IconButton(tooltip: tr('Delete', 'Supprimer'), onPressed: _delete, icon: const Icon(Icons.delete_outline_rounded)),
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -223,7 +224,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
                   onPressed: busy ? null : () => _save(),
                   icon: const Icon(Icons.check_rounded),
-                  label: const Text('Enregistrer'),
+                  label: Text(tr('Save', 'Enregistrer')),
                 ),
               ),
             ],
@@ -233,10 +234,10 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
-          const IdeSection('Connexion', padding: EdgeInsets.fromLTRB(0, 16, 0, 10)),
+          IdeSection(tr('Connection', 'Connexion'), padding: EdgeInsets.fromLTRB(0, 16, 0, 10)),
           TextField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'Nom', hintText: 'VPS production, PC du bureau…'),
+            decoration: InputDecoration(labelText: tr('Name', 'Nom'), hintText: tr('Production VPS, office PC…', 'VPS production, PC du bureau…')),
           ),
           gap,
           Row(
@@ -247,7 +248,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
                   controller: _host,
                   keyboardType: TextInputType.url,
                   autocorrect: false,
-                  decoration: const InputDecoration(labelText: 'Hôte', hintText: 'exemple.com ou 192.168.1.10'),
+                  decoration: InputDecoration(labelText: tr('Host', 'Hôte'), hintText: tr('example.com or 192.168.1.10', 'exemple.com ou 192.168.1.10')),
                 ),
               ),
               const SizedBox(width: 10),
@@ -264,13 +265,13 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
           TextField(
             controller: _user,
             autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Utilisateur'),
+            decoration: InputDecoration(labelText: tr('User', 'Utilisateur')),
           ),
           const IdeSection('Authentification', padding: EdgeInsets.fromLTRB(0, 24, 0, 10)),
           SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('Mot de passe'), icon: Icon(Icons.password_rounded)),
-              ButtonSegment(value: true, label: Text('Clé privée'), icon: Icon(Icons.key_rounded)),
+            segments: [
+              ButtonSegment(value: false, label: Text(tr('Password', 'Mot de passe')), icon: Icon(Icons.password_rounded)),
+              ButtonSegment(value: true, label: Text(tr('Private key', 'Clé privée')), icon: Icon(Icons.key_rounded)),
             ],
             selected: {useKey},
             onSelectionChanged: (s) => setState(() => useKey = s.first),
@@ -283,10 +284,10 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
             autocorrect: false,
             style: useKey ? Ide.code(size: 11.5) : null,
             decoration: InputDecoration(
-              labelText: useKey ? 'Clé privée (-----BEGIN …)' : 'Mot de passe',
+              labelText: useKey ? tr('Private key (-----BEGIN …)', 'Clé privée (-----BEGIN …)') : tr('Password', 'Mot de passe'),
               helperText: e == null
-                  ? 'Chiffré dans le Keystore Android, jamais affiché ni exporté'
-                  : 'Laisser vide pour conserver le secret actuel',
+                  ? tr('Encrypted in the Android Keystore, never shown or exported', 'Chiffré dans le Keystore Android, jamais affiché ni exporté')
+                  : tr('Leave empty to keep the current secret', 'Laisser vide pour conserver le secret actuel'),
             ),
           ),
           if (e != null)
@@ -296,12 +297,12 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
                 onPressed: () async {
                   await AppServices.instance.ssh.forgetHostKey(e!.id);
                   setState(() {
-                    status = 'Clé d\'hôte oubliée : elle sera mémorisée à la prochaine connexion';
+                    status = tr('Host key forgotten: it will be remembered on the next connection', 'Clé d\'hôte oubliée : elle sera mémorisée à la prochaine connexion');
                     statusOk = null;
                   });
                 },
                 icon: const Icon(Icons.fingerprint_rounded, size: 18),
-                label: const Text('Oublier la clé d\'hôte mémorisée'),
+                label: Text(tr('Forget the remembered host key', 'Oublier la clé d\'hôte mémorisée')),
               ),
             ),
           if (busy) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator(minHeight: 2)),

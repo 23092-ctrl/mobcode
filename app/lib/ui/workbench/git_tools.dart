@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../workspace/project_fs.dart';
 import '../theme/ide_theme.dart';
 import 'diff_view.dart';
+import '../../l10n.dart';
 
 String gitQuote(String s) => "'${s.replaceAll("'", r"'\''")}'";
 
@@ -75,7 +76,7 @@ class _GitHistoryScreenState extends State<GitHistoryScreen> {
                   : Text(error!, style: const TextStyle(color: Ide.textMuted)),
             )
           : c.isEmpty
-          ? const Center(child: Text('Aucun commit', style: TextStyle(color: Ide.textMuted)))
+          ? Center(child: Text(tr('No commits', 'Aucun commit'), style: TextStyle(color: Ide.textMuted)))
           : ListView.separated(
               itemCount: c.length,
               separatorBuilder: (_, _) => const Divider(height: 1, color: Ide.divider),
@@ -138,25 +139,25 @@ Future<void> showBranchSheet(BuildContext context, ProjectFs fs, {required VoidC
           children: [
             ListTile(
               leading: const Icon(Icons.add_rounded, color: Ide.accent),
-              title: const Text('Nouvelle branche…'),
+              title: Text(tr('New branch…', 'Nouvelle branche…')),
               onTap: () async {
                 Navigator.pop(ctx);
                 final c = TextEditingController();
                 final name = await showDialog<String>(
                   context: context,
                   builder: (d) => AlertDialog(
-                    title: const Text('Nouvelle branche'),
+                    title: Text(tr('New branch', 'Nouvelle branche')),
                     content: TextField(
                       controller: c,
                       autofocus: true,
                       decoration: const InputDecoration(hintText: 'feature/ma-fonctionnalite'),
                       onSubmitted: (v) => Navigator.pop(d, v),
                     ),
-                    actions: [FilledButton(onPressed: () => Navigator.pop(d, c.text), child: const Text('Créer'))],
+                    actions: [FilledButton(onPressed: () => Navigator.pop(d, c.text), child: Text(tr('Create', 'Créer')))],
                   ),
                 );
                 final n = name?.trim() ?? '';
-                if (n.isNotEmpty) await run('git switch -c ${gitQuote(n)}', 'Branche « $n » créée');
+                if (n.isNotEmpty) await run('git switch -c ${gitQuote(n)}', tr('Branch “$n” created', 'Branche « $n » créée'));
               },
             ),
             const Divider(height: 1),
@@ -174,19 +175,19 @@ Future<void> showBranchSheet(BuildContext context, ProjectFs fs, {required VoidC
                     : PopupMenuButton<String>(
                         onSelected: (v) async {
                           Navigator.pop(ctx);
-                          if (v == 'merge') await run('git merge --no-edit ${gitQuote(name)}', '« $name » fusionnée');
-                          if (v == 'delete') await run('git branch -d ${gitQuote(name)}', '« $name » supprimée');
+                          if (v == 'merge') await run('git merge --no-edit ${gitQuote(name)}', tr('“$name” merged', '« $name » fusionnée'));
+                          if (v == 'delete') await run('git branch -d ${gitQuote(name)}', tr('“$name” deleted', '« $name » supprimée'));
                         },
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(value: 'merge', child: Text('Fusionner dans la branche courante')),
-                          PopupMenuItem(value: 'delete', child: Text('Supprimer (si fusionnée)')),
+                        itemBuilder: (_) => [
+                          PopupMenuItem(value: 'merge', child: Text(tr('Merge into current branch', 'Fusionner dans la branche courante'))),
+                          PopupMenuItem(value: 'delete', child: Text(tr('Delete (if merged)', 'Supprimer (si fusionnée)'))),
                         ],
                       ),
                 onTap: current
                     ? null
                     : () async {
                         Navigator.pop(ctx);
-                        await run('git switch ${gitQuote(name)}', 'Sur « $name »');
+                        await run('git switch ${gitQuote(name)}', tr('On “$name”', 'Sur « $name »'));
                       },
               ),
           ],

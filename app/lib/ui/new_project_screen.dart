@@ -7,6 +7,7 @@ import '../workspace/projects.dart';
 import '../workspace/templates.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/file_icon.dart';
+import '../l10n.dart';
 
 /// New project from a template, on the phone or directly on an SSH host
 /// (where the toolchains live). Pops `(project, fileToOpen)`.
@@ -17,7 +18,7 @@ class NewProjectScreen extends StatefulWidget {
 }
 
 class _NewProjectScreenState extends State<NewProjectScreen> {
-  final _name = TextEditingController(text: 'mon-projet');
+  final _name = TextEditingController(text: tr('my-project', 'mon-projet'));
   ProjectTemplate template = projectTemplates[1];
   List<SshProfile> profiles = const [];
   SshProfile? host; // null = phone
@@ -67,7 +68,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Nouveau projet')),
+      appBar: AppBar(title: Text(tr('New project', 'Nouveau projet'))),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -81,7 +82,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
                 : const Icon(Icons.check_rounded),
-            label: Text(busy ? 'Création…' : 'Créer « ${template.name} »'),
+            label: Text(busy ? tr('Creating…', 'Création…') : tr('Create “${template.name}”', 'Créer « ${template.name} »')),
           ),
         ),
       ),
@@ -93,7 +94,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
             autocorrect: false,
             style: const TextStyle(fontSize: 16),
             onChanged: (_) => setState(() => error = null),
-            decoration: InputDecoration(labelText: 'Nom du projet', errorText: error),
+            decoration: InputDecoration(labelText: tr('Project name', 'Nom du projet'), errorText: error),
           ),
           const SizedBox(height: 20),
           const Text('EMPLACEMENT', style: Ide.label),
@@ -104,7 +105,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
             children: [
               ChoiceChip(
                 avatar: const Icon(Icons.phone_android_rounded, size: 16),
-                label: const Text('Téléphone'),
+                label: Text(tr('Phone', 'Téléphone')),
                 selected: host == null,
                 onSelected: (_) => setState(() => host = null),
               ),
@@ -120,12 +121,12 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
           const SizedBox(height: 6),
           Text(
             host == null
-                ? 'Fichiers sur le téléphone. Les builds lourds peuvent s\'exécuter sur un hôte associé plus tard.'
-                : 'Créé dans ~/${_name.text.trim()} sur ${host!.label}. Compilateurs et serveurs de langage de l\'hôte utilisés.',
+                ? tr('Files live on the phone. Heavy builds can run on a linked host later.', 'Fichiers sur le téléphone. Les builds lourds peuvent s\'exécuter sur un hôte associé plus tard.')
+                : tr('Created in ~/${_name.text.trim()} on ${host!.label}. Uses the host\'s compilers and language servers.', 'Créé dans ~/${_name.text.trim()} sur ${host!.label}. Compilateurs et serveurs de langage de l\'hôte utilisés.'),
             style: const TextStyle(fontSize: 12, color: Ide.textFaint),
           ),
           const SizedBox(height: 22),
-          const Text('MODÈLE', style: Ide.label),
+          Text(tr('TEMPLATE', 'MODÈLE'), style: Ide.label),
           const SizedBox(height: 8),
           LayoutBuilder(
             builder: (context, box) {

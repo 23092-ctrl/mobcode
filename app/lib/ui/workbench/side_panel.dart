@@ -16,16 +16,17 @@ import '../widgets/file_icon.dart';
 import 'diff_view.dart';
 import 'git_tools.dart';
 import '../../workspace/replace.dart';
+import '../../l10n.dart';
 
 enum SideView { explorer, search, git, run, debug, tests, extensions }
 
 extension on SideView {
   (IconData, String) get meta => switch (this) {
     SideView.explorer => (Icons.folder_copy_outlined, 'Explorateur'),
-    SideView.search => (Icons.search_rounded, 'Rechercher'),
-    SideView.git => (Icons.call_split_rounded, 'Contrôle de source'),
-    SideView.run => (Icons.play_circle_outline_rounded, 'Exécuter & déployer'),
-    SideView.debug => (Icons.bug_report_outlined, 'Débogage'),
+    SideView.search => (Icons.search_rounded, tr('Search', 'Rechercher')),
+    SideView.git => (Icons.call_split_rounded, tr('Source control', 'Contrôle de source')),
+    SideView.run => (Icons.play_circle_outline_rounded, tr('Run & deploy', 'Exécuter & déployer')),
+    SideView.debug => (Icons.bug_report_outlined, tr('Debug', 'Débogage')),
     SideView.tests => (Icons.science_outlined, 'Tests'),
     SideView.extensions => (Icons.extension_outlined, 'Extensions'),
   };
@@ -75,7 +76,7 @@ class SidePanel extends StatelessWidget {
                 const Spacer(),
                 _ActivityButton(
                   icon: Icons.settings_outlined,
-                  tooltip: 'Paramètres',
+                  tooltip: tr('Settings', 'Paramètres'),
                   selected: false,
                   onTap: onSettings,
                 ),
@@ -182,17 +183,17 @@ class ExplorerView extends StatelessWidget {
         projectName,
         actions: [
           IconButton(
-            tooltip: 'Nouveau fichier',
+            tooltip: tr('New file', 'Nouveau fichier'),
             onPressed: () => treeKey.currentState?.createIn(fs.root, folder: false),
             icon: const Icon(Icons.note_add_outlined),
           ),
           IconButton(
-            tooltip: 'Nouveau dossier',
+            tooltip: tr('New folder', 'Nouveau dossier'),
             onPressed: () => treeKey.currentState?.createIn(fs.root, folder: true),
             icon: const Icon(Icons.create_new_folder_outlined),
           ),
           IconButton(
-            tooltip: 'Importer des fichiers du téléphone',
+            tooltip: tr('Import files from the phone', 'Importer des fichiers du téléphone'),
             onPressed: () => treeKey.currentState?.importInto(fs.root),
             icon: const Icon(Icons.file_download_outlined),
           ),
@@ -247,14 +248,14 @@ class _SearchViewState extends State<SearchView> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Tout remplacer ?'),
+          title: Text(tr('Replace all?', 'Tout remplacer ?')),
           content: Text(
-            '« ${_q.text} » → « ${_r.text} »\n$count occurrence${count > 1 ? 's' : ''} dans ${files.length} fichiers. '
-            'Les fichiers ouverts restent annulables, les autres sont gardés dans l\'historique local.',
+            tr('“${_q.text}” → “${_r.text}”\n$count occurrence${count > 1 ? 's' : ''} in ${files.length} files. Open files can still be undone; the others are kept in local history.', '« ${_q.text} » → « ${_r.text} »\n$count occurrence${count > 1 ? 's' : ''} dans ${files.length} fichiers. '
+            'Les fichiers ouverts restent annulables, les autres sont gardés dans l\'historique local.'),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Remplacer')),
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel', 'Annuler'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Replace', 'Remplacer'))),
           ],
         ),
       );
@@ -324,11 +325,11 @@ class _SearchViewState extends State<SearchView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ViewHeader(
-          'Rechercher',
+          tr('Search', 'Rechercher'),
           actions: [
             if (widget.onReplace != null)
               IconButton(
-                tooltip: 'Remplacer',
+                tooltip: tr('Replace', 'Remplacer'),
                 onPressed: () => setState(() => showReplace = !showReplace),
                 icon: Icon(Icons.find_replace_rounded, color: showReplace ? Ide.accent : null),
               ),
@@ -342,7 +343,7 @@ class _SearchViewState extends State<SearchView> {
             onSubmitted: (_) => _run(),
             style: const TextStyle(fontSize: 14),
             decoration: InputDecoration(
-              hintText: 'Rechercher',
+              hintText: tr('Search', 'Rechercher'),
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -350,9 +351,9 @@ class _SearchViewState extends State<SearchView> {
                     'Aa',
                     caseSensitive,
                     () => setState(() => caseSensitive = !caseSensitive),
-                    'Respecter la casse',
+                    tr('Match case', 'Respecter la casse'),
                   ),
-                  toggle('.*', regex, () => setState(() => regex = !regex), 'Expression régulière'),
+                  toggle('.*', regex, () => setState(() => regex = !regex), tr('Regular expression', 'Expression régulière')),
                 ],
               ),
             ),
@@ -367,12 +368,12 @@ class _SearchViewState extends State<SearchView> {
                   child: TextField(
                     controller: _r,
                     style: const TextStyle(fontSize: 14),
-                    decoration: InputDecoration(hintText: regex ? 'Remplacer par (\$1 = groupe 1)' : 'Remplacer par'),
+                    decoration: InputDecoration(hintText: regex ? tr('Replace with (\$1 = group 1)', 'Remplacer par (\$1 = groupe 1)') : tr('Replace with', 'Remplacer par')),
                   ),
                 ),
                 const SizedBox(width: 6),
                 IconButton.filledTonal(
-                  tooltip: 'Tout remplacer',
+                  tooltip: tr('Replace all', 'Tout remplacer'),
                   onPressed: results == null || results!.hits.isEmpty
                       ? null
                       : () => _replace({for (final h in results!.hits) h.path}.toList()),
@@ -391,8 +392,8 @@ class _SearchViewState extends State<SearchView> {
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 4, 14, 6),
             child: Text(
-              '${r.hits.length} résultat${r.hits.length > 1 ? 's' : ''} dans ${byFile.length} fichier${byFile.length > 1 ? 's' : ''}'
-              '${r.truncated ? ' — limite atteinte' : ''}',
+              tr('${r.hits.length} result${r.hits.length > 1 ? 's' : ''} in ${byFile.length} file${byFile.length > 1 ? 's' : ''}${r.truncated ? ' — limit reached' : ''}', '${r.hits.length} résultat${r.hits.length > 1 ? 's' : ''} dans ${byFile.length} fichier${byFile.length > 1 ? 's' : ''}'
+              '${r.truncated ? ' — limite atteinte' : ''}'),
               style: const TextStyle(fontSize: 12, color: Ide.textFaint),
             ),
           ),
@@ -425,10 +426,10 @@ class _SearchViewState extends State<SearchView> {
                       if (showReplace)
                         InkWell(
                           onTap: () => _replace([entry.key]),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 6),
                             child: Tooltip(
-                              message: 'Remplacer dans ce fichier',
+                              message: tr('Replace in this file', 'Remplacer dans ce fichier'),
                               child: Icon(Icons.find_replace_rounded, size: 16, color: Ide.accent),
                             ),
                           ),
@@ -589,8 +590,8 @@ class GitViewState extends State<GitView> {
       notRepo = false;
       if (r.code == 127 || r.out.contains('not found') && r.out.contains('git')) {
         unavailable = widget.fs.isRemote
-            ? 'git n\'est pas installé sur l\'hôte.'
-            : 'git n\'est pas disponible sur le téléphone.\nOuvrez le projet via un hôte SSH, ou attendez l\'environnement Linux intégré.';
+            ? tr('git is not installed on the host.', 'git n\'est pas installé sur l\'hôte.')
+            : tr('git is not available on the phone.\nOpen the project through an SSH host, or install the built-in Linux environment.', 'git n\'est pas disponible sur le téléphone.\nOuvrez le projet via un hôte SSH, ou attendez l\'environnement Linux intégré.');
       } else if (!r.ok && r.out.contains('not a git repository')) {
         notRepo = true;
       } else if (r.ok) {
@@ -609,7 +610,7 @@ class GitViewState extends State<GitView> {
   Future<void> _commit({bool push = false}) async {
     final msg = _msg.text.trim();
     if (msg.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Message de commit requis')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Commit message required', 'Message de commit requis'))));
       return;
     }
     // Staged files only when something is staged (like every IDE), else all.
@@ -618,7 +619,7 @@ class GitViewState extends State<GitView> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(r.ok ? 'Commit créé' : r.out.trim().split('\n').take(3).join('\n'))));
+    ).showSnackBar(SnackBar(content: Text(r.ok ? tr('Commit created', 'Commit créé') : r.out.trim().split('\n').take(3).join('\n'))));
     if (r.ok) {
       _msg.clear();
       if (push) widget.runInTerminal('git push', 'git push');
@@ -653,24 +654,24 @@ class GitViewState extends State<GitView> {
             if (c.staged)
               ListTile(
                 leading: const Icon(Icons.remove_circle_outline),
-                title: const Text('Retirer de l\'index (unstage)'),
+                title: Text(tr('Unstage', 'Retirer de l\'index (unstage)')),
                 onTap: () => Navigator.pop(ctx, 'unstage'),
               ),
             ListTile(
               leading: const Icon(Icons.undo_rounded, color: Ide.error),
-              title: Text(c.letter == 'U' ? 'Supprimer ce fichier non suivi' : 'Annuler les modifications'),
+              title: Text(c.letter == 'U' ? tr('Delete this untracked file', 'Supprimer ce fichier non suivi') : tr('Discard changes', 'Annuler les modifications')),
               onTap: () => Navigator.pop(ctx, 'discard'),
             ),
             if (c.letter != 'U')
               ListTile(
                 leading: const Icon(Icons.history_rounded),
-                title: const Text('Historique du fichier'),
+                title: Text(tr('File history', 'Historique du fichier')),
                 onTap: () => Navigator.pop(ctx, 'history'),
               ),
             if (c.letter != 'D')
               ListTile(
                 leading: const Icon(Icons.edit_note_rounded),
-                title: const Text('Ouvrir'),
+                title: Text(tr('Open', 'Ouvrir')),
                 onTap: () => Navigator.pop(ctx, 'open'),
               ),
           ],
@@ -681,21 +682,21 @@ class GitViewState extends State<GitView> {
     final q = _q(c.path);
     switch (v) {
       case 'stage':
-        await _git('git add -- $q', 'Indexé');
+        await _git('git add -- $q', tr('Staged', 'Indexé'));
       case 'unstage':
-        await _git('git restore --staged -- $q', 'Retiré de l\'index');
+        await _git('git restore --staged -- $q', tr('Unstaged', 'Retiré de l\'index'));
       case 'discard':
         final ok = await showDialog<bool>(
           context: context,
           builder: (d) => AlertDialog(
-            title: Text(c.letter == 'U' ? 'Supprimer « ${c.path} » ?' : 'Annuler les modifications de « ${c.path} » ?'),
-            content: const Text('Cette action est irréversible.'),
+            title: Text(c.letter == 'U' ? tr('Delete “${c.path}”?', 'Supprimer « ${c.path} » ?') : tr('Discard changes to “${c.path}”?', 'Annuler les modifications de « ${c.path} » ?')),
+            content: Text(tr('This cannot be undone.', 'Cette action est irréversible.')),
             actions: [
               TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('Garder')),
               FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: Ide.error),
                 onPressed: () => Navigator.pop(d, true),
-                child: const Text('Annuler les modifications'),
+                child: Text(tr('Discard changes', 'Annuler les modifications')),
               ),
             ],
           ),
@@ -703,7 +704,7 @@ class GitViewState extends State<GitView> {
         if (ok != true) return;
         await _git(
           c.letter == 'U' ? 'git clean -f -- $q' : 'git restore --staged --worktree --source=HEAD -- $q',
-          'Modifications annulées',
+          tr('Changes discarded', 'Modifications annulées'),
         );
       case 'history':
         await Navigator.of(context).push(MaterialPageRoute(builder: (_) => GitHistoryScreen(fs: widget.fs, path: c.path)));
@@ -730,30 +731,30 @@ class GitViewState extends State<GitView> {
           icon: const Icon(Icons.history_rounded),
         ),
         PopupMenuButton<String>(
-          tooltip: 'Plus',
+          tooltip: tr('More', 'Plus'),
           icon: const Icon(Icons.more_vert_rounded, size: 20),
           onSelected: (v) => switch (v) {
             'pull' => widget.runInTerminal('git pull --rebase', 'git pull'),
             'push' => widget.runInTerminal('git push', 'git push'),
             'fetch' => widget.runInTerminal('git fetch --all --prune', 'git fetch'),
-            'stash' => _git('git stash push -u -m mobcode', 'Modifications mises de côté (stash)'),
-            'pop' => _git('git stash pop', 'Stash réappliqué'),
-            'stageAll' => _git('git add -A', 'Tout est indexé'),
-            'unstageAll' => _git('git reset -q', 'Index vidé'),
-            'amend' => _git('git commit --amend --no-edit -q', 'Dernier commit complété'),
+            'stash' => _git('git stash push -u -m mobcode', tr('Changes stashed', 'Modifications mises de côté (stash)')),
+            'pop' => _git('git stash pop', tr('Stash reapplied', 'Stash réappliqué')),
+            'stageAll' => _git('git add -A', tr('Everything staged', 'Tout est indexé')),
+            'unstageAll' => _git('git reset -q', tr('Index cleared', 'Index vidé')),
+            'amend' => _git('git commit --amend --no-edit -q', tr('Last commit amended', 'Dernier commit complété')),
             _ => null,
           },
-          itemBuilder: (_) => const [
+          itemBuilder: (_) => [
             PopupMenuItem(value: 'pull', child: Text('Pull (rebase)')),
             PopupMenuItem(value: 'push', child: Text('Push')),
             PopupMenuItem(value: 'fetch', child: Text('Fetch')),
             PopupMenuDivider(),
-            PopupMenuItem(value: 'stageAll', child: Text('Tout indexer')),
-            PopupMenuItem(value: 'unstageAll', child: Text('Tout retirer de l\'index')),
-            PopupMenuItem(value: 'amend', child: Text('Ajouter au dernier commit (amend)')),
+            PopupMenuItem(value: 'stageAll', child: Text(tr('Stage all', 'Tout indexer'))),
+            PopupMenuItem(value: 'unstageAll', child: Text(tr('Unstage all', 'Tout retirer de l\'index'))),
+            PopupMenuItem(value: 'amend', child: Text(tr('Add to last commit (amend)', 'Ajouter au dernier commit (amend)'))),
             PopupMenuDivider(),
-            PopupMenuItem(value: 'stash', child: Text('Mettre de côté (stash)')),
-            PopupMenuItem(value: 'pop', child: Text('Réappliquer le stash')),
+            PopupMenuItem(value: 'stash', child: Text(tr('Stash changes', 'Mettre de côté (stash)'))),
+            PopupMenuItem(value: 'pop', child: Text(tr('Reapply stash', 'Réappliquer le stash'))),
           ],
         ),
       ],
@@ -766,13 +767,13 @@ class GitViewState extends State<GitView> {
     } else if (notRepo) {
       body = _Empty(
         icon: Icons.call_split_rounded,
-        text: 'Ce dossier n\'est pas un dépôt git.',
+        text: tr('This folder is not a git repository.', 'Ce dossier n\'est pas un dépôt git.'),
         action: FilledButton.tonal(
           onPressed: () async {
             await widget.fs.exec('git init');
             refresh();
           },
-          child: const Text('Initialiser le dépôt'),
+          child: Text(tr('Initialize repository', 'Initialiser le dépôt')),
         ),
       );
     } else {
@@ -786,7 +787,7 @@ class GitViewState extends State<GitView> {
               minLines: 1,
               maxLines: 4,
               style: const TextStyle(fontSize: 14),
-              decoration: InputDecoration(hintText: 'Message (valider sur « ${branch ?? 'HEAD'} »)'),
+              decoration: InputDecoration(hintText: tr('Message (commit on “${branch ?? 'HEAD'}”)', 'Message (valider sur « ${branch ?? 'HEAD'} »)')),
             ),
           ),
           Padding(
@@ -806,7 +807,7 @@ class GitViewState extends State<GitView> {
                 ),
                 const SizedBox(width: 6),
                 IconButton.filledTonal(
-                  tooltip: 'Valider et pousser',
+                  tooltip: tr('Commit and push', 'Valider et pousser'),
                   onPressed: changes.isEmpty ? null : () => _commit(push: true),
                   icon: const Icon(Icons.publish_rounded, size: 18),
                 ),
@@ -819,7 +820,7 @@ class GitViewState extends State<GitView> {
           ),
           Expanded(
             child: changes.isEmpty
-                ? const _Empty(icon: Icons.check_circle_outline, text: 'Aucune modification')
+                ? _Empty(icon: Icons.check_circle_outline, text: tr('No changes', 'Aucune modification'))
                 : ListView(
                     children: [
                       for (final c in changes)
@@ -864,10 +865,10 @@ class GitViewState extends State<GitView> {
                                   ),
                                 ),
                                 if (c.staged)
-                                  const Padding(
+                                  Padding(
                                     padding: EdgeInsets.only(right: 6),
                                     child: Tooltip(
-                                      message: 'Indexé',
+                                      message: tr('Staged', 'Indexé'),
                                       child: Icon(Icons.check_circle_rounded, size: 14, color: Ide.added),
                                     ),
                                   ),
@@ -895,7 +896,7 @@ class GitViewState extends State<GitView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ViewHeader(branch == null ? 'Contrôle de source' : 'Git · $branch', actions: actions),
+        ViewHeader(branch == null ? tr('Source control', 'Contrôle de source') : 'Git · $branch', actions: actions),
         Expanded(child: body),
       ],
     );
@@ -956,7 +957,7 @@ class _RunViewState extends State<RunView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ViewHeader(
-          'Exécuter & déployer',
+          tr('Run & deploy', 'Exécuter & déployer'),
           actions: [
             IconButton(
               tooltip: 'Actualiser',
@@ -1015,8 +1016,8 @@ class _RunViewState extends State<RunView> {
                                 ),
                               ),
                               if (t.target == RunTarget.remote)
-                                const Tooltip(
-                                  message: 'S\'exécute sur l\'hôte distant',
+                                Tooltip(
+                                  message: tr('Runs on the remote host', 'S\'exécute sur l\'hôte distant'),
                                   child: Icon(Icons.cloud_outlined, size: 16, color: Ide.textFaint),
                                 ),
                             ],
@@ -1033,7 +1034,7 @@ class _RunViewState extends State<RunView> {
                         if (mounted) setState(() => _groups = widget.launcher.available(widget.openFile));
                       },
                       icon: const Icon(Icons.add_rounded, size: 18),
-                      label: const Text('Agents IA, outils, déploiements…'),
+                      label: Text(tr('AI agents, tools, deployments…', 'Agents IA, outils, déploiements…')),
                     ),
                   ),
                 ],
@@ -1052,10 +1053,10 @@ class _KindChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (kind) {
-      PluginKind.language => ('langage', Ide.textFaint),
+      PluginKind.language => (tr('language', 'langage'), Ide.textFaint),
       PluginKind.framework => ('framework', Ide.accent),
       PluginKind.tool => ('outil', Color(0xFFCF8E6D)),
-      PluginKind.deploy => ('déploiement', Ide.info),
+      PluginKind.deploy => (tr('deployment', 'déploiement'), Ide.info),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
@@ -1116,7 +1117,7 @@ class _ExtensionsViewState extends State<ExtensionsView> {
           'Extensions (${reg.length})',
           actions: [
             IconButton(
-              tooltip: 'Ouvrir le store',
+              tooltip: tr('Open the store', 'Ouvrir le store'),
               onPressed: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => PluginsScreen(detected: widget.detected))),
@@ -1129,8 +1130,8 @@ class _ExtensionsViewState extends State<ExtensionsView> {
           child: TextField(
             onChanged: (v) => setState(() => filter = v),
             style: const TextStyle(fontSize: 14),
-            decoration: const InputDecoration(
-              hintText: 'Rechercher une extension',
+            decoration: InputDecoration(
+              hintText: tr('Search extensions', 'Rechercher une extension'),
               prefixIcon: Icon(Icons.search, size: 18),
             ),
           ),
@@ -1139,9 +1140,9 @@ class _ExtensionsViewState extends State<ExtensionsView> {
           child: ListView(
             children: [
               if (q.isEmpty && detected.isNotEmpty) ...[
-                const IdeSection('Ce projet', padding: EdgeInsets.fromLTRB(14, 4, 14, 6)),
+                IdeSection(tr('This project', 'Ce projet'), padding: EdgeInsets.fromLTRB(14, 4, 14, 6)),
                 for (final m in detected) card(m),
-                const IdeSection('Toutes', padding: EdgeInsets.fromLTRB(14, 12, 14, 6)),
+                IdeSection(tr('All', 'Toutes'), padding: EdgeInsets.fromLTRB(14, 12, 14, 6)),
               ],
               for (final m in list) card(m),
             ],

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../run/http_client.dart';
 import '../theme/ide_theme.dart';
+import '../../l10n.dart';
 
 bool isHttpFile(String path) {
   final l = path.toLowerCase();
@@ -35,7 +36,7 @@ class HttpResponseScreen extends StatelessWidget {
           actions: [
             IconButton(tooltip: 'Renvoyer', onPressed: onResend, icon: const Icon(Icons.replay_rounded)),
             IconButton(
-              tooltip: 'Copier le corps',
+              tooltip: tr('Copy body', 'Copier le corps'),
               onPressed: () => Clipboard.setData(ClipboardData(text: r.prettyBody)),
               icon: const Icon(Icons.copy_rounded),
             ),
@@ -60,7 +61,7 @@ class HttpResponseScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                TabBar(tabs: [const Tab(text: 'Corps'), Tab(text: 'En-têtes (${r.headers.length})')]),
+                TabBar(tabs: [const Tab(text: 'Corps'), Tab(text: tr('Headers (${r.headers.length})', 'En-têtes (${r.headers.length})'))]),
               ],
             ),
           ),
@@ -69,7 +70,7 @@ class HttpResponseScreen extends StatelessWidget {
           children: [
             SingleChildScrollView(
               padding: const EdgeInsets.all(12),
-              child: SelectableText(r.prettyBody.isEmpty ? '(corps vide)' : r.prettyBody, style: Ide.code(size: 12.5)),
+              child: SelectableText(r.prettyBody.isEmpty ? tr('(empty body)', '(corps vide)') : r.prettyBody, style: Ide.code(size: 12.5)),
             ),
             ListView(
               padding: const EdgeInsets.all(12),

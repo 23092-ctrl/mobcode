@@ -6,8 +6,11 @@ import 'package:mobcode/debug/dap_client.dart';
 import 'package:mobcode/debug/debug_session.dart';
 import 'package:mobcode/ui/workbench/debug_view.dart';
 import 'package:re_editor/re_editor.dart';
+import 'package:mobcode/l10n.dart';
 
 void main() {
+  // These assertions check the French UI strings.
+  setUpAll(() => appLanguage.value = 'fr');
   testWidgets('tapping the margin toggles a breakpoint on that line', (tester) async {
     final bps = ValueNotifier<Set<int>>({});
     final exec = ValueNotifier<int?>(null);

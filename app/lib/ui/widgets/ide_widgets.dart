@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../plugins/plugin.dart';
 import '../theme/ide_theme.dart';
 import 'file_icon.dart';
+import '../../l10n.dart';
 
 /// Shared building blocks so every screen speaks the same visual language.
 
@@ -133,30 +134,32 @@ class EmptyState extends StatelessWidget {
 /// Development domain of a plugin.
 class Domain {
   final String id;
-  final String label;
+  final String en;
+  final String fr;
+  String get label => tr(en, fr);
   final IconData icon;
   final Color color;
-  const Domain(this.id, this.label, this.icon, this.color);
+  const Domain(this.id, this.en, this.fr, this.icon, this.color);
 }
 
-const domains = <Domain>[
-  Domain('web', 'Web', Icons.language_rounded, Color(0xFF3592C4)),
-  Domain('mobile', 'Mobile', Icons.phone_iphone_rounded, Color(0xFF5FB865)),
-  Domain('backend', 'Backend & API', Icons.dns_rounded, Color(0xFFC77DBB)),
-  Domain('ai', 'IA & agents', Icons.auto_awesome_rounded, Color(0xFFD97757)),
-  Domain('desktop', 'Desktop', Icons.desktop_windows_rounded, Color(0xFF6FAFBD)),
-  Domain('data', 'Data & IA', Icons.insights_rounded, Color(0xFFF2C55C)),
-  Domain('devops', 'DevOps & Cloud', Icons.cloud_sync_rounded, Color(0xFF2AACB8)),
-  Domain('game', 'Jeux', Icons.sports_esports_rounded, Color(0xFFF75464)),
-  Domain('embedded', 'Embarqué & IoT', Icons.developer_board_rounded, Color(0xFF00979D)),
-  Domain('systems', 'Systèmes', Icons.memory_rounded, Color(0xFFDEA584)),
-  Domain('security', 'Sécurité & reverse', Icons.security_rounded, Color(0xFFE5534B)),
-  Domain('database', 'Bases de données', Icons.storage_rounded, Color(0xFFE38C00)),
-  Domain('docs', 'Documentation', Icons.menu_book_rounded, Color(0xFF8C99B0)),
-  Domain('blockchain', 'Blockchain', Icons.link_rounded, Color(0xFF9E7CFF)),
-  Domain('scripting', 'Scripts', Icons.code_rounded, Color(0xFF89E051)),
-  Domain('tooling', 'Build & qualité', Icons.construction_rounded, Color(0xFFCF8E6D)),
-  Domain('general', 'Langages', Icons.translate_rounded, Color(0xFF9DA0A8)),
+List<Domain> get domains => const <Domain>[
+  Domain('web', 'Web', 'Web', Icons.language_rounded, Color(0xFF3592C4)),
+  Domain('mobile', 'Mobile', 'Mobile', Icons.phone_iphone_rounded, Color(0xFF5FB865)),
+  Domain('backend', 'Backend & API', 'Backend & API', Icons.dns_rounded, Color(0xFFC77DBB)),
+  Domain('ai', 'AI & agents', 'IA & agents', Icons.auto_awesome_rounded, Color(0xFFD97757)),
+  Domain('desktop', 'Desktop', 'Desktop', Icons.desktop_windows_rounded, Color(0xFF6FAFBD)),
+  Domain('data', 'Data & AI', 'Data & IA', Icons.insights_rounded, Color(0xFFF2C55C)),
+  Domain('devops', 'DevOps & Cloud', 'DevOps & Cloud', Icons.cloud_sync_rounded, Color(0xFF2AACB8)),
+  Domain('game', 'Games', 'Jeux', Icons.sports_esports_rounded, Color(0xFFF75464)),
+  Domain('embedded', 'Embedded & IoT', 'Embarqué & IoT', Icons.developer_board_rounded, Color(0xFF00979D)),
+  Domain('systems', 'Systems', 'Systèmes', Icons.memory_rounded, Color(0xFFDEA584)),
+  Domain('security', 'Security & reverse', 'Sécurité & reverse', Icons.security_rounded, Color(0xFFE5534B)),
+  Domain('database', 'Databases', 'Bases de données', Icons.storage_rounded, Color(0xFFE38C00)),
+  Domain('docs', 'Documentation', 'Documentation', Icons.menu_book_rounded, Color(0xFF8C99B0)),
+  Domain('blockchain', 'Blockchain', 'Blockchain', Icons.link_rounded, Color(0xFF9E7CFF)),
+  Domain('scripting', 'Scripts', 'Scripts', Icons.code_rounded, Color(0xFF89E051)),
+  Domain('tooling', 'Build & quality', 'Build & qualité', Icons.construction_rounded, Color(0xFFCF8E6D)),
+  Domain('general', 'Languages', 'Langages', Icons.translate_rounded, Color(0xFF9DA0A8)),
 ];
 
 Domain? domainById(String id) {
@@ -352,8 +355,8 @@ class PluginIcon extends StatelessWidget {
 }
 
 String kindLabel(PluginKind k) => switch (k) {
-  PluginKind.language => 'Langage',
+  PluginKind.language => tr('Language', 'Langage'),
   PluginKind.framework => 'Framework',
   PluginKind.tool => 'Outil',
-  PluginKind.deploy => 'Déploiement',
+  PluginKind.deploy => tr('Deployment', 'Déploiement'),
 };

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+import '../l10n.dart';
 
 /// LSP base protocol framing: `Content-Length: N\r\n\r\n<N bytes of JSON>`.
 ///
@@ -20,14 +21,14 @@ class LspFramer {
   /// Feeds bytes, returns every complete JSON message now available.
   List<Object?> add(List<int> chunk) {
     _buf.add(chunk);
-    if (_buf.length < _needed) return const [];
+    if (_buf.length < _needed) return [];
     final data = _buf.takeBytes();
     final out = <Object?>[];
     var pos = 0;
     while (true) {
-      final headerEnd = _indexOf(data, const [13, 10, 13, 10], pos);
+      final headerEnd = _indexOf(data, [13, 10, 13, 10], pos);
       if (headerEnd < 0) {
-        if (data.length - pos > 8192) throw const FormatException('LSP: en-tête trop long');
+        if (data.length - pos > 8192) throw FormatException(tr('LSP: header too long', 'LSP: en-tête trop long'));
         _needed = data.length - pos + 1;
         break;
       }
@@ -40,7 +41,7 @@ class LspFramer {
         }
       }
       if (length == null || length < 0 || length > maxMessageBytes) {
-        throw FormatException('LSP: en-tête invalide « $header »');
+        throw FormatException(tr('LSP: invalid header “$header”', 'LSP: en-tête invalide « $header »'));
       }
       final bodyStart = headerEnd + 4;
       if (data.length - bodyStart < length) {
@@ -99,7 +100,7 @@ class JsonRpcPeer {
   StreamSubscription<List<int>>? _sub;
 
   JsonRpcPeer(Stream<List<int>> input, this._write) {
-    _sub = input.listen(_onData, onDone: () => close('flux fermé'), onError: (Object e) => close('$e'));
+    _sub = input.listen(_onData, onDone: () => close(tr('stream closed', 'flux fermé')), onError: (Object e) => close('$e'));
   }
 
   Stream<(String, Object?)> get notifications => _notifications.stream;
@@ -168,7 +169,7 @@ class JsonRpcPeer {
   }
 
   Future<Object?> request(String method, [Object? params, Duration timeout = const Duration(seconds: 30)]) {
-    if (isClosed) return Future.error(StateError('Serveur LSP arrêté'));
+    if (isClosed) return Future.error(StateError(tr('LSP server stopped', 'Serveur LSP arrêté')));
     final id = _nextId++;
     final c = Completer<Object?>();
     _pending[id] = c;
@@ -185,12 +186,13 @@ class JsonRpcPeer {
 
   void notify(String method, [Object? params]) => _send({'jsonrpc': '2.0', 'method': method, 'params': ?params});
 
-  void close([String reason = 'fermé']) {
+  void close([String? reason]) {
+    reason ??= tr('closed', 'fermé');
     if (isClosed) return;
     _closed.complete();
     _sub?.cancel();
     for (final c in _pending.values) {
-      c.completeError(StateError('Serveur LSP arrêté ($reason)'));
+      c.completeError(StateError(tr('LSP server stopped ($reason)', 'Serveur LSP arrêté ($reason)')));
     }
     _pending.clear();
     _notifications.close();

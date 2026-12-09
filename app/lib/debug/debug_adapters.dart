@@ -6,6 +6,7 @@ import '../linuxenv/linux_env.dart';
 import '../plugins/registry.dart' show shellQuote;
 import '../workspace/project_fs.dart';
 import 'dap_client.dart';
+import '../l10n.dart';
 
 /// How to debug one kind of program.
 class DebugTarget {
@@ -249,5 +250,5 @@ Future<(DapPeer, Future<DapPeer> Function(), void Function())> startTcpAdapter(
     }
   }
   kill();
-  throw DapError('Le débogueur n\'a pas démarré : $last');
+  throw DapError(tr('The debugger did not start: $last', 'Le débogueur n\'a pas démarré : $last'));
 }

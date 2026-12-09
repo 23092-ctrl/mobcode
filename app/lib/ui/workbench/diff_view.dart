@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../workspace/project_fs.dart';
 import '../theme/ide_theme.dart';
 import '../widgets/file_icon.dart';
+import '../../l10n.dart';
 
 /// Unified diff of one file against HEAD (`git diff`), colored like a
 /// desktop IDE. Untracked files are shown as entirely added.
@@ -58,7 +59,7 @@ class _DiffScreenState extends State<DiffScreen> {
     if (!mounted) return;
     setState(() {
       if (r.out.trim().isEmpty) {
-        error = r.ok ? 'Aucune différence' : r.out.trim();
+        error = r.ok ? tr('No differences', 'Aucune différence') : r.out.trim();
       } else {
         lines = r.out.split('\n');
       }
@@ -119,7 +120,7 @@ class _DiffScreenState extends State<DiffScreen> {
             ),
           if (widget.onOpen case final open?)
             IconButton(
-              tooltip: 'Ouvrir le fichier',
+              tooltip: tr('Open file', 'Ouvrir le fichier'),
               onPressed: () {
                 Navigator.pop(context);
                 open();

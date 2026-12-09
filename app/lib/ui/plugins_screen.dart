@@ -9,6 +9,7 @@ import 'highlight.dart';
 import 'linux_env_screen.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/ide_widgets.dart';
+import '../l10n.dart';
 
 /// Install state of a plugin's toolchain in the embedded Linux.
 enum ToolState { none, installed, missing, unknown }
@@ -136,8 +137,8 @@ class _PluginsScreenState extends State<PluginsScreen> {
                 child: TextField(
                   onChanged: (v) => setState(() => query = v),
                   style: const TextStyle(fontSize: 15),
-                  decoration: const InputDecoration(
-                    hintText: 'Rechercher : react, .py, docker, mobile…',
+                  decoration: InputDecoration(
+                    hintText: tr('Search: react, .py, docker, mobile…', 'Rechercher : react, .py, docker, mobile…'),
                     prefixIcon: Icon(Icons.search_rounded, size: 20),
                   ),
                 ),
@@ -148,10 +149,10 @@ class _PluginsScreenState extends State<PluginsScreen> {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
                   children: [
-                    chip(null, 'Tout', Icons.apps_rounded, Ide.textMuted),
+                    chip(null, tr('All', 'Tout'), Icons.apps_rounded, Ide.textMuted),
                     for (final d in domains)
                       if (usedDomains.contains(d.id)) chip(d.id, d.label, d.icon, d.color),
-                    chip('deploy', 'Déploiement', Icons.rocket_launch_rounded, Ide.info),
+                    chip('deploy', tr('Deployment', 'Déploiement'), Icons.rocket_launch_rounded, Ide.info),
                   ],
                 ),
               ),
@@ -160,10 +161,10 @@ class _PluginsScreenState extends State<PluginsScreen> {
         ),
       ),
       body: list.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.extension_off_outlined,
-              title: 'Aucune extension',
-              message: 'Essayez un autre mot-clé ou un autre domaine.',
+              title: tr('No extensions', 'Aucune extension'),
+              message: tr('Try another keyword or category.', 'Essayez un autre mot-clé ou un autre domaine.'),
             )
           : CustomScrollView(
               slivers: [
@@ -178,7 +179,7 @@ class _PluginsScreenState extends State<PluginsScreen> {
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                '${reg.errors.length} manifeste(s) invalide(s) ignoré(s)',
+                                tr('${reg.errors.length} invalid manifest(s) skipped', '${reg.errors.length} manifeste(s) invalide(s) ignoré(s)'),
                                 style: const TextStyle(fontSize: 13),
                               ),
                             ),
@@ -188,11 +189,11 @@ class _PluginsScreenState extends State<PluginsScreen> {
                     ),
                   ),
                 if (detected.isNotEmpty && domain == null && query.isEmpty)
-                  section('Détectées dans ce projet', detected),
-                if (langs.isNotEmpty) section('Langages', langs),
+                  section(tr('Detected in this project', 'Détectées dans ce projet'), detected),
+                if (langs.isNotEmpty) section(tr('Languages', 'Langages'), langs),
                 if (fws.isNotEmpty) section('Frameworks', fws),
-                if (tools.isNotEmpty) section('Outils, agents IA & qualité', tools),
-                if (deps.isNotEmpty) section('Déploiement', deps),
+                if (tools.isNotEmpty) section(tr('Tools, AI agents & quality', 'Outils, agents IA & qualité'), tools),
+                if (deps.isNotEmpty) section(tr('Deployment', 'Déploiement'), deps),
                 const SliverToBoxAdapter(child: SizedBox(height: 28)),
               ],
             ),
@@ -253,10 +254,10 @@ class PluginCard extends StatelessWidget {
                   children: [
                     if (d != null) Pill(d.label, color: d.color, icon: d.icon),
                     if (isOnDemand(m) && PluginActivation.instance.isActive(m.id))
-                      const Pill('Dans Exécuter', color: Ide.info, icon: Icons.play_circle_outline_rounded),
+                      Pill(tr('In Run', 'Dans Exécuter'), color: Ide.info, icon: Icons.play_circle_outline_rounded),
                     if (m.lsp != null) const Pill('Intelligence', color: Ide.success, icon: Icons.bolt_rounded),
                     if (m.tasks.isNotEmpty)
-                      Pill('${m.tasks.length} tâche${m.tasks.length > 1 ? 's' : ''}', icon: Icons.play_arrow_rounded),
+                      Pill(tr('${m.tasks.length} task${m.tasks.length > 1 ? 's' : ''}', '${m.tasks.length} tâche${m.tasks.length > 1 ? 's' : ''}'), icon: Icons.play_arrow_rounded),
                   ],
                 ),
               ],
@@ -273,8 +274,8 @@ class _ToolBadge extends StatelessWidget {
   const _ToolBadge(this.state);
   @override
   Widget build(BuildContext context) => switch (state) {
-    ToolState.installed => const Pill('Prêt', color: Ide.success, icon: Icons.check_rounded, filled: true),
-    ToolState.missing => const Pill('Outils à installer', color: Ide.warning, filled: true),
+    ToolState.installed => Pill(tr('Ready', 'Prêt'), color: Ide.success, icon: Icons.check_rounded, filled: true),
+    ToolState.missing => Pill(tr('Tools to install', 'Outils à installer'), color: Ide.warning, filled: true),
     _ => const SizedBox.shrink(),
   };
 }
@@ -312,7 +313,7 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
 
   Future<void> _installTools() async {
     if (!LinuxEnv.instance.isReady) return _needLinux();
-    final ok = await showPackageInstall(context, m.packages, title: 'Outils ${m.name}');
+    final ok = await showPackageInstall(context, m.packages, title: tr('${m.name} tools', 'Outils ${m.name}'));
     if (ok) _refresh();
   }
 
@@ -320,7 +321,7 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
     if (!LinuxEnv.instance.isReady) return _needLinux();
     final lsp = m.lsp!;
     final cmd = m.packages.isEmpty ? lsp.install! : 'apk add --no-cache ${m.packages.join(' ')} && ${lsp.install!}';
-    final ok = await showLinuxCommand(context, cmd, title: 'Serveur de langage ${lsp.command}');
+    final ok = await showLinuxCommand(context, cmd, title: tr('Language server ${lsp.command}', 'Serveur de langage ${lsp.command}'));
     if (ok) _refresh();
   }
 
@@ -392,10 +393,10 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
               icon: Icon(tools == ToolState.installed ? Icons.check_rounded : Icons.download_rounded),
               label: Text(
                 !linuxReady
-                    ? 'Installer Linux puis les outils'
+                    ? tr('Install Linux, then the tools', 'Installer Linux puis les outils')
                     : tools == ToolState.installed
-                    ? 'Outils installés'
-                    : 'Installer les outils',
+                    ? tr('Tools installed', 'Outils installés')
+                    : tr('Install tools', 'Installer les outils'),
               ),
             ),
           if (m.lsp?.install != null) ...[
@@ -407,7 +408,7 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
               ),
               onPressed: _installLsp,
               icon: const Icon(Icons.bolt_rounded),
-              label: Text('Installer l\'intelligence de code (${m.lsp!.command})'),
+              label: Text(tr('Install code intelligence (${m.lsp!.command})', 'Installer l\'intelligence de code (${m.lsp!.command})')),
             ),
           ],
           if (isOnDemand(m)) ...[
@@ -421,17 +422,17 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
                   await PluginActivation.instance.set(m.id, v);
                   if (mounted) setState(() {});
                 },
-                title: const Text('Afficher dans Exécuter', style: TextStyle(fontSize: 14.5)),
+                title: Text(tr('Show in Run', 'Afficher dans Exécuter'), style: TextStyle(fontSize: 14.5)),
                 subtitle: Text(
                   m.detect.isEmpty
-                      ? 'Ses tâches apparaissent dans tous les projets.'
-                      : 'Toujours, ou seulement si le projet contient ${m.detect.take(2).join(' / ')}.',
+                      ? tr('Its tasks appear in every project.', 'Ses tâches apparaissent dans tous les projets.')
+                      : tr('Always, or only if the project contains ${m.detect.take(2).join(' / ')}.', 'Toujours, ou seulement si le projet contient ${m.detect.take(2).join(' / ')}.'),
                   style: const TextStyle(fontSize: 12.5, color: Ide.textFaint),
                 ),
               ),
             ),
           ],
-          const IdeSection('Fonctionnalités', padding: EdgeInsets.fromLTRB(0, 24, 0, 6)),
+          IdeSection(tr('Features', 'Fonctionnalités'), padding: EdgeInsets.fromLTRB(0, 24, 0, 6)),
           if (m.kind == PluginKind.language) ...[
             feature(
               Icons.palette_outlined,
@@ -441,40 +442,40 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
             ),
             feature(
               Icons.bolt_rounded,
-              'Intelligence de code',
-              m.lsp == null ? 'Pas de serveur de langage' : 'Erreurs, complétion, définitions via ${m.lsp!.command}',
+              tr('Code intelligence', 'Intelligence de code'),
+              m.lsp == null ? tr('No language server', 'Pas de serveur de langage') : tr('Errors, completion, definitions via ${m.lsp!.command}', 'Erreurs, complétion, définitions via ${m.lsp!.command}'),
               m.lsp != null,
             ),
           ],
           if (m.extends_.isNotEmpty)
             feature(
               Icons.account_tree_outlined,
-              'S\'appuie sur',
+              tr('Depends on', 'S\'appuie sur'),
               m.extends_.map((e) => reg[e]?.name ?? e).join(', '),
               true,
             ),
           if (m.detect.isNotEmpty)
             feature(
               Icons.travel_explore_rounded,
-              'Détection automatique',
+              tr('Auto-detection', 'Détection automatique'),
               '${m.detect.join(', ')}${m.detectContains == null ? '' : ' (contient ${m.detectContains})'}',
               true,
             ),
           if (m.prepare.isNotEmpty)
             feature(
               Icons.auto_fix_high_rounded,
-              'Préparation automatique',
+              tr('Auto-setup', 'Préparation automatique'),
               m.prepare.map((p) => p.label).join(' · '),
               true,
             ),
           feature(
             Icons.play_circle_outline_rounded,
-            'Exécution & tâches',
-            m.tasks.isEmpty ? 'Aucune tâche' : '${m.tasks.length} tâche(s) dans Run',
+            tr('Run & tasks', 'Exécution & tâches'),
+            m.tasks.isEmpty ? tr('No tasks', 'Aucune tâche') : tr('${m.tasks.length} task(s) in Run', '${m.tasks.length} tâche(s) dans Run'),
             m.tasks.isNotEmpty,
           ),
           if (m.tasks.isNotEmpty) ...[
-            const IdeSection('Tâches', padding: EdgeInsets.fromLTRB(0, 20, 0, 6)),
+            IdeSection(tr('Tasks', 'Tâches'), padding: EdgeInsets.fromLTRB(0, 20, 0, 6)),
             for (final t in m.tasks)
               Container(
                 margin: const EdgeInsets.only(bottom: 6),
@@ -499,8 +500,8 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
                       ),
                     ),
                     if (t.target == RunTarget.remote)
-                      const Tooltip(
-                        message: 'S\'exécute sur l\'hôte distant',
+                      Tooltip(
+                        message: tr('Runs on the remote host', 'S\'exécute sur l\'hôte distant'),
                         child: Icon(Icons.cloud_outlined, size: 16, color: Ide.textFaint),
                       ),
                   ],
@@ -508,7 +509,7 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
               ),
           ],
           if (m.extensions.isNotEmpty || m.filenames.isNotEmpty) ...[
-            const IdeSection('Fichiers pris en charge', padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
+            IdeSection(tr('Supported files', 'Fichiers pris en charge'), padding: EdgeInsets.fromLTRB(0, 20, 0, 8)),
             Wrap(
               spacing: 6,
               runSpacing: 6,
@@ -520,7 +521,7 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
             InkWell(
               onTap: () {
                 Clipboard.setData(ClipboardData(text: 'apk add ${m.packages.join(' ')}'));
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Commande copiée')));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Command copied', 'Commande copiée'))));
               },
               child: Container(
                 padding: const EdgeInsets.all(10),

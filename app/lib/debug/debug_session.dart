@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'dap_client.dart';
+import '../l10n.dart';
 
 enum DebugState { starting, running, stopped, terminated }
 
@@ -50,7 +51,7 @@ class DebugSession extends ChangeNotifier {
   Map<String, dynamic> _initArgs = const {};
 
   Future<Map<String, dynamic>?> _onReverseRequest(String command, Map<String, dynamic>? args) async {
-    if (command != 'startDebugging' || connectChild == null) throw DapError('non pris en charge');
+    if (command != 'startDebugging' || connectChild == null) throw DapError(tr('not supported', 'non pris en charge'));
     final config = (args?['configuration'] as Map<String, dynamic>?) ?? const {};
     unawaited(_startChild(config));
     return const {};
@@ -143,7 +144,7 @@ class DebugSession extends ChangeNotifier {
       if (state == DebugState.starting) state = DebugState.running;
       notifyListeners();
     } catch (e) {
-      _log('Échec du lancement : $e', 'error');
+      _log(tr('Launch failed: $e', 'Échec du lancement : $e'), 'error');
       _terminate();
       rethrow;
     } finally {
@@ -162,10 +163,10 @@ class DebugSession extends ChangeNotifier {
       final bad = ((r['breakpoints'] as List?) ?? const []).whereType<Map>().where((b) => b['verified'] == false);
       for (final b in bad) {
         final msg = '${b['message'] ?? ''}';
-        if (msg.isNotEmpty && !msg.contains('provisional')) _log('Point d\'arrêt ligne ${b['line'] ?? '?'} : $msg', 'console');
+        if (msg.isNotEmpty && !msg.contains('provisional')) _log(tr('Breakpoint line ${b['line'] ?? '?'}: $msg', 'Point d\'arrêt ligne ${b['line'] ?? '?'} : $msg'), 'console');
       }
     } catch (e) {
-      _log('Points d\'arrêt : $e', 'error');
+      _log(tr('Breakpoints: $e', 'Points d\'arrêt : $e'), 'error');
     }
   }
 
@@ -196,7 +197,7 @@ class DebugSession extends ChangeNotifier {
       case 'thread':
         if (body['reason'] == 'started') threadId ??= (body['threadId'] as num?)?.toInt();
       case 'exited':
-        _log('Programme terminé (code ${body['exitCode']})', 'console');
+        _log(tr('Program finished (code ${body['exitCode']})', 'Programme terminé (code ${body['exitCode']})'), 'console');
         notifyListeners();
       case 'terminated':
         _terminate();
@@ -242,7 +243,7 @@ class DebugSession extends ChangeNotifier {
       // The first scope (locals) is shown expanded right away.
       if (scopes.isNotEmpty) await loadVariables(scopes.first.$2);
     } catch (e) {
-      _log('Variables : $e', 'error');
+      _log(tr('Variables: $e', 'Variables : $e'), 'error');
     }
     notifyListeners();
   }
@@ -250,9 +251,9 @@ class DebugSession extends ChangeNotifier {
   Future<List<DebugVariable>> loadVariables(int ref) async {
     final cached = _vars[ref];
     if (cached != null) return cached;
-    final r = await peer.request('variables', {'variablesReference': ref}, const Duration(seconds: 20));
+    final r = await peer.request(tr('variables', 'variables'), {'variablesReference': ref}, const Duration(seconds: 20));
     final list = [
-      for (final v in ((r['variables'] as List?) ?? const []).whereType<Map<String, dynamic>>())
+      for (final v in ((r[tr('variables', 'variables')] as List?) ?? const []).whereType<Map<String, dynamic>>())
         DebugVariable('${v['name']}', '${v['value']}', v['type'] as String?, (v['variablesReference'] as num?)?.toInt() ?? 0),
     ];
     _vars[ref] = list;

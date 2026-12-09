@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import '../l10n.dart';
 
 /// Debug Adapter Protocol transport (same `Content-Length` framing as LSP,
 /// but DAP messages: request / response / event with `seq`).
@@ -28,7 +29,7 @@ class DapPeer {
     if (_closed) return;
     _closed = true;
     for (final c in _pending.values) {
-      if (!c.isCompleted) c.completeError(StateError('Le débogueur s\'est arrêté'));
+      if (!c.isCompleted) c.completeError(StateError(tr('The debugger stopped', 'Le débogueur s\'est arrêté')));
     }
     _pending.clear();
     _events.close();
@@ -116,7 +117,7 @@ class DapPeer {
   }
 
   Future<Map<String, dynamic>> request(String command, [Map<String, dynamic>? args, Duration? timeout]) {
-    if (_closed) return Future.error(StateError('Débogueur arrêté'));
+    if (_closed) return Future.error(StateError(tr('Debugger stopped', 'Débogueur arrêté')));
     final c = Completer<Map<String, dynamic>>();
     final seq = _seq + 1;
     _pending[seq] = c;

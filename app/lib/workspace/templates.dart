@@ -46,8 +46,8 @@ const _nodeGitignore = 'node_modules/\ndist/\n.env\n';
 const projectTemplates = <ProjectTemplate>[
   ProjectTemplate(
     id: 'empty',
-    name: 'Projet vide',
-    description: 'Un dossier avec un README',
+    name: 'Empty project',
+    description: 'A folder with a README',
     iconFile: 'README.md',
     entry: 'README.md',
     files: {'README.md': '# {{name}}\n'},
@@ -84,7 +84,7 @@ def test_greet():
   ProjectTemplate(
     id: 'fastapi',
     name: 'FastAPI',
-    description: 'API REST Python avec rechargement',
+    description: 'Python REST API with reload',
     iconFile: 'main.py',
     entry: 'main.py',
     files: {
@@ -385,7 +385,7 @@ mod tests {
   ProjectTemplate(
     id: 'cmake-cpp',
     name: 'C++ · CMake',
-    description: 'Bibliothèque + exécutable + tests CTest',
+    description: 'Library + executable + CTest tests',
     iconFile: 'CMakeLists.txt',
     entry: 'src/main.cpp',
     files: {
@@ -575,7 +575,7 @@ describe('greet', () => {
   ProjectTemplate(
     id: 'django',
     name: 'Django',
-    description: 'Projet web Python Django',
+    description: 'Python Django web project',
     iconFile: 'manage.py',
     entry: 'core/views.py',
     files: {
@@ -622,7 +622,7 @@ def home(request):
   ProjectTemplate(
     id: 'godot',
     name: 'Godot 4',
-    description: 'Jeu 2D GDScript (scène + joueur)',
+    description: '2D GDScript game (scene + player)',
     iconFile: 'project.godot',
     entry: 'scripts/player.gd',
     files: {
@@ -716,7 +716,7 @@ variant/thread_support=false
   ProjectTemplate(
     id: 'claude-agent',
     name: 'Agent IA (Claude API)',
-    description: 'Agent Python avec outils (lire, lister, chercher dans le projet)',
+    description: 'Python agent with tools (read, list, search the project)',
     iconFile: 'agent.py',
     entry: 'main.py',
     files: {
@@ -809,7 +809,7 @@ def test_list_files():
   ProjectTemplate(
     id: 'mcp-server-ts',
     name: 'Serveur MCP (TypeScript)',
-    description: 'Outils pour agents IA via le Model Context Protocol',
+    description: 'Tools for AI agents over the Model Context Protocol',
     iconFile: 'index.ts',
     entry: 'src/index.ts',
     files: {
@@ -875,7 +875,7 @@ await server.connect(new StdioServerTransport());
   ProjectTemplate(
     id: 'phaser-game',
     name: 'Jeu web (Phaser)',
-    description: 'Jeu 2D tactile jouable dans l\'aperçu du téléphone',
+    description: '2D touch game playable in the phone preview',
     iconFile: 'main.js',
     entry: 'src/main.js',
     files: {
@@ -952,8 +952,8 @@ new Phaser.Game({
   ),
   ProjectTemplate(
     id: 'avr-blink',
-    name: 'Embarqué AVR (C bare-metal)',
-    description: 'Clignotement LED ATmega328P (Arduino Uno), compilé en .hex',
+    name: 'Embedded AVR (bare-metal C)',
+    description: 'ATmega328P LED blink (Arduino Uno), built to .hex',
     iconFile: 'Makefile',
     entry: 'main.c',
     files: {
@@ -1002,7 +1002,7 @@ clean:
   ProjectTemplate(
     id: 'mkdocs-docs',
     name: 'Documentation (MkDocs Material)',
-    description: 'Site de documentation avec recherche et thème sombre',
+    description: 'Documentation site with search and dark theme',
     iconFile: 'README.md',
     entry: 'docs/index.md',
     files: {
@@ -1028,7 +1028,7 @@ nav:
   ProjectTemplate(
     id: 'php-web',
     name: 'PHP (web + tests)',
-    description: 'Page web PHP 8.5, classes PSR-4, PHPUnit, aperçu sur le téléphone',
+    description: 'PHP 8.5 web page, PSR-4 classes, PHPUnit, preview on the phone',
     iconFile: 'index.php',
     entry: 'public/index.php',
     files: {

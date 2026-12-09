@@ -5,6 +5,7 @@ import '../../app_services.dart';
 import '../../plugins/plugin.dart';
 import '../theme/ide_theme.dart';
 import '../widgets/ide_widgets.dart';
+import '../../l10n.dart';
 
 /// What a file is, from its first bytes (and extension for images).
 enum FileKind { text, image, binary }
@@ -36,7 +37,7 @@ String describeMagic(Uint8List b) {
 
   if (at(0, [0x7f, 0x45, 0x4c, 0x46])) {
     final bits = b.length > 4 && b[4] == 2 ? '64 bits' : '32 bits';
-    final type = b.length > 17 ? {1: 'objet', 2: 'exécutable', 3: 'exécutable PIE / bibliothèque', 4: 'core dump'}[b[16]] : null;
+    final type = b.length > 17 ? {1: 'objet', 2: tr('executable', 'exécutable'), 3: tr('PIE executable / library', 'exécutable PIE / bibliothèque'), 4: 'core dump'}[b[16]] : null;
     final machine = b.length > 19
         ? {0x03: 'x86', 0x28: 'ARM', 0x3e: 'x86-64', 0xb7: 'AArch64', 0xf3: 'RISC-V', 0x53: 'AVR', 0x08: 'MIPS'}[b[18] | (b[19] << 8)]
         : null;
@@ -122,14 +123,14 @@ class _HexViewScreenState extends State<HexViewScreen> {
     final v = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Aller à l\'offset'),
+        title: Text(tr('Go to offset', 'Aller à l\'offset')),
         content: TextField(
           controller: c,
           autofocus: true,
           decoration: const InputDecoration(hintText: '0x1a40 ou 6720'),
           onSubmitted: (s) => Navigator.pop(ctx, s),
         ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Aller'))],
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(tr('Go', 'Aller')))],
       ),
     );
     if (v == null) return;
@@ -144,7 +145,7 @@ class _HexViewScreenState extends State<HexViewScreen> {
     final q = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Chercher du texte'),
+        title: Text(tr('Find text', 'Chercher du texte')),
         content: TextField(controller: c, autofocus: true, onSubmitted: (s) => Navigator.pop(ctx, s)),
         actions: [FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Chercher'))],
       ),
@@ -160,12 +161,12 @@ class _HexViewScreenState extends State<HexViewScreen> {
       if (ok) {
         _scroll.jumpTo(((i ~/ 16) * _rowHeight).clamp(0, _scroll.position.maxScrollExtent));
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Trouvé à 0x${_hex(i, 1)}')));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Found at 0x${_hex(i, 1)}', 'Trouvé à 0x${_hex(i, 1)}'))));
         }
         return;
       }
     }
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Introuvable')));
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Not found', 'Introuvable'))));
   }
 
   void _analyze() {
@@ -180,9 +181,9 @@ class _HexViewScreenState extends State<HexViewScreen> {
         builder: (ctx, scroll) => ListView(
           controller: scroll,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text('Analyser ce fichier', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              child: Text(tr('Analyze this file', 'Analyser ce fichier'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             ),
             for (final (m, t) in tasks)
               ListTile(
@@ -210,10 +211,10 @@ class _HexViewScreenState extends State<HexViewScreen> {
       appBar: AppBar(
         title: Text(widget.name, overflow: TextOverflow.ellipsis),
         actions: [
-          IconButton(tooltip: 'Chercher du texte', onPressed: _findText, icon: const Icon(Icons.search_rounded)),
-          IconButton(tooltip: 'Aller à l\'offset', onPressed: _goto, icon: const Icon(Icons.my_location_rounded)),
+          IconButton(tooltip: tr('Find text', 'Chercher du texte'), onPressed: _findText, icon: const Icon(Icons.search_rounded)),
+          IconButton(tooltip: tr('Go to offset', 'Aller à l\'offset'), onPressed: _goto, icon: const Icon(Icons.my_location_rounded)),
           IconButton(
-            tooltip: 'Copier le dump visible',
+            tooltip: tr('Copy visible dump', 'Copier le dump visible'),
             onPressed: () {
               final b = StringBuffer();
               for (var r = 0; r < _rows && r < 4096; r++) {
@@ -242,7 +243,7 @@ class _HexViewScreenState extends State<HexViewScreen> {
               children: [
                 Pill(kind, color: Ide.accent, icon: Icons.memory_rounded),
                 Pill(_size(widget.totalSize), icon: Icons.data_usage_rounded),
-                if (truncated) Pill('${_size(widget.bytes.length)} affichés', color: Ide.warning),
+                if (truncated) Pill(tr('${_size(widget.bytes.length)} shown', '${_size(widget.bytes.length)} affichés'), color: Ide.warning),
               ],
             ),
           ),
@@ -297,10 +298,10 @@ class ImageViewScreen extends StatelessWidget {
         child: Image.memory(
           bytes,
           filterQuality: FilterQuality.none, // pixel art stays crisp when zoomed
-          errorBuilder: (_, _, _) => const EmptyState(
+          errorBuilder: (_, _, _) => EmptyState(
             icon: Icons.broken_image_outlined,
             title: 'Image illisible',
-            message: 'Format non pris en charge.',
+            message: tr('Unsupported format.', 'Format non pris en charge.'),
           ),
         ),
       ),

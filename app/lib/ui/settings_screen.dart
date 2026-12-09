@@ -7,6 +7,7 @@ import '../settings/global_env.dart';
 import 'linux_env_screen.dart';
 import 'theme/editor_themes.dart';
 import 'theme/ide_theme.dart';
+import '../l10n.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -15,15 +16,31 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppServices.instance.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Paramètres')),
+      appBar: AppBar(title: Text(tr('Settings', 'Paramètres'))),
       body: ValueListenableBuilder(
         valueListenable: store,
         builder: (context, s, _) => ListView(
           padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
-            const _Section('Éditeur'),
             ListTile(
-              title: const Text('Taille du texte'),
+              leading: const Icon(Icons.translate_rounded),
+              title: Text(tr('Language', 'Langue')),
+              trailing: DropdownButton<String>(
+                value: languageSetting,
+                underline: const SizedBox(),
+                items: [
+                  DropdownMenuItem(value: 'system', child: Text(tr('Phone language', 'Langue du téléphone'))),
+                  const DropdownMenuItem(value: 'en', child: Text('English')),
+                  const DropdownMenuItem(value: 'fr', child: Text('Français')),
+                ],
+                onChanged: (v) {
+                  if (v != null) setLanguage(v);
+                },
+              ),
+            ),
+            _Section(tr('Editor', 'Éditeur')),
+            ListTile(
+              title: Text(tr('Text size', 'Taille du texte')),
               subtitle: Slider(
                 value: s.fontSize,
                 min: 9,
@@ -74,25 +91,25 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
             SwitchListTile(
-              title: const Text('Retour à la ligne automatique'),
-              subtitle: const Text('Les longues lignes passent à la ligne au lieu de défiler'),
+              title: Text(tr('Word wrap', 'Retour à la ligne automatique')),
+              subtitle: Text(tr('Long lines wrap instead of scrolling', 'Les longues lignes passent à la ligne au lieu de défiler')),
               value: s.wordWrap,
               onChanged: (v) => store.update((x) => x.copyWith(wordWrap: v)),
             ),
             SwitchListTile(
-              title: const Text('Numéros de ligne'),
+              title: Text(tr('Line numbers', 'Numéros de ligne')),
               value: s.lineNumbers,
               onChanged: (v) => store.update((x) => x.copyWith(lineNumbers: v)),
             ),
             SwitchListTile(
-              title: const Text('Fermeture automatique des paires'),
+              title: Text(tr('Auto-close brackets', 'Fermeture automatique des paires')),
               subtitle: const Text('( ) [ ] { } " " \' \''),
               value: s.autoCloseBrackets,
               onChanged: (v) => store.update((x) => x.copyWith(autoCloseBrackets: v)),
             ),
             ListTile(
-              title: const Text('Indentation par défaut'),
-              subtitle: const Text('Utilisée quand le fichier ne permet pas de la détecter'),
+              title: Text(tr('Default indentation', 'Indentation par défaut')),
+              subtitle: Text(tr('Used when the file doesn\'t reveal it', 'Utilisée quand le fichier ne permet pas de la détecter')),
               trailing: SegmentedButton<int>(
                 segments: const [
                   ButtonSegment(value: 2, label: Text('2')),
@@ -103,47 +120,47 @@ class SettingsScreen extends StatelessWidget {
                 onSelectionChanged: (v) => store.update((x) => x.copyWith(tabSize: v.first)),
               ),
             ),
-            const _Section('Fichiers'),
+            _Section(tr('Files', 'Fichiers')),
             SwitchListTile(
-              title: const Text('Enregistrement automatique'),
-              subtitle: const Text('Après une pause de frappe et en quittant l\'app'),
+              title: Text(tr('Auto save', 'Enregistrement automatique')),
+              subtitle: Text(tr('After a typing pause and when leaving the app', 'Après une pause de frappe et en quittant l\'app')),
               value: s.autoSave,
               onChanged: (v) => store.update((x) => x.copyWith(autoSave: v)),
             ),
             ListTile(
               leading: const Icon(Icons.palette_outlined),
-              title: const Text('Thème de l\'éditeur'),
+              title: Text(tr('Editor theme', 'Thème de l\'éditeur')),
               subtitle: Text(editorThemeById(s.editorTheme).label),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EditorThemeScreen())),
             ),
             SwitchListTile(
-              title: const Text('Formater à l\'enregistrement'),
-              subtitle: const Text('Via le serveur de langage (Prettier, gofmt, rustfmt, clang-format…)'),
+              title: Text(tr('Format on save', 'Formater à l\'enregistrement')),
+              subtitle: Text(tr('Through the language server (Prettier, gofmt, rustfmt, clang-format…)', 'Via le serveur de langage (Prettier, gofmt, rustfmt, clang-format…)')),
               value: s.formatOnSave,
               onChanged: (v) => store.update((x) => x.copyWith(formatOnSave: v)),
             ),
-            const _Section('Exécution'),
+            _Section(tr('Run', 'Exécution')),
             ListTile(
               leading: const Icon(Icons.terminal_rounded),
               title: const Text('Environnement Linux'),
-              subtitle: const Text('Python, Node, git, compilateurs, serveurs de langage'),
+              subtitle: Text(tr('Python, Node, git, compilers, language servers', 'Python, Node, git, compilateurs, serveurs de langage')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LinuxEnvScreen())),
             ),
             ListTile(
               leading: const Icon(Icons.key_rounded),
-              title: const Text('Variables globales'),
-              subtitle: const Text('Clés API (agents IA, cloud) disponibles dans tous les projets'),
+              title: Text(tr('Global variables', 'Variables globales')),
+              subtitle: Text(tr('API keys (AI agents, cloud) available in every project', 'Clés API (agents IA, cloud) disponibles dans tous les projets')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GlobalEnvScreen())),
             ),
-            const _Section('À propos'),
+            _Section(tr('About', 'À propos')),
             ListTile(
               title: const Text('MobCode $appVersion'),
               subtitle: Text(
-                '${AppServices.instance.registry.length} plugins · cœur ${NativeCore.available ? 'natif (Rust)' : 'Dart'}\n'
-                'Police JetBrains Mono (SIL OFL 1.1)',
+                tr('${AppServices.instance.registry.length} plugins · ${NativeCore.available ? 'native core (Rust)' : 'Dart core'}\nJetBrains Mono font (SIL OFL 1.1)', '${AppServices.instance.registry.length} plugins · cœur ${NativeCore.available ? 'natif (Rust)' : 'Dart'}\n'
+                'Police JetBrains Mono (SIL OFL 1.1)'),
               ),
             ),
           ],
@@ -187,17 +204,17 @@ class _GlobalEnvScreenState extends State<GlobalEnvScreen> {
     });
   }
 
-  static const _example = '# Une variable par ligne : CLE=valeur (le projet peut les redéfinir dans .mobcode/env)\n'
+  static String get _example => tr('# One variable per line: KEY=value (a project can override them in .mobcode/env)\n# ANTHROPIC_API_KEY=sk-ant-...\n# OPENAI_API_KEY=sk-...\n# GEMINI_API_KEY=...\n# GITHUB_TOKEN=ghp_...\n', '# Une variable par ligne : CLE=valeur (le projet peut les redéfinir dans .mobcode/env)\n'
       '# ANTHROPIC_API_KEY=sk-ant-...\n'
       '# OPENAI_API_KEY=sk-...\n'
       '# GEMINI_API_KEY=...\n'
-      '# GITHUB_TOKEN=ghp_...\n';
+      '# GITHUB_TOKEN=ghp_...\n');
 
   Future<void> _save() async {
     await GlobalEnv.writeText(_text.text);
     if (!mounted) return;
     final n = parseEnvFile(_text.text).length;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$n variable(s) enregistrée(s)')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('$n variable(s) saved', '$n variable(s) enregistrée(s)'))));
     Navigator.pop(context);
   }
 
@@ -206,14 +223,14 @@ class _GlobalEnvScreenState extends State<GlobalEnvScreen> {
     final keys = parseEnvFile(_text.text).keys.toList();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Variables globales'),
+        title: Text(tr('Global variables', 'Variables globales')),
         actions: [
           IconButton(
-            tooltip: _hidden ? 'Afficher les valeurs' : 'Masquer les valeurs',
+            tooltip: _hidden ? tr('Show values', 'Afficher les valeurs') : tr('Hide values', 'Masquer les valeurs'),
             onPressed: () => setState(() => _hidden = !_hidden),
             icon: Icon(_hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
           ),
-          TextButton(onPressed: _loaded ? _save : null, child: const Text('Enregistrer')),
+          TextButton(onPressed: _loaded ? _save : null, child: Text(tr('Save', 'Enregistrer'))),
         ],
       ),
       body: !_loaded
@@ -221,9 +238,9 @@ class _GlobalEnvScreenState extends State<GlobalEnvScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Exportées dans chaque tâche (Run, agents IA, déploiement), localement et sur les hôtes SSH. '
-                  'Stockées dans le stockage privé de l\'app, jamais dans vos projets.',
+                Text(
+                  tr('Exported to every task (Run, AI agents, deployment), locally and on SSH hosts. Kept in the app\'s private storage, never in your projects.', 'Exportées dans chaque tâche (Run, agents IA, déploiement), localement et sur les hôtes SSH. '
+                  'Stockées dans le stockage privé de l\'app, jamais dans vos projets.'),
                   style: TextStyle(color: Ide.textMuted, fontSize: 13),
                 ),
                 const SizedBox(height: 12),
@@ -234,7 +251,7 @@ class _GlobalEnvScreenState extends State<GlobalEnvScreen> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(color: Ide.panel, borderRadius: BorderRadius.circular(8)),
                       child: Text(
-                        keys.isEmpty ? 'Aucune variable — touchez pour modifier' : keys.map((k) => '$k=••••••').join('\n'),
+                        keys.isEmpty ? tr('No variables — tap to edit', 'Aucune variable — touchez pour modifier') : keys.map((k) => '$k=••••••').join('\n'),
                         style: Ide.code(size: 13),
                       ),
                     ),
@@ -265,7 +282,7 @@ class EditorThemeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppServices.instance.settings;
     return Scaffold(
-      appBar: AppBar(title: const Text('Thème de l\'éditeur')),
+      appBar: AppBar(title: Text(tr('Editor theme', 'Thème de l\'éditeur'))),
       body: ValueListenableBuilder(
         valueListenable: store,
         builder: (context, s, _) => ListView(
@@ -316,7 +333,7 @@ class EditorThemeScreen extends StatelessWidget {
     return TextSpan(
       style: TextStyle(color: t.text),
       children: [
-        TextSpan(text: '// Calcule le total\n', style: k('comment')),
+        TextSpan(text: tr('// Computes the total\n', '// Calcule le total\n'), style: k('comment')),
         TextSpan(text: 'fun ', style: k('keyword')),
         TextSpan(text: 'total', style: k('title')),
         const TextSpan(text: '(items: '),

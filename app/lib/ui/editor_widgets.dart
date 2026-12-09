@@ -4,6 +4,7 @@ import 'package:re_editor/re_editor.dart';
 import 'workbench/edit_ops.dart';
 
 import 'theme/ide_theme.dart';
+import '../l10n.dart';
 
 /// In-file find / replace bar (re_editor `findBuilder`).
 class FindPanel extends StatelessWidget implements PreferredSizeWidget {
@@ -53,9 +54,9 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
                       controller: controller.findInputController,
                       focusNode: controller.findInputFocusNode,
                       style: const TextStyle(fontSize: 14),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         isDense: true,
-                        hintText: 'Rechercher',
+                        hintText: tr('Search', 'Rechercher'),
                         border: InputBorder.none,
                       ),
                     ),
@@ -93,20 +94,20 @@ class FindPanel extends StatelessWidget implements PreferredSizeWidget {
                         controller: controller.replaceInputController,
                         focusNode: controller.replaceInputFocusNode,
                         style: const TextStyle(fontSize: 14),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           isDense: true,
-                          hintText: 'Remplacer',
+                          hintText: tr('Replace', 'Remplacer'),
                           border: InputBorder.none,
                         ),
                       ),
                     ),
                     TextButton(
                       onPressed: result == null ? null : controller.replaceMatch,
-                      child: const Text('Remplacer'),
+                      child: Text(tr('Replace', 'Remplacer')),
                     ),
                     TextButton(
                       onPressed: result == null ? null : controller.replaceAllMatches,
-                      child: const Text('Tout'),
+                      child: Text(tr('All', 'Tout')),
                     ),
                   ],
                 ),
@@ -176,7 +177,7 @@ class CodeKeysBar extends StatelessWidget {
               controller.copy();
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(duration: Duration(milliseconds: 1200), content: Text('Copié')));
+              ).showSnackBar(SnackBar(duration: Duration(milliseconds: 1200), content: Text(tr('Copied', 'Copié'))));
             }, icon: Icons.content_copy_rounded),
             key('', controller.cut, icon: Icons.content_cut_rounded),
             key('', controller.paste, icon: Icons.content_paste_rounded),
@@ -260,18 +261,18 @@ class SelectionActionBar extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            action(Icons.content_copy_rounded, 'Copier', () async {
+            action(Icons.content_copy_rounded, tr('Copy', 'Copier'), () async {
               await controller.copy();
-              done(lines > 1 ? '$lines lignes copiées' : 'Copié');
+              done(lines > 1 ? tr('$lines lines copied', '$lines lignes copiées') : tr('Copied', 'Copié'));
             }),
             action(Icons.content_cut_rounded, 'Couper', () {
               controller.cut();
-              done('Coupé');
+              done(tr('Cut', 'Coupé'));
             }),
-            action(Icons.content_paste_rounded, 'Coller', controller.paste),
-            if (!controller.isAllSelected) action(Icons.select_all_rounded, 'Tout', controller.selectAll),
+            action(Icons.content_paste_rounded, tr('Paste', 'Coller'), controller.paste),
+            if (!controller.isAllSelected) action(Icons.select_all_rounded, tr('All', 'Tout'), controller.selectAll),
             IconButton(
-              tooltip: 'Désélectionner',
+              tooltip: tr('Deselect', 'Désélectionner'),
               visualDensity: VisualDensity.compact,
               onPressed: controller.cancelSelection,
               icon: const Icon(Icons.close_rounded, size: 17, color: Ide.textMuted),

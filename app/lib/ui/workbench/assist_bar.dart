@@ -5,6 +5,7 @@ import '../../lsp/lsp_client.dart';
 import '../theme/ide_theme.dart';
 import '../widgets/safe_listenable_builder.dart';
 import 'open_doc.dart';
+import '../../l10n.dart';
 
 /// Most severe diagnostic on the cursor's line (the one the developer is
 /// looking at), or null.
@@ -99,7 +100,7 @@ class AssistBar extends StatelessWidget {
           ),
         IconButton(
           visualDensity: VisualDensity.compact,
-          tooltip: 'Masquer',
+          tooltip: tr('Hide', 'Masquer'),
           onPressed: () => doc.signature.value = null,
           icon: const Icon(Icons.close_rounded, size: 16),
         ),

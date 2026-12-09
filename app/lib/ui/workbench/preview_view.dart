@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../theme/ide_theme.dart';
+import '../../l10n.dart';
 
 /// In-app browser for the running dev server.
 class PreviewView extends StatefulWidget {
@@ -74,7 +75,7 @@ class _PreviewViewState extends State<PreviewView> {
           color: Ide.panel,
           child: Row(
             children: [
-              btn(Icons.arrow_back_rounded, 'Précédent', () => _web.goBack()),
+              btn(Icons.arrow_back_rounded, tr('Back', 'Précédent'), () => _web.goBack()),
               btn(Icons.refresh_rounded, 'Recharger', () => _web.reload()),
               Expanded(
                 child: Container(
@@ -100,7 +101,7 @@ class _PreviewViewState extends State<PreviewView> {
               btn(Icons.desktop_windows_outlined, 'Vue bureau', _toggleDesktop, on: _desktop),
               btn(
                 Icons.open_in_new_rounded,
-                'Ouvrir dans le navigateur',
+                tr('Open in browser', 'Ouvrir dans le navigateur'),
                 () => launchUrl(widget.url, mode: LaunchMode.externalApplication),
               ),
             ],
@@ -119,14 +120,14 @@ class _PreviewViewState extends State<PreviewView> {
                         const Icon(Icons.wifi_off_rounded, color: Ide.textFaint, size: 32),
                         const SizedBox(height: 10),
                         Text(
-                          'Le serveur ne répond pas encore sur $display',
+                          tr('The server is not answering yet on $display', 'Le serveur ne répond pas encore sur $display'),
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: Ide.textMuted),
                         ),
                         const SizedBox(height: 4),
                         Text(_error!, style: const TextStyle(color: Ide.textFaint, fontSize: 12)),
                         const SizedBox(height: 12),
-                        OutlinedButton(onPressed: () => _web.reload(), child: const Text('Réessayer')),
+                        OutlinedButton(onPressed: () => _web.reload(), child: Text(tr('Retry', 'Réessayer'))),
                       ],
                     ),
                   ),

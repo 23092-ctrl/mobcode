@@ -3,6 +3,7 @@ import 'package:re_highlight/re_highlight.dart';
 import '../ui/highlight.dart';
 import 'lsp_client.dart';
 import 'snippets.dart';
+import '../l10n.dart';
 
 /// Completion that works for every language with nothing installed:
 /// language keywords/types/built-ins (taken from the highlight grammar),
@@ -77,8 +78,8 @@ List<CompletionItem> grammarKeywords(String? highlightId) {
 
 String _kindName(int kind) => switch (kind) {
   _kClass => 'type',
-  _kFunction => 'intégré',
-  _ => 'mot-clé',
+  _kFunction => tr('built-in', 'intégré'),
+  _ => tr('keyword', 'mot-clé'),
 };
 
 final _identifier = RegExp(r'[A-Za-z_$][A-Za-z0-9_$]{2,}');
@@ -103,7 +104,7 @@ List<CompletionItem> documentWords(Iterable<String> texts, {int limit = 4000}) {
         insertText: e.key,
         filterText: e.key,
         sortText: '4${e.key}',
-        detail: 'dans le code',
+        detail: tr('in the code', 'dans le code'),
       ),
   ];
 }
@@ -168,7 +169,7 @@ List<CompletionItem> languageKeywords(String? languageId, String? highlightId) {
     return [
       for (final w in extra.split(' '))
         if (w.isNotEmpty && seen.add(w))
-          CompletionItem(label: w, kind: _kKeyword, insertText: w, filterText: w, sortText: '3$w', detail: 'mot-clé'),
+          CompletionItem(label: w, kind: _kKeyword, insertText: w, filterText: w, sortText: '3$w', detail: tr('keyword', 'mot-clé')),
       for (final i in grammarKeywords(highlightId))
         if (seen.add(i.label)) i,
     ];

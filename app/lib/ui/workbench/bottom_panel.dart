@@ -12,6 +12,7 @@ import '../../debug/debug_session.dart';
 import 'debug_view.dart';
 import 'open_doc.dart';
 import 'preview_view.dart';
+import '../../l10n.dart';
 
 enum BottomView { terminal, problems, debug, preview }
 
@@ -122,33 +123,33 @@ class BottomPanel extends StatelessWidget {
                   onTap: () => onView(BottomView.terminal),
                 ),
                 _PanelTab(
-                  label: 'PROBLÈMES',
+                  label: tr('PROBLEMS', 'PROBLÈMES'),
                   count: problems.length + build.length,
                   selected: view == BottomView.problems,
                   onTap: () => onView(BottomView.problems),
                 ),
                 if (debug != null)
                   _PanelTab(
-                    label: 'DÉBOGAGE',
+                    label: tr('DEBUG', 'DÉBOGAGE'),
                     selected: view == BottomView.debug,
                     onTap: () => onView(BottomView.debug),
                   ),
                 if (previewUrl != null)
                   _PanelTab(
-                    label: 'APERÇU',
+                    label: tr('PREVIEW', 'APERÇU'),
                     selected: view == BottomView.preview,
                     onTap: () => onView(BottomView.preview),
                   ),
                 const Spacer(),
                 if (view == BottomView.terminal)
                   IconButton(
-                    tooltip: 'Nouveau terminal',
+                    tooltip: tr('New terminal', 'Nouveau terminal'),
                     iconSize: 19,
                     onPressed: onNewShell,
                     icon: const Icon(Icons.add_rounded, color: Ide.textMuted),
                   ),
                 IconButton(
-                  tooltip: 'Masquer le panneau',
+                  tooltip: tr('Hide panel', 'Masquer le panneau'),
                   iconSize: 19,
                   onPressed: onHide,
                   icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Ide.textMuted),
@@ -178,7 +179,7 @@ class BottomPanel extends StatelessWidget {
         child: OutlinedButton.icon(
           onPressed: onNewShell,
           icon: const Icon(Icons.terminal_rounded, size: 18),
-          label: const Text('Nouveau terminal'),
+          label: Text(tr('New terminal', 'Nouveau terminal')),
         ),
       );
     }
@@ -264,9 +265,9 @@ class BottomPanel extends StatelessWidget {
 
   Widget _problems(List<(OpenDoc, Diagnostic)> problems, List<(TerminalSession, BuildProblem)> build) {
     if (problems.isEmpty && build.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'Aucun problème : ni dans les fichiers ouverts, ni dans la sortie des tâches.',
+          tr('No problems: none in open files or in task output.', 'Aucun problème : ni dans les fichiers ouverts, ni dans la sortie des tâches.'),
           textAlign: TextAlign.center,
           style: TextStyle(color: Ide.textFaint, fontSize: 13),
         ),
@@ -448,7 +449,7 @@ class _TerminalKeys extends StatelessWidget {
     session.controller.clearSelection();
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(duration: const Duration(seconds: 2), content: Text('${text.split('\n').length} ligne(s) copiée(s)')),
+        SnackBar(duration: const Duration(seconds: 2), content: Text(tr('${text.split('\n').length} line(s) copied', '${text.split('\n').length} ligne(s) copiée(s)'))),
       );
     }
   }
@@ -474,11 +475,11 @@ class _TerminalKeys extends StatelessWidget {
           listenable: session.controller,
           builder: (context, _) => _iconKey(
             session.controller.selection == null ? Icons.copy_all_rounded : Icons.content_copy_rounded,
-            session.controller.selection == null ? 'Copier toute la sortie' : 'Copier la sélection',
+            session.controller.selection == null ? tr('Copy all output', 'Copier toute la sortie') : tr('Copy selection', 'Copier la sélection'),
             () => _copy(context),
           ),
         ),
-        _iconKey(Icons.content_paste_rounded, 'Coller', _paste),
+        _iconKey(Icons.content_paste_rounded, tr('Paste', 'Coller'), _paste),
         Container(width: 1, margin: const EdgeInsets.symmetric(vertical: 9, horizontal: 4), color: Ide.divider),
         for (final (label, seq) in _keys)
           InkWell(
