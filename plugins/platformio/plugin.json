@@ -1,6 +1,6 @@
 {
   "id": "platformio",
-  "name": "PlatformIO (embarqué)",
+  "name": "PlatformIO (embedded)",
   "kind": "framework",
   "version": "1.0.0",
   "description": "Firmware for microcontrollers.",

@@ -1,40 +1,99 @@
 # MobCode
 
-Éditeur de code mobile léger (Android) pour développer **et déployer** de vrais
-projets depuis un téléphone : plugins pour les langages, frameworks et cibles
-de déploiement, exécution locale ou sur un hôte SSH pour les gros projets.
+**A real code editor for people whose only computer is a phone.** Write, run, preview,
+share and deploy real projects from an Android phone. Files live on the phone, or on any
+server you reach over SSH.
 
-- `core/` : cœur Rust (buffer rope, plugins, tâches, recherche) exposé en C ABI.
-- `plugins/` : catalogue intégré (36 langages, 20 frameworks, 12 cibles de déploiement).
-- `app/` : application Flutter.
-- `docs/ARCHITECTURE.md` : décisions, format des plugins, feuille de route.
+Many students around me in Nouakchott learn to code with a phone and no laptop. Mobile
+editors tend to be text boxes with syntax colors: no errors as you type, no way to run a web
+page, no way to show it to anyone. MobCode is a full editor that fits in a pocket.
 
-## Ce que fait la version actuelle
+## Try it
 
-- Projets **locaux** (stockage de l'app) et **distants** (dépôt sur un serveur,
-  édité via SFTP : rien n'est copié sur le téléphone ; recherche et ouverture rapide
-  exécutées côté serveur).
-- Éditeur optimisé gros fichiers (re_editor), coloration pour tous les langages
-  du catalogue, onglets, rechercher/remplacer, barre de symboles au-dessus du clavier,
-  enregistrement atomique.
-- Recherche dans le projet, ouverture rapide floue (Ctrl+P). En distant : ripgrep, GNU grep
-  ou find+grep POSIX selon ce que l'hôte possède (BusyBox/Alpine compris).
-- **Intelligence de code (LSP)** : erreurs en direct dans la marge et le panneau Problèmes,
-  autocomplétion, aller à la définition (F12), documentation du symbole. Le serveur de langage
-  tourne sur l'hôte SSH pour les projets distants ; s'il manque, l'app propose de l'installer.
-- Tâches des plugins (run/build/test/dev server/deploy) dans un terminal intégré,
-  en local (pty) ou sur l'hôte SSH ; la commande exacte est toujours montrée avant
-  exécution ; variables de déploiement dans `.mobcode/env`.
-- Profils SSH (mot de passe ou clé) stockés dans le Keystore, clé d'hôte épinglée
-  à la première connexion (refus en cas de changement).
+- **APK:** see [Releases](https://github.com/23092-ctrl/mobcode/releases) (Android 8+, arm64;
+  an x86_64 build runs in the Android emulator).
+- First steps: **New project → HTML · CSS · JS → Run → Instant preview**. Your page opens
+  inside the app. Tap the QR icon and a friend on the same Wi-Fi scans it to open your site
+  on their phone. Each time you save, their page reloads.
 
-## Développer
+## What it does
+
+- **Instant preview** (new): a web server built into the app serves HTML/CSS/JS projects with
+  live reload on save. It works on a fresh phone, with no Linux, Node or Python to install, and
+  for SSH projects too.
+- **Share on Wi-Fi** (new): one tap opens the running preview, from the instant preview or
+  any dev server (Vite, Flask, Express…), to phones on the same Wi-Fi or on your hotspot,
+  through a QR code.
+- **English and French** (new): follows the phone's language, or choose it in
+  Settings → Language.
+- **Code intelligence (LSP):** errors in the gutter and the Problems panel, completion, go to
+  definition, references, rename, format. Language servers run on the phone (built-in Linux) or
+  on the SSH host.
+- **Run, test and debug:** plugin tasks (run, build, test, dev server, deploy) in a built-in
+  terminal. Visual debugger for C/C++/Rust (GDB), Python (debugpy) and JS/TS. A test view
+  parses pytest/Jest/Vitest/go/cargo results.
+- **Built-in Linux** (arm64): Alpine (3.8 MB, verified with SHA-256) under proot, no root.
+  Run Python, Node.js, git, gcc, Go or Rust on the phone. Tasks offer to install what they
+  are missing.
+- **Remote projects:** edit a repository on a server over SFTP (nothing copied to the phone).
+  Search, builds and language servers run on the server. The host key is pinned on first
+  connection.
+- **Git:** status, diff, stage, commit and push, branches, stash, and per-file history.
+- **228 plugins** for languages, frameworks, tools and deploy targets, with
+  [20 project templates](app/lib/workspace/templates.dart).
+- Also: Emmet, an HTTP client (`.http` files), a binary/hex viewer, local file history,
+  split editor and a command palette.
+
+## Built before and during the Peninsula Innovation Hackathon
+
+To be transparent with the judges: the base of MobCode (editor, LSP, debugger, Linux
+environment, SSH, plugins) was written **Oct 18–20, 2026, before the hackathon**. It was moved
+from a private repository whose history was not kept. Commit
+[`8003cd1`](https://github.com/23092-ctrl/mobcode/commit/8003cd1) holds that base unchanged.
+
+**Built during the event (Dec 9–10, 2026)**, every commit after `8003cd1`:
+
+| Change | Why |
+|---|---|
+| English UI with a French option (~550 strings, 228 plugin manifests, 20 templates) | The app was French only |
+| Instant preview: built-in web server, live reload, path checks | Previewing a web page needed Linux + Node + `npx serve` |
+| Share on Wi-Fi: TCP relay + QR code | Showing your work to a friend needed a deployment |
+| Tests for all of the above (108 Flutter tests in total, 28 Rust) | |
+
+## Layout
+
+- `app/`: the Flutter application.
+- `core/`: Rust core (rope buffer, plugin validation, task resolution, search), exposed through a
+  C ABI. The app falls back to Dart when the native core isn't built.
+- `plugins/`: the built-in catalog, generated by `tools/gen_plugins.py`. English text comes from
+  `tools/plugin_i18n.json`, with the French original kept in `*_fr` fields.
+- `docs/ARCHITECTURE.md`: design decisions, plugin format, roadmap (in French).
+
+## Develop
 
 ```sh
-cd core && cargo test                 # cœur Rust
-python3 tools/gen_plugins.py          # régénère plugins/ + app/assets/plugins_bundle.json
-cd app && flutter test && flutter run # application (tests e2e LSP auto-ignorés si clangd/dart absents)
-# Tests distants (SFTP, LSP via SSH, tâches) contre un conteneur jetable :
-#   voir l'en-tête de app/test/lsp_remote_e2e_test.dart
-tools/build_core_android.sh           # (optionnel) cœur natif pour Android
+cd core && cargo test                 # Rust core
+python3 tools/gen_plugins.py          # regenerates plugins/ + app/assets/plugins_bundle.json
+cd app && flutter test && flutter run # app (LSP end-to-end tests skip when clangd/dart are missing)
+tools/build_core_android.sh           # (optional) native core for Android
 ```
+
+Remote tests (SFTP, LSP over SSH, tasks) run against a throwaway container: see the header of
+`app/test/lsp_remote_e2e_test.dart`.
+
+## Credits
+
+- Bundled binaries (from Termux, see `tools/fetch_linux_env.sh`):
+  - [proot](https://github.com/termux/proot) (GPL-2.0)
+  - [talloc](https://talloc.samba.org) (LGPL-3.0)
+  - [libandroid-shmem](https://github.com/termux/libandroid-shmem) (BSD-3-Clause)
+- Alpine Linux is downloaded on first use, not bundled.
+- Font: JetBrains Mono (SIL OFL 1.1).
+- Flutter packages: see `app/pubspec.yaml`, including re_editor, xterm, dartssh2 and qr_flutter.
+- Built with help from Claude Code (Anthropic's Claude) for the hackathon changes: translation,
+  instant preview, Wi-Fi sharing and their tests. Directed, reviewed and tested by me.
+
+## License
+
+MIT for MobCode's own code (see [LICENSE](LICENSE)). Bundled third-party binaries keep their own
+licenses, listed above.

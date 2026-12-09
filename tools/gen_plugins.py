@@ -192,7 +192,7 @@ LANGS = [
          [T("build", "swift build (distant)", "swift build", target="remote")], detect=["Package.swift"]),
     lang("html", "HTML", ["html", "htm", "xhtml"], "xml", None, ("<!--", "-->"), "vscode-html-language-server",
          "npm i -g vscode-langservers-extracted", ["--stdio"], ["nodejs", "npm"],
-         [T("live", "Aperçu instantané (intégré, sans installation)", "mobcode:serve"),
+         [T("live", "Aperçu instantané", "mobcode:serve"),
           T("preview", "Aperçu (serveur statique)", "npx --yes serve -l 5000 .", background=True)], detect=["index.html"]),
     lang("css", "CSS", ["css"], "css", None, C, "vscode-css-language-server", "npm i -g vscode-langservers-extracted", ["--stdio"]),
     lang("scss", "SCSS / Sass", ["scss", "sass", "less"], "scss", "//", C, "vscode-css-language-server",
@@ -1486,7 +1486,10 @@ def apply_lsp_installs(plugins):
 # English in label/description and the French original in label_fr/description_fr.
 I18N = json.load(open(os.path.join(os.path.dirname(__file__), "plugin_i18n.json"), encoding="utf-8"))
 
+NAMES = {'Assembleur': 'Assembly', 'Requêtes HTTP (.http)': 'HTTP requests (.http)', 'iOS / Swift (distant)': 'iOS / Swift (remote)', 'PlatformIO (embarqué)': 'PlatformIO (embedded)', 'Analyse C/C++ (cppcheck, clang-tidy, Valgrind)': 'C/C++ analysis (cppcheck, clang-tidy, Valgrind)', 'TypeScript (projets référencés)': 'TypeScript (project references)', 'Ollama (modèles locaux)': 'Ollama (local models)', 'llm (CLI multi-modèles)': 'llm (multi-model CLI)', 'Sécurité du code (secrets, dépendances)': 'Code security (secrets, dependencies)', 'Analyse de binaires (ELF/PE)': 'Binary analysis (ELF/PE)', 'YARA (détection de motifs)': 'YARA (pattern detection)', 'Nmap (audit réseau)': 'Nmap (network audit)', 'Pandoc (conversion de documents)': 'Pandoc (document conversion)', 'Phaser (jeux web 2D)': 'Phaser (2D web games)', 'ADB (appareils Android)': 'ADB (Android devices)', 'Serveur MCP (TypeScript)': 'MCP server (TypeScript)', 'Serveur MCP (Python)': 'MCP server (Python)', 'Docker (hôte distant)': 'Docker (remote host)', 'npm (publier un paquet)': 'npm (publish a package)', 'PyPI (publier un paquet)': 'PyPI (publish a package)'}
+
 def localize(m):
+    m["name"] = NAMES.get(m["name"], m["name"])
     def pair(obj, key):
         fr = obj.get(key)
         if fr and fr in I18N:

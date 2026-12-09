@@ -1,6 +1,6 @@
 {
   "id": "mcp-server",
-  "name": "Serveur MCP (TypeScript)",
+  "name": "MCP server (TypeScript)",
   "kind": "framework",
   "version": "1.0.0",
   "description": "Expose tools and data to AI agents through the Model Context Protocol.",

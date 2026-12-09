@@ -1,6 +1,6 @@
 {
   "id": "docker",
-  "name": "Docker (hôte distant)",
+  "name": "Docker (remote host)",
   "kind": "deploy",
   "version": "1.0.0",
   "description": "Builds the image on the remote host (Docker isn't available on Android).",

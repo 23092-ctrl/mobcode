@@ -1,6 +1,6 @@
 {
   "id": "llm-cli",
-  "name": "llm (CLI multi-modèles)",
+  "name": "llm (multi-model CLI)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Ask any model (Claude, GPT, Gemini, Ollama) from the terminal, pipes included.",

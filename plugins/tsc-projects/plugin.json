@@ -1,6 +1,6 @@
 {
   "id": "tsc-projects",
-  "name": "TypeScript (projets référencés)",
+  "name": "TypeScript (project references)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Incremental builds of large TypeScript projects (project references).",

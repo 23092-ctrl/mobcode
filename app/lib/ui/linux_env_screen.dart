@@ -126,7 +126,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Environnement Linux')),
+      appBar: AppBar(title: Text(tr('Linux environment', 'Environnement Linux'))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

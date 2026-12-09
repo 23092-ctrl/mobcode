@@ -1,6 +1,6 @@
 {
   "id": "ios-swift",
-  "name": "iOS / Swift (distant)",
+  "name": "iOS / Swift (remote)",
   "kind": "framework",
   "version": "1.0.0",
   "description": "iOS builds on a remote Mac over SSH (Apple requires macOS).",

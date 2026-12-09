@@ -1,6 +1,6 @@
 {
   "id": "ollama",
-  "name": "Ollama (modèles locaux)",
+  "name": "Ollama (local models)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Offline language models. On a phone, stay with models ≤ 3B; the API (port 11434) serves Aider/OpenCode.",

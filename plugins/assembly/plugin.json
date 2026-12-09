@@ -1,6 +1,6 @@
 {
   "id": "assembly",
-  "name": "Assembleur",
+  "name": "Assembly",
   "kind": "language",
   "version": "1.0.0",
   "description": "Readable machine code.",

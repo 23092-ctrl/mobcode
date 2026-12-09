@@ -1,6 +1,6 @@
 {
   "id": "pandoc",
-  "name": "Pandoc (conversion de documents)",
+  "name": "Pandoc (document conversion)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Converts Markdown, reStructuredText, LaTeX, Word, EPUB…",

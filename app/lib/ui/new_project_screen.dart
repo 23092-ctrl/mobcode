@@ -97,7 +97,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
             decoration: InputDecoration(labelText: tr('Project name', 'Nom du projet'), errorText: error),
           ),
           const SizedBox(height: 20),
-          const Text('EMPLACEMENT', style: Ide.label),
+          Text(tr('LOCATION', 'EMPLACEMENT'), style: Ide.label),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,

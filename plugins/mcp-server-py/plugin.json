@@ -1,6 +1,6 @@
 {
   "id": "mcp-server-py",
-  "name": "Serveur MCP (Python)",
+  "name": "MCP server (Python)",
   "kind": "framework",
   "version": "1.0.0",
   "description": "MCP servers in Python (FastMCP).",

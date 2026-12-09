@@ -96,7 +96,7 @@ class _ProjectSettingsScreenState extends State<ProjectSettingsScreen> {
           const SizedBox(height: 12),
           DropdownButtonFormField<String?>(
             initialValue: profileId,
-            decoration: const InputDecoration(labelText: 'Profil SSH'),
+            decoration: InputDecoration(labelText: tr('SSH profile', 'Profil SSH')),
             items: [
               if (!p.isRemote) DropdownMenuItem(value: null, child: Text(tr('None (everything on the phone)', 'Aucun (tout sur le téléphone)'))),
               for (final s in profiles) DropdownMenuItem(value: s.id, child: Text('${s.name} · ${s.label}')),

@@ -1,6 +1,6 @@
 {
   "id": "binary-analysis",
-  "name": "Analyse de binaires (ELF/PE)",
+  "name": "Binary analysis (ELF/PE)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Static inspection: headers, sections, protections, strings, disassembly, hexdump.",

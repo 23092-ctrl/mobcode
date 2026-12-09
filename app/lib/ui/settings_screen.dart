@@ -143,7 +143,7 @@ class SettingsScreen extends StatelessWidget {
             _Section(tr('Run', 'Exécution')),
             ListTile(
               leading: const Icon(Icons.terminal_rounded),
-              title: const Text('Environnement Linux'),
+              title: Text(tr('Linux environment', 'Environnement Linux')),
               subtitle: Text(tr('Python, Node, git, compilers, language servers', 'Python, Node, git, compilateurs, serveurs de langage')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LinuxEnvScreen())),

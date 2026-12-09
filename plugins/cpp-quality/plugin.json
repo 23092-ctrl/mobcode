@@ -1,6 +1,6 @@
 {
   "id": "cpp-quality",
-  "name": "Analyse C/C++ (cppcheck, clang-tidy, Valgrind)",
+  "name": "C/C++ analysis (cppcheck, clang-tidy, Valgrind)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Static analysis, formatting and memory leak detection.",

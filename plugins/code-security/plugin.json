@@ -1,6 +1,6 @@
 {
   "id": "code-security",
-  "name": "Sécurité du code (secrets, dépendances)",
+  "name": "Code security (secrets, dependencies)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Before you push: leaked API keys, dependencies with known CVEs, an SBOM for compliance.",

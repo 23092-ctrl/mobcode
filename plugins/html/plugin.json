@@ -33,11 +33,11 @@
   "tasks": [
     {
       "id": "live",
-      "label": "Instant preview (built in, nothing to install)",
+      "label": "Instant preview",
       "command": "mobcode:serve",
       "scope": "project",
       "target": "auto",
-      "label_fr": "Aperçu instantané (intégré, sans installation)"
+      "label_fr": "Aperçu instantané"
     },
     {
       "id": "preview",

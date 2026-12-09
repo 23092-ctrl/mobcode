@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:markdown/markdown.dart' as md;
 import 'package:webview_flutter/webview_flutter.dart';
+import '../../l10n.dart';
 
 /// Markdown → standalone HTML page (GitHub flavour: tables, task lists,
 /// fenced code, autolinks), styled like a rendered README.
@@ -68,7 +69,7 @@ class _DocPreviewScreenState extends State<DocPreviewScreen> {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: Text(widget.title, overflow: TextOverflow.ellipsis),
-      actions: [IconButton(tooltip: 'Recharger', onPressed: _web.reload, icon: const Icon(Icons.refresh_rounded))],
+      actions: [IconButton(tooltip: tr('Reload', 'Recharger'), onPressed: _web.reload, icon: const Icon(Icons.refresh_rounded))],
     ),
     body: WebViewWidget(controller: _web),
   );

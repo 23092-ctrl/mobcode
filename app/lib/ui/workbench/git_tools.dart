@@ -150,7 +150,7 @@ Future<void> showBranchSheet(BuildContext context, ProjectFs fs, {required VoidC
                     content: TextField(
                       controller: c,
                       autofocus: true,
-                      decoration: const InputDecoration(hintText: 'feature/ma-fonctionnalite'),
+                      decoration: InputDecoration(hintText: tr('feature/my-feature', 'feature/ma-fonctionnalite')),
                       onSubmitted: (v) => Navigator.pop(d, v),
                     ),
                     actions: [FilledButton(onPressed: () => Navigator.pop(d, c.text), child: Text(tr('Create', 'Créer')))],

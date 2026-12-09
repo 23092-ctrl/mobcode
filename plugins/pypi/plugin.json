@@ -1,6 +1,6 @@
 {
   "id": "pypi",
-  "name": "PyPI (publier un paquet)",
+  "name": "PyPI (publish a package)",
   "kind": "deploy",
   "version": "1.0.0",
   "description": "",

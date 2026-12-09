@@ -1,6 +1,6 @@
 {
   "id": "nmap",
-  "name": "Nmap (audit réseau)",
+  "name": "Nmap (network audit)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Service discovery and auditing. Only on systems you are authorized to test.",

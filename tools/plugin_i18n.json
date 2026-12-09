@@ -504,5 +504,5 @@
  "Programmation système simple et explicite.": "Simple, explicit systems programming.",
  "zig build": "zig build",
  "Générateur de sites statiques en un binaire.": "Static site generator in a single binary.",
- "Aperçu instantané (intégré, sans installation)": "Instant preview (built in, nothing to install)"
+ "Aperçu instantané": "Instant preview"
 }

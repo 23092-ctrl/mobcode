@@ -1,6 +1,6 @@
 {
   "id": "adb",
-  "name": "ADB (appareils Android)",
+  "name": "ADB (Android devices)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Wireless debugging of another phone (or this one, via “Wireless debugging”): install, logs, shell.",

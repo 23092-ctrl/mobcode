@@ -859,7 +859,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                     const Icon(Icons.download_rounded, size: 18, color: Ide.text),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text('Installe d\'abord : ${missing.join(', ')}', style: const TextStyle(fontSize: 12.5)),
+                      child: Text(tr('Installs first: ${missing.join(', ')}', 'Installe d\'abord : ${missing.join(', ')}'), style: const TextStyle(fontSize: 12.5)),
                     ),
                   ],
                 ),

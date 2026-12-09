@@ -127,7 +127,7 @@ class _HexViewScreenState extends State<HexViewScreen> {
         content: TextField(
           controller: c,
           autofocus: true,
-          decoration: const InputDecoration(hintText: '0x1a40 ou 6720'),
+          decoration: InputDecoration(hintText: tr('0x1a40 or 6720', '0x1a40 ou 6720')),
           onSubmitted: (s) => Navigator.pop(ctx, s),
         ),
         actions: [FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(tr('Go', 'Aller')))],

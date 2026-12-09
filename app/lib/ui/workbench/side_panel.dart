@@ -648,7 +648,7 @@ class GitViewState extends State<GitView> {
             if (c.unstaged)
               ListTile(
                 leading: const Icon(Icons.add_circle_outline, color: Ide.added),
-                title: const Text('Indexer (stage)'),
+                title: Text(tr('Stage', 'Indexer (stage)')),
                 onTap: () => Navigator.pop(ctx, 'stage'),
               ),
             if (c.staged)
@@ -960,7 +960,7 @@ class _RunViewState extends State<RunView> {
           tr('Run & deploy', 'Exécuter & déployer'),
           actions: [
             IconButton(
-              tooltip: 'Actualiser',
+              tooltip: tr('Refresh', 'Actualiser'),
               onPressed: () => setState(() => _groups = widget.launcher.available(widget.openFile)),
               icon: const Icon(Icons.refresh_rounded),
             ),

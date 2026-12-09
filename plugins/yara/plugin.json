@@ -1,6 +1,6 @@
 {
   "id": "yara",
-  "name": "YARA (détection de motifs)",
+  "name": "YARA (pattern detection)",
   "kind": "tool",
   "version": "1.0.0",
   "description": "Rules for detecting malware and binary patterns.",

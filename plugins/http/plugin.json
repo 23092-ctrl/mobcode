@@ -1,6 +1,6 @@
 {
   "id": "http",
-  "name": "Requêtes HTTP (.http)",
+  "name": "HTTP requests (.http)",
   "kind": "language",
   "version": "1.0.0",
   "description": "Test REST APIs from the editor: requests, variables, formatted response (REST Client / JetBrains format).",

@@ -256,7 +256,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         itemBuilder: (_) => [
-                          PopupMenuItem(value: 'linux', child: Text('Environnement Linux')),
+                          PopupMenuItem(value: 'linux', child: Text(tr('Linux environment', 'Environnement Linux'))),
                           PopupMenuItem(value: 'ext', child: Text('Extensions')),
                           PopupMenuItem(value: 'settings', child: Text(tr('Settings', 'Paramètres'))),
                         ],

@@ -1,6 +1,6 @@
 {
   "id": "phaser",
-  "name": "Phaser (jeux web 2D)",
+  "name": "Phaser (2D web games)",
   "kind": "framework",
   "version": "1.0.0",
   "description": "HTML5 2D games, playable in the phone preview.",
