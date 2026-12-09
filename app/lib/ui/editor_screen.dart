@@ -12,6 +12,7 @@ import '../plugins/plugin.dart';
 import '../plugins/registry.dart';
 import '../run/apk_install.dart';
 import '../run/preview.dart';
+import '../run/static_server.dart';
 import '../run/http_client.dart';
 import '../run/problem_matcher.dart';
 import '../run/task_launcher.dart';
@@ -90,6 +91,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   /// Web preview of the last dev server started (URL as printed, URL
   /// reachable from the phone, SSH port forward for remote servers).
   Uri? _previewDisplay;
+  StaticServer? _static;
   Uri? _previewUrl;
   PortForward? _forward;
 
@@ -299,6 +301,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       s.dispose();
     }
     _forward?.close();
+    _static?.close();
     final f = fs;
     // Language servers first (remote ones share the SSH connection).
     (lsp?.dispose() ?? Future.value()).whenComplete(() => f?.close());
@@ -681,6 +684,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       d.saved = lines;
       d.flushLsp();
       d.lsp?.didSave(d.uri, text);
+      _static?.changed();
       if (mounted) setState(() {});
       if (sideView == SideView.git) unawaited(_git.currentState?.refresh());
       return true;
@@ -806,6 +810,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     _closeDrawer();
     await saveAll(quiet: true);
     if (!mounted) return;
+    if (task.command == 'mobcode:serve') return _instantPreview(filePath ?? doc?.path);
     final place = _launcher.placement(task);
     if (place.error != null) return _snack(place.error!);
     ResolvedTask resolved;
@@ -1049,6 +1054,29 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     } catch (e) {
       _snack('Installation impossible : $e');
     }
+  }
+
+  /// Built-in web server for HTML/CSS/JS: works on a fresh phone (no Linux, Node or Python)
+  /// and on SSH projects (files read over SFTP). Pages reload on every save.
+  Future<void> _instantPreview(String? openFile) async {
+    try {
+      _static ??= await StaticServer.start(root: fs!.root, read: (path) => fs!.readBytes(path, max: 64 << 20));
+    } catch (e) {
+      return _snack(tr('Preview unavailable: $e', 'Aperçu indisponible : $e'));
+    }
+    var page = '/';
+    if (openFile != null && RegExp(r'\.html?$').hasMatch(openFile)) {
+      final rel = fs!.relative(openFile);
+      if (rel != 'index.html') page = '/${rel.split('/').map(Uri.encodeComponent).join('/')}';
+    }
+    final url = Uri(scheme: 'http', host: '127.0.0.1', port: _static!.port, path: page);
+    if (!mounted) return;
+    setState(() {
+      _previewDisplay = url;
+      _previewUrl = url;
+      bottomView = BottomView.preview;
+      panelOpen = true;
+    });
   }
 
   /// A dev server announced its URL: make it reachable (SSH forward when it

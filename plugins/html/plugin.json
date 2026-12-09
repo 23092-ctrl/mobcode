@@ -32,6 +32,14 @@
   ],
   "tasks": [
     {
+      "id": "live",
+      "label": "Instant preview (built in, nothing to install)",
+      "command": "mobcode:serve",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Aperçu instantané (intégré, sans installation)"
+    },
+    {
       "id": "preview",
       "label": "Preview (static server)",
       "command": "npx --yes serve -l 5000 .",

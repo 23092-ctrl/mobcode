@@ -1007,7 +1007,9 @@ class _RunViewState extends State<RunView> {
                                   children: [
                                     Text(t.label, style: const TextStyle(fontSize: 13.5)),
                                     Text(
-                                      t.command,
+                                      t.command == 'mobcode:serve'
+                                          ? tr('Built into MobCode, nothing to install', 'Intégré à MobCode, rien à installer')
+                                          : t.command,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: Ide.code(size: 11, color: Ide.textFaint),

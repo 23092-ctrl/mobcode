@@ -247,9 +247,9 @@ class _ShareSheet extends StatelessWidget {
           Text(
             tr(
               'Anyone on the same Wi-Fi (or on this phone\'s hotspot) can open it while the preview is open. '
-                  'Edits show up when they reload.',
+                  'With the instant preview, their page reloads each time you save.',
               'Toute personne sur le même Wi-Fi (ou sur le partage de connexion de ce téléphone) peut l\'ouvrir '
-                  'tant que l\'aperçu est ouvert. Les modifications apparaissent quand elle recharge.',
+                  'tant que l\'aperçu est ouvert. Avec l\'aperçu instantané, sa page se recharge à chaque enregistrement.',
             ),
             textAlign: TextAlign.center,
             style: const TextStyle(color: Ide.textMuted, fontSize: 12.5),

@@ -503,5 +503,6 @@
  "west flash (distant)": "west flash (remote)",
  "Programmation système simple et explicite.": "Simple, explicit systems programming.",
  "zig build": "zig build",
- "Générateur de sites statiques en un binaire.": "Static site generator in a single binary."
+ "Générateur de sites statiques en un binaire.": "Static site generator in a single binary.",
+ "Aperçu instantané (intégré, sans installation)": "Instant preview (built in, nothing to install)"
 }

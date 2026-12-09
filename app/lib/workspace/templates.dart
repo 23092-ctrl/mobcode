@@ -55,7 +55,7 @@ const projectTemplates = <ProjectTemplate>[
   ProjectTemplate(
     id: 'python',
     name: 'Python',
-    description: 'Script + tests pytest',
+    description: 'Script + pytest tests',
     iconFile: 'main.py',
     entry: 'main.py',
     files: {
@@ -147,7 +147,7 @@ app.listen(port, '0.0.0.0', () => {
   ProjectTemplate(
     id: 'react',
     name: 'React · Vite',
-    description: 'Application web React',
+    description: 'React web app',
     iconFile: 'App.jsx',
     entry: 'src/App.jsx',
     files: {
@@ -227,7 +227,7 @@ export default function App() {
   ProjectTemplate(
     id: 'web',
     name: 'HTML · CSS · JS',
-    description: 'Site statique',
+    description: 'Static website',
     iconFile: 'index.html',
     entry: 'index.html',
     files: {
@@ -241,7 +241,7 @@ export default function App() {
 </head>
 <body>
   <h1>{{name}}</h1>
-  <button id="btn">Cliquez-moi</button>
+  <button id="btn">Click me</button>
   <script src="script.js"></script>
 </body>
 </html>
@@ -265,7 +265,7 @@ btn.addEventListener('click', () => {
   ProjectTemplate(
     id: 'flutter',
     name: 'Flutter',
-    description: 'Application mobile Flutter',
+    description: 'Flutter mobile app',
     iconFile: 'pubspec.yaml',
     entry: 'lib/main.dart',
     files: {
@@ -336,7 +336,7 @@ class _CounterPageState extends State<CounterPage> {
   ProjectTemplate(
     id: 'go',
     name: 'Go',
-    description: 'Module Go + serveur HTTP',
+    description: 'Go module + HTTP server',
     iconFile: 'main.go',
     entry: 'main.go',
     files: {
@@ -362,7 +362,7 @@ func main() {
   ProjectTemplate(
     id: 'rust',
     name: 'Rust',
-    description: 'Crate binaire Cargo',
+    description: 'Cargo binary crate',
     iconFile: 'main.rs',
     entry: 'src/main.rs',
     files: {
@@ -449,7 +449,7 @@ int main() {
   ProjectTemplate(
     id: 'java-maven',
     name: 'Java · Maven',
-    description: 'Application Java 21 + JUnit 5',
+    description: 'Java 21 app + JUnit 5',
     iconFile: 'App.java',
     entry: 'src/main/java/app/App.java',
     files: {
@@ -715,7 +715,7 @@ variant/thread_support=false
   ),
   ProjectTemplate(
     id: 'claude-agent',
-    name: 'Agent IA (Claude API)',
+    name: 'AI agent (Claude API)',
     description: 'Python agent with tools (read, list, search the project)',
     iconFile: 'agent.py',
     entry: 'main.py',
@@ -808,7 +808,7 @@ def test_list_files():
   ),
   ProjectTemplate(
     id: 'mcp-server-ts',
-    name: 'Serveur MCP (TypeScript)',
+    name: 'MCP server (TypeScript)',
     description: 'Tools for AI agents over the Model Context Protocol',
     iconFile: 'index.ts',
     entry: 'src/index.ts',
@@ -874,7 +874,7 @@ await server.connect(new StdioServerTransport());
   ),
   ProjectTemplate(
     id: 'phaser-game',
-    name: 'Jeu web (Phaser)',
+    name: 'Web game (Phaser)',
     description: '2D touch game playable in the phone preview',
     iconFile: 'main.js',
     entry: 'src/main.js',
