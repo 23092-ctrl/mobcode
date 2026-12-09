@@ -175,7 +175,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
               ),
               onPressed: () => showLinuxCommand(context, _diagnosticScript, title: tr('Environment check', 'Diagnostic de l\'environnement')),
               icon: const Icon(Icons.health_and_safety_outlined),
-              label: const Text('Diagnostiquer'),
+              label: Text(tr('Diagnose', 'Diagnostiquer')),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
@@ -257,7 +257,7 @@ class _StatusCard extends StatelessWidget {
 Future<bool> showPackageInstall(BuildContext context, List<String> packages, {String? title}) => showLinuxCommand(
   context,
   'apk add --no-cache ${packages.join(' ')}',
-  title: title ?? 'Installation',
+  title: title ?? tr('Installation', 'Installation'),
   subtitle: packages.join(' '),
 );
 
@@ -373,7 +373,7 @@ class _PackageInstallSheetState extends State<_PackageInstallSheet> {
               child: FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
                 onPressed: done ? () => Navigator.pop(context, ok) : null,
-                child: Text(done ? (ok ? tr('Done', 'Terminé') : tr('Close', 'Fermer')) : 'Installation…'),
+                child: Text(done ? (ok ? tr('Done', 'Terminé') : tr('Close', 'Fermer')) : tr('Installing…', 'Installation…')),
               ),
             ),
           ],

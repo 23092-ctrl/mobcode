@@ -22,7 +22,7 @@ enum SideView { explorer, search, git, run, debug, tests, extensions }
 
 extension on SideView {
   (IconData, String) get meta => switch (this) {
-    SideView.explorer => (Icons.folder_copy_outlined, 'Explorateur'),
+    SideView.explorer => (Icons.folder_copy_outlined, tr('Explorer', 'Explorateur')),
     SideView.search => (Icons.search_rounded, tr('Search', 'Rechercher')),
     SideView.git => (Icons.call_split_rounded, tr('Source control', 'Contrôle de source')),
     SideView.run => (Icons.play_circle_outline_rounded, tr('Run & deploy', 'Exécuter & déployer')),
@@ -198,7 +198,7 @@ class ExplorerView extends StatelessWidget {
             icon: const Icon(Icons.file_download_outlined),
           ),
           IconButton(
-            tooltip: 'Actualiser',
+            tooltip: tr('Refresh', 'Actualiser'),
             onPressed: () => treeKey.currentState?.refresh(),
             icon: const Icon(Icons.refresh_rounded),
           ),
@@ -717,7 +717,7 @@ class GitViewState extends State<GitView> {
   Widget build(BuildContext context) {
     final repo = unavailable == null && !notRepo;
     final actions = [
-      IconButton(tooltip: 'Actualiser', onPressed: refresh, icon: const Icon(Icons.refresh_rounded)),
+      IconButton(tooltip: tr('Refresh', 'Actualiser'), onPressed: refresh, icon: const Icon(Icons.refresh_rounded)),
       if (repo) ...[
         IconButton(
           tooltip: 'Branches',
@@ -725,7 +725,7 @@ class GitViewState extends State<GitView> {
           icon: const Icon(Icons.call_split_rounded),
         ),
         IconButton(
-          tooltip: 'Historique',
+          tooltip: tr('History', 'Historique'),
           onPressed: () =>
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => GitHistoryScreen(fs: widget.fs))),
           icon: const Icon(Icons.history_rounded),

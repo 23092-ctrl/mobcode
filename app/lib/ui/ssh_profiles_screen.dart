@@ -215,7 +215,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
                   ),
                   onPressed: busy ? null : () => _save(test: true),
                   icon: const Icon(Icons.wifi_tethering_rounded),
-                  label: const Text('Tester'),
+                  label: Text(tr('Test', 'Tester')),
                 ),
               ),
               const SizedBox(width: 10),
@@ -267,7 +267,7 @@ class _SshProfileEditorState extends State<SshProfileEditor> {
             autocorrect: false,
             decoration: InputDecoration(labelText: tr('User', 'Utilisateur')),
           ),
-          const IdeSection('Authentification', padding: EdgeInsets.fromLTRB(0, 24, 0, 10)),
+          IdeSection(tr('Authentication', 'Authentification'), padding: EdgeInsets.fromLTRB(0, 24, 0, 10)),
           SegmentedButton<bool>(
             segments: [
               ButtonSegment(value: false, label: Text(tr('Password', 'Mot de passe')), icon: Icon(Icons.password_rounded)),

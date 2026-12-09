@@ -120,7 +120,7 @@ class _TestsViewState extends State<TestsView> {
                           _run(runner!.runOne(t), 'Test : ${t.name}');
                         },
                   icon: const Icon(Icons.replay_rounded, size: 18),
-                  label: const Text('Relancer'),
+                  label: Text(tr('Rerun', 'Relancer')),
                 ),
               ],
             ),

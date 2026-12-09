@@ -925,7 +925,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.terminal_rounded, color: Ide.accent),
-        title: const Text('Linux requis'),
+        title: Text(tr('Linux required', 'Linux requis')),
         content: Text(
           tr('“$what” needs tools (Python, Node, compilers…) that Android doesn\'t provide.\n\nInstall the built-in Linux environment (Alpine, 3.8 MB): tools then install automatically on first run.', '« $what » a besoin d\'outils (Python, Node, compilateurs…) qu\'Android ne fournit pas.\n\n'
           'Installez l\'environnement Linux intégré (Alpine, 3,8 Mo) : les outils s\'installent ensuite '
@@ -1440,13 +1440,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               ],
               if (lang.lsp?.install != null) ...[
                 const SizedBox(height: 10),
-                const Text('Installation', style: Ide.label),
+                Text(tr('Installation', 'Installation'), style: Ide.label),
                 const SizedBox(height: 4),
                 SelectableText(lang.lsp!.install!, style: Ide.code(size: 12)),
               ],
               if (client != null && client.log.isNotEmpty) ...[
                 const SizedBox(height: 10),
-                const Text('Journal', style: Ide.label),
+                Text(tr('Log', 'Journal'), style: Ide.label),
                 const SizedBox(height: 4),
                 SelectableText(
                   client.log.reversed.take(15).toList().reversed.join('\n'),
@@ -1537,14 +1537,14 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         Icons.vertical_split_outlined,
         () => setState(() => panelOpen = !panelOpen),
         shortcut: 'Ctrl+J',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand(
         'preview',
         tr('Web preview', 'Aperçu web'),
         Icons.preview_outlined,
         () => _togglePanel(BottomView.preview),
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
         enabled: () => _previewUrl != null,
       ),
       IdeCommand(
@@ -1565,7 +1565,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           );
         },
         shortcut: 'Ctrl+Shift+V',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
         enabled: () => d != null && (isMarkdownPath(d.path) || isHtmlPath(d.path)),
       ),
       IdeCommand(
@@ -1573,7 +1573,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         tr('Problems', 'Problèmes'),
         Icons.report_problem_outlined,
         () => _togglePanel(BottomView.problems),
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand(
         'undo',
@@ -1608,7 +1608,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         Icons.vertical_split_outlined,
         _toggleSplit,
         shortcut: 'Ctrl+\\',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
         enabled: () => docs.length >= 2 && MediaQuery.sizeOf(context).width >= 600,
       ),
       IdeCommand(
@@ -1828,7 +1828,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         Icons.wrap_text_rounded,
         () => settings.update((s) => s.copyWith(wordWrap: !s.wordWrap)),
         shortcut: 'Alt+Z',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand(
         'zoomIn',
@@ -1836,7 +1836,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         Icons.zoom_in_rounded,
         () => settings.update((s) => s.copyWith(fontSize: s.fontSize + 1)),
         shortcut: 'Ctrl++',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand(
         'zoomOut',
@@ -1844,7 +1844,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         Icons.zoom_out_rounded,
         () => settings.update((s) => s.copyWith(fontSize: s.fontSize - 1)),
         shortcut: 'Ctrl+-',
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand('git', tr('Source control', 'Contrôle de source'), Icons.call_split_rounded, () => _showSide(SideView.git), category: 'Git'),
       IdeCommand(
@@ -1866,7 +1866,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         'Extensions',
         Icons.extension_outlined,
         () => _showSide(SideView.extensions),
-        category: 'Affichage',
+        category: tr('View', 'Affichage'),
       ),
       IdeCommand('project', tr('Project & remote host', 'Projet & hôte distant'), Icons.dns_outlined, _projectSettings, category: tr('Preferences', 'Préférences')),
       IdeCommand(
@@ -2238,7 +2238,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               const SizedBox(height: 6),
               action(Icons.search_rounded, tr('Open file…', 'Ouvrir un fichier…'), 'Ctrl+P', () => _palette()),
               action(Icons.note_add_outlined, tr('New file', 'Nouveau fichier'), '', () => _newFile(folder: false)),
-              action(Icons.folder_copy_outlined, 'Explorateur', '', () => _showSide(SideView.explorer)),
+              action(Icons.folder_copy_outlined, tr('Explorer', 'Explorateur'), '', () => _showSide(SideView.explorer)),
               action(Icons.play_circle_outline_rounded, tr('Run / deploy', 'Exécuter / déployer'), 'F5', _runPicker),
               action(Icons.terminal_rounded, 'Terminal', 'Ctrl+J', () => _togglePanel(BottomView.terminal)),
               action(

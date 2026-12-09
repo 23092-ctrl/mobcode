@@ -53,7 +53,7 @@ String describeMagic(Uint8List b) {
   if (at(0, [0x25, 0x50, 0x44, 0x46])) return 'PDF';
   if (at(0, [0x53, 0x51, 0x4c, 0x69, 0x74, 0x65])) return 'Base SQLite';
   if (at(0, [0x3a])) return 'Intel HEX (texte)';
-  return 'Binaire';
+  return tr('Binary', 'Binaire');
 }
 
 String _hex(int v, int w) => v.toRadixString(16).padLeft(w, '0');
@@ -229,7 +229,7 @@ class _HexViewScreenState extends State<HexViewScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _analyze,
         icon: const Icon(Icons.biotech_rounded),
-        label: const Text('Analyser'),
+        label: Text(tr('Analyze', 'Analyser')),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -300,7 +300,7 @@ class ImageViewScreen extends StatelessWidget {
           filterQuality: FilterQuality.none, // pixel art stays crisp when zoomed
           errorBuilder: (_, _, _) => EmptyState(
             icon: Icons.broken_image_outlined,
-            title: 'Image illisible',
+            title: tr('Unreadable image', 'Image illisible'),
             message: tr('Unsupported format.', 'Format non pris en charge.'),
           ),
         ),

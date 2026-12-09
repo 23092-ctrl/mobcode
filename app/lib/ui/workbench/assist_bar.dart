@@ -132,7 +132,7 @@ class AssistBar extends StatelessWidget {
             style: TextButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: Ide.warning),
             onPressed: () => onFix(d),
             icon: const Icon(Icons.lightbulb_rounded, size: 16),
-            label: const Text('Corriger'),
+            label: Text(tr('Fix', 'Corriger')),
           ),
       ],
     );

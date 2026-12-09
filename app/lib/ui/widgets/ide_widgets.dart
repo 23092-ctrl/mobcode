@@ -357,6 +357,6 @@ class PluginIcon extends StatelessWidget {
 String kindLabel(PluginKind k) => switch (k) {
   PluginKind.language => tr('Language', 'Langage'),
   PluginKind.framework => 'Framework',
-  PluginKind.tool => 'Outil',
+  PluginKind.tool => tr('Tool', 'Outil'),
   PluginKind.deploy => tr('Deployment', 'Déploiement'),
 };

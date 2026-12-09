@@ -34,7 +34,7 @@ class HttpResponseScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(request.name, overflow: TextOverflow.ellipsis),
           actions: [
-            IconButton(tooltip: 'Renvoyer', onPressed: onResend, icon: const Icon(Icons.replay_rounded)),
+            IconButton(tooltip: tr('Resend', 'Renvoyer'), onPressed: onResend, icon: const Icon(Icons.replay_rounded)),
             IconButton(
               tooltip: tr('Copy body', 'Copier le corps'),
               onPressed: () => Clipboard.setData(ClipboardData(text: r.prettyBody)),

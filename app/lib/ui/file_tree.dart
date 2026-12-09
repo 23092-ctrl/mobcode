@@ -218,7 +218,7 @@ class FileTreeState extends State<FileTree> {
             ),
             ListTile(
               leading: const Icon(Icons.copy_all_outlined),
-              title: const Text('Dupliquer'),
+              title: Text(tr('Duplicate', 'Dupliquer')),
               onTap: () => Navigator.pop(ctx, 'duplicate'),
             ),
             ListTile(
@@ -234,13 +234,13 @@ class FileTreeState extends State<FileTree> {
             if (!e.isDir) ...[
               ListTile(
                 leading: const Icon(Icons.share_outlined),
-                title: const Text('Partager / exporter'),
+                title: Text(tr('Share / export', 'Partager / exporter')),
                 onTap: () => Navigator.pop(ctx, 'share'),
               ),
               if (widget.onHistory != null)
                 ListTile(
                   leading: const Icon(Icons.history_rounded),
-                  title: const Text('Historique local'),
+                  title: Text(tr('Local history', 'Historique local')),
                   onTap: () => Navigator.pop(ctx, 'history'),
                 ),
             ],

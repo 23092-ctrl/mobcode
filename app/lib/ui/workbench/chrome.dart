@@ -44,7 +44,7 @@ class WorkbenchTopBar extends StatelessWidget {
       child: Row(
         children: [
           if (onMenu != null)
-            IconButton(tooltip: 'Explorateur', onPressed: onMenu, icon: const Icon(Icons.menu_rounded, size: 22))
+            IconButton(tooltip: tr('Explorer', 'Explorateur'), onPressed: onMenu, icon: const Icon(Icons.menu_rounded, size: 22))
           else
             const SizedBox(width: 12),
           Expanded(

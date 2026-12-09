@@ -265,7 +265,7 @@ class SelectionActionBar extends StatelessWidget {
               await controller.copy();
               done(lines > 1 ? tr('$lines lines copied', '$lines lignes copiées') : tr('Copied', 'Copié'));
             }),
-            action(Icons.content_cut_rounded, 'Couper', () {
+            action(Icons.content_cut_rounded, tr('Cut', 'Couper'), () {
               controller.cut();
               done(tr('Cut', 'Coupé'));
             }),

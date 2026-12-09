@@ -436,8 +436,8 @@ class _PluginDetailScreenState extends State<PluginDetailScreen> {
           if (m.kind == PluginKind.language) ...[
             feature(
               Icons.palette_outlined,
-              'Coloration syntaxique',
-              hasHighlight ? 'Grammaire ${m.highlight}' : 'Texte brut',
+              tr('Syntax highlighting', 'Coloration syntaxique'),
+              hasHighlight ? 'Grammaire ${m.highlight}' : tr('Plain text', 'Texte brut'),
               hasHighlight,
             ),
             feature(

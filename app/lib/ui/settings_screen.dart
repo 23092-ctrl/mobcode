@@ -342,7 +342,7 @@ class EditorThemeScreen extends StatelessWidget {
         TextSpan(text: '42', style: k('number')),
         const TextSpan(text: '\nval '),
         const TextSpan(text: 'msg = '),
-        TextSpan(text: '"Bonjour"', style: k('string')),
+        TextSpan(text: '"Hello"', style: k('string')),
       ],
     );
   }

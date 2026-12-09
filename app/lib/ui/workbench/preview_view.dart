@@ -76,7 +76,7 @@ class _PreviewViewState extends State<PreviewView> {
           child: Row(
             children: [
               btn(Icons.arrow_back_rounded, tr('Back', 'Précédent'), () => _web.goBack()),
-              btn(Icons.refresh_rounded, 'Recharger', () => _web.reload()),
+              btn(Icons.refresh_rounded, tr('Reload', 'Recharger'), () => _web.reload()),
               Expanded(
                 child: Container(
                   height: 28,
@@ -98,7 +98,7 @@ class _PreviewViewState extends State<PreviewView> {
                   ),
                 ),
               ),
-              btn(Icons.desktop_windows_outlined, 'Vue bureau', _toggleDesktop, on: _desktop),
+              btn(Icons.desktop_windows_outlined, tr('Desktop view', 'Vue bureau'), _toggleDesktop, on: _desktop),
               btn(
                 Icons.open_in_new_rounded,
                 tr('Open in browser', 'Ouvrir dans le navigateur'),

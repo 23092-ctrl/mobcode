@@ -110,14 +110,14 @@ class LinuxEnv extends ChangeNotifier {
         throw StateError(tr('Archive corrupt or tampered with (unexpected SHA-256) — try again', 'Archive corrompue ou altérée (SHA-256 inattendu) — réessayez'));
       }
 
-      _set(LinuxEnvState.installing, stepText: 'Extraction…');
+      _set(LinuxEnvState.installing, stepText: tr('Extracting…', 'Extraction…'));
       final dir = Directory(rootfs);
       if (await dir.exists()) await dir.delete(recursive: true);
       await dir.create(recursive: true);
       final tar = await Process.run('/system/bin/tar', ['-xzf', archive.path, '-C', rootfs]);
       if (tar.exitCode != 0) throw StateError(tr('Extraction failed: ${tar.stderr}', 'Extraction échouée : ${tar.stderr}'));
 
-      _set(LinuxEnvState.installing, stepText: 'Configuration…');
+      _set(LinuxEnvState.installing, stepText: tr('Configuring…', 'Configuration…'));
       await _configure();
 
       _set(LinuxEnvState.installing, stepText: tr('Checking the environment…', 'Vérification de l\'environnement…'));
