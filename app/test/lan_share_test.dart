@@ -60,6 +60,27 @@ void main() {
     expect(share.port, isNot(busy.port));
   });
 
+  test('the share outlives the preview panel and is reused for the same server', () async {
+    final dev = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => dev.close(force: true));
+    dev.listen((r) => r.response
+      ..write('ok')
+      ..close());
+    final c = ShareController();
+    addTearDown(c.dispose);
+    final target = Uri.parse('http://127.0.0.1:${dev.port}/');
+    final url = await c.start(target);
+    if (url == null) return markTestSkipped('no non-loopback network on this machine');
+    expect(c.active, isTrue);
+    expect(await c.start(target), url, reason: 'same server: same address, no restart');
+    final port = Uri.parse(url).port;
+    final res = await (await HttpClient().getUrl(Uri.parse('http://127.0.0.1:$port/'))).close();
+    expect(await res.transform(utf8.decoder).join(), 'ok');
+    await c.stop();
+    expect(c.active, isFalse);
+    await expectLater(Socket.connect(InternetAddress.loopbackIPv4, port), throwsA(isA<SocketException>()));
+  });
+
   test('Wi-Fi first, mobile data last', () {
     expect(LanShare.rankInterface('wlan0', '192.168.1.20'), 0);
     expect(LanShare.rankInterface('ap0', '192.168.43.1'), 1);

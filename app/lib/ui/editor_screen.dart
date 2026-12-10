@@ -11,6 +11,7 @@ import '../lsp/lsp_manager.dart';
 import '../plugins/plugin.dart';
 import '../plugins/registry.dart';
 import '../run/apk_install.dart';
+import '../run/lan_share.dart';
 import '../run/preview.dart';
 import '../run/static_server.dart';
 import '../run/http_client.dart';
@@ -92,6 +93,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
   /// reachable from the phone, SSH port forward for remote servers).
   Uri? _previewDisplay;
   StaticServer? _static;
+  final _wifiShare = ShareController();
   Uri? _previewUrl;
   PortForward? _forward;
 
@@ -302,6 +304,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     }
     _forward?.close();
     _static?.close();
+    _wifiShare.dispose();
     final f = fs;
     // Language servers first (remote ones share the SSH connection).
     (lsp?.dispose() ?? Future.value()).whenComplete(() => f?.close());
@@ -1070,6 +1073,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       if (rel != 'index.html') page = '/${rel.split('/').map(Uri.encodeComponent).join('/')}';
     }
     final url = Uri(scheme: 'http', host: '127.0.0.1', port: _static!.port, path: page);
+    if (_previewUrl?.port != url.port) unawaited(_wifiShare.stop());
     if (!mounted) return;
     setState(() {
       _previewDisplay = url;
@@ -1096,6 +1100,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       }
     }
     if (!mounted) return;
+    if (_previewUrl?.port != reachable.port) unawaited(_wifiShare.stop());
     setState(() {
       _previewDisplay = url;
       _previewUrl = reachable;
@@ -2514,6 +2519,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
                                       terminalFocus: _terminalFocus,
                                       previewUrl: _previewUrl,
                                       previewDisplay: _previewDisplay,
+                                      share: _wifiShare,
                                       view: bottomView,
                                       onView: (v) => setState(() => bottomView = v),
                                       onHide: () => setState(() => panelOpen = false),

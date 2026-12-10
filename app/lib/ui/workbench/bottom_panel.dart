@@ -13,6 +13,7 @@ import 'debug_view.dart';
 import 'open_doc.dart';
 import 'preview_view.dart';
 import '../../l10n.dart';
+import '../../run/lan_share.dart';
 
 enum BottomView { terminal, problems, debug, preview }
 
@@ -66,12 +67,14 @@ class BottomPanel extends StatelessWidget {
   /// Web preview: URL reachable from the phone, and the one the server printed.
   final Uri? previewUrl;
   final Uri? previewDisplay;
+  final ShareController? share;
 
   const BottomPanel({
     super.key,
     required this.terminalFocus,
     this.previewUrl,
     this.previewDisplay,
+    this.share,
     required this.view,
     required this.onView,
     required this.onHide,
@@ -165,7 +168,7 @@ class BottomPanel extends StatelessWidget {
               BottomView.preview =>
                 previewUrl == null
                     ? const SizedBox.shrink()
-                    : PreviewView(url: previewUrl!, displayUrl: previewDisplay ?? previewUrl!),
+                    : PreviewView(url: previewUrl!, displayUrl: previewDisplay ?? previewUrl!, share: share ?? ShareController()),
             },
           ),
         ],

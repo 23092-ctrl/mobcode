@@ -15,7 +15,10 @@ class PreviewView extends StatefulWidget {
 
   /// URL as printed by the server (shown to the user).
   final Uri displayUrl;
-  const PreviewView({super.key, required this.url, required this.displayUrl});
+
+  /// Wi-Fi share, owned by the editor so it outlives this panel.
+  final ShareController share;
+  const PreviewView({super.key, required this.url, required this.displayUrl, required this.share});
 
   @override
   State<PreviewView> createState() => _PreviewViewState();
@@ -26,8 +29,6 @@ class _PreviewViewState extends State<PreviewView> {
   int _progress = 0;
   String? _error;
   bool _desktop = false;
-  LanShare? _share;
-  String? _shareUrl;
 
   @override
   void initState() {
@@ -50,66 +51,35 @@ class _PreviewViewState extends State<PreviewView> {
   @override
   void didUpdateWidget(PreviewView old) {
     super.didUpdateWidget(old);
-    if (old.url != widget.url) {
-      _web.loadRequest(widget.url);
-      _stopSharing();
-    }
-  }
-
-  @override
-  void dispose() {
-    _share?.close();
-    super.dispose();
-  }
-
-  void _stopSharing() {
-    _share?.close();
-    if (mounted) {
-      setState(() {
-        _share = null;
-        _shareUrl = null;
-      });
-    }
+    if (old.url != widget.url) _web.loadRequest(widget.url);
   }
 
   /// Opens the running app to phones on the same Wi-Fi (or this phone's hotspot) and shows
   /// a QR code they can scan.
   Future<void> _shareOnWifi() async {
-    if (_share == null) {
-      final addrs = await LanShare.lanAddresses();
-      if (!mounted) return;
-      if (addrs.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              tr(
-                'Connect to Wi-Fi or turn on the hotspot to share with nearby phones',
-                'Connectez-vous au Wi-Fi ou activez le partage de connexion pour partager',
-              ),
+    final url = await widget.share.start(widget.url);
+    if (!mounted) return;
+    if (url == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            tr(
+              'Connect to Wi-Fi or turn on the hotspot to share with nearby phones',
+              'Connectez-vous au Wi-Fi ou activez le partage de connexion pour partager',
             ),
           ),
-        );
-        return;
-      }
-      final share = await LanShare.start(widget.url.port);
-      if (!mounted) {
-        await share.close();
-        return;
-      }
-      setState(() {
-        _share = share;
-        _shareUrl = 'http://${addrs.first}:${share.port}${widget.url.path}';
-      });
+        ),
+      );
+      return;
     }
-    if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Ide.panel,
       builder: (ctx) => _ShareSheet(
-        url: _shareUrl!,
+        url: url,
         onStop: () {
           Navigator.pop(ctx);
-          _stopSharing();
+          widget.share.stop();
         },
       ),
     );
@@ -166,7 +136,11 @@ class _PreviewViewState extends State<PreviewView> {
                 ),
               ),
               btn(Icons.desktop_windows_outlined, tr('Desktop view', 'Vue bureau'), _toggleDesktop, on: _desktop),
-              btn(Icons.qr_code_2_rounded, tr('Share on Wi-Fi', 'Partager en Wi-Fi'), _shareOnWifi, on: _share != null),
+              ListenableBuilder(
+                listenable: widget.share,
+                builder: (_, _) =>
+                    btn(Icons.qr_code_2_rounded, tr('Share on Wi-Fi', 'Partager en Wi-Fi'), _shareOnWifi, on: widget.share.active),
+              ),
               btn(
                 Icons.open_in_new_rounded,
                 tr('Open in browser', 'Ouvrir dans le navigateur'),
