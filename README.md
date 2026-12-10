@@ -10,8 +10,8 @@ page, no way to show it to anyone. MobCode is a full editor that fits in a pocke
 
 ## Try it
 
-- **APK:** see [Releases](https://github.com/23092-ctrl/mobcode/releases) (Android 8+, arm64;
-  an x86_64 build runs in the Android emulator).
+- **APK:** see [Releases](https://github.com/23092-ctrl/mobcode/releases) (Android 7+; one APK for arm64 phones and the
+  x86_64 Android emulator).
 - First steps: **New project → HTML · CSS · JS → Run → Instant preview**. Your page opens
   inside the app. Tap the QR icon and a friend on the same Wi-Fi scans it to open your site
   on their phone. Each time you save, their page reloads.
@@ -59,6 +59,18 @@ from a private repository whose history was not kept. Commit
 | Instant preview: built-in web server, live reload, path checks | Previewing a web page needed Linux + Node + `npx serve` |
 | Share on Wi-Fi: TCP relay + QR code | Showing your work to a friend needed a deployment |
 | Tests for all of the above (108 Flutter tests in total, 28 Rust) | |
+
+## Tested
+
+- 109 Flutter tests and 28 Rust tests (`flutter test`, `cargo test`), including the new web
+  server (content types, clean URLs, path traversal, live reload through the relay) and the Wi-Fi
+  relay (non-loopback address, stopped server, busy port, share kept while the panel is hidden).
+  One older end-to-end test (`debug_e2e_test.dart`, Python debugger) is timing-sensitive: it
+  failed once during the event and passed when rerun.
+- The hackathon features were checked by hand on the Android 14 emulator (x86_64), release build:
+  create an HTML project, instant preview, live reload, Wi-Fi share reached from a second
+  browser through adb port forwarding, language switch. The emulator has no built-in Linux
+  (arm64 only).
 
 ## Layout
 
