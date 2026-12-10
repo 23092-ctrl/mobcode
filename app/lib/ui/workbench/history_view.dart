@@ -7,9 +7,9 @@ import '../../l10n.dart';
 String relativeTime(DateTime t, {DateTime? now}) {
   final d = (now ?? DateTime.now()).difference(t);
   if (d.inSeconds < 60) return tr('just now', 'à l\'instant');
-  if (d.inMinutes < 60) return 'il y a ${d.inMinutes} min';
-  if (d.inHours < 24) return 'il y a ${d.inHours} h';
-  if (d.inDays < 7) return 'il y a ${d.inDays} j';
+  if (d.inMinutes < 60) return tr('${d.inMinutes} min ago', 'il y a ${d.inMinutes} min');
+  if (d.inHours < 24) return tr('${d.inHours} h ago', 'il y a ${d.inHours} h');
+  if (d.inDays < 7) return tr('${d.inDays} d ago', 'il y a ${d.inDays} j');
   String two(int v) => v.toString().padLeft(2, '0');
   return '${two(t.day)}/${two(t.month)}/${t.year} ${two(t.hour)}:${two(t.minute)}';
 }

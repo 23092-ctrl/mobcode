@@ -201,9 +201,9 @@ class _HomeScreenState extends State<HomeScreen> {
   static String _ago(DateTime t) {
     final d = DateTime.now().difference(t);
     if (d.inMinutes < 1) return tr('just now', 'à l\'instant');
-    if (d.inHours < 1) return 'il y a ${d.inMinutes} min';
-    if (d.inDays < 1) return 'il y a ${d.inHours} h';
-    if (d.inDays < 30) return 'il y a ${d.inDays} j';
+    if (d.inHours < 1) return tr('${d.inMinutes} min ago', 'il y a ${d.inMinutes} min');
+    if (d.inDays < 1) return tr('${d.inHours} h ago', 'il y a ${d.inHours} h');
+    if (d.inDays < 30) return tr('${d.inDays} d ago', 'il y a ${d.inDays} j');
     return '${t.day.toString().padLeft(2, '0')}/${t.month.toString().padLeft(2, '0')}/${t.year}';
   }
 
